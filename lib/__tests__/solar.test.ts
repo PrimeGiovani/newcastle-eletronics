@@ -4,7 +4,10 @@ import { sizeSolarSystem } from "../solar.ts";
 import { normalizePhone, PHONE_PATTERN, shippingQuote, FREE_SHIPPING_THRESHOLD } from "../nigeria.ts";
 
 test("sizes a typical home", () => {
-  const r = sizeSolarSystem([{ name: "AC", watts: 800, qty: 1, hours: 6, nightHours: 4 }, { name: "Fridge", watts: 150, qty: 1, hours: 24, nightHours: 12 }]);
+  const r = sizeSolarSystem([
+    { name: "AC", watts: 800, qty: 1, hours: 6, nightHours: 4 },
+    { name: "Fridge", watts: 150, qty: 1, hours: 24, nightHours: 12 },
+  ]);
   assert.equal(r.peakW, 950);
   assert.equal(r.inverterKva, 1.5);
 });

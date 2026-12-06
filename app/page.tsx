@@ -15,7 +15,12 @@ export const revalidate = 300;
 
 export default async function HomePage() {
   const [categories, featured, best, newRes, saleRes, topReviews] = await Promise.all([
-    getTopCategories(), getFeatured(8), getBestSellers(3), searchProducts({ isNew: true, perPage: 8 }), searchProducts({ deals: true, perPage: 8 }), getTopReviews(3),
+    getTopCategories(),
+    getFeatured(8),
+    getBestSellers(3),
+    searchProducts({ isNew: true, perPage: 8 }),
+    searchProducts({ deals: true, perPage: 8 }),
+    getTopReviews(3),
   ]);
   const newArrivals = newRes.items;
   const onSale = saleRes.items;
@@ -30,7 +35,15 @@ export default async function HomePage() {
 
       {/* 3 ─ FEATURED */}
       <section className="section container">
-        <SectionHeader eyebrow="Featured" title="The Newcastle line‑up." action={<Link href="/shop" className="link-arrow">View all products <ChevronRight className="h-4 w-4" /></Link>} />
+        <SectionHeader
+          eyebrow="Featured"
+          title="The Newcastle line‑up."
+          action={
+            <Link href="/shop" className="link-arrow">
+              View all products <ChevronRight className="h-4 w-4" />
+            </Link>
+          }
+        />
         <ProductGrid products={featured} />
       </section>
 
@@ -38,17 +51,38 @@ export default async function HomePage() {
       {onSale.length > 0 && (
         <section className="section bg-cloud dark:bg-[#1D1D1F]">
           <div className="container">
-            <SectionHeader center eyebrow="On sale" title="15% off selected models." subtitle="Standing air conditioners, home theatre, gas hob and range hood, while stocks last." />
+            <SectionHeader
+              center
+              eyebrow="On sale"
+              title="15% off selected models."
+              subtitle="Standing air conditioners, home theatre, gas hob and range hood, while stocks last."
+            />
             <ProductGrid products={onSale} />
-            <div className="mt-10 text-center"><Link href="/deals" className="link-arrow">See all deals <ChevronRight className="h-4 w-4" /></Link></div>
+            <div className="mt-10 text-center">
+              <Link href="/deals" className="link-arrow">
+                See all deals <ChevronRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </section>
       )}
 
       {/* 4 ─ BEST SELLERS */}
       <section className="section container">
-        <SectionHeader eyebrow="Best sellers" title="Our top 3 best sellers." action={<Link href="/shop?best=1" className="link-arrow">Shop best sellers <ChevronRight className="h-4 w-4" /></Link>} />
-        <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3">{best.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+        <SectionHeader
+          eyebrow="Best sellers"
+          title="Our top 3 best sellers."
+          action={
+            <Link href="/shop?best=1" className="link-arrow">
+              Shop best sellers <ChevronRight className="h-4 w-4" />
+            </Link>
+          }
+        />
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3">
+          {best.map((p) => (
+            <ProductCard key={p.id} p={p} />
+          ))}
+        </div>
       </section>
 
       {spotlight && <Spotlight spotlight={spotlight} />}

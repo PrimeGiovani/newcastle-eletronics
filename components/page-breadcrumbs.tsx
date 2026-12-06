@@ -11,7 +11,15 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
         {all.map((it, i) => (
           <li key={it.path} className="flex items-center gap-1">
             {i > 0 && <ChevronRight className="h-3.5 w-3.5" aria-hidden />}
-            {i === all.length - 1 ? <span aria-current="page" className="line-clamp-1 text-foreground">{it.name}</span> : <Link href={it.path} className="hover:text-foreground">{it.name}</Link>}
+            {i === all.length - 1 ? (
+              <span aria-current="page" className="line-clamp-1 text-foreground">
+                {it.name}
+              </span>
+            ) : (
+              <Link href={it.path} className="hover:text-foreground">
+                {it.name}
+              </Link>
+            )}
           </li>
         ))}
       </ol>

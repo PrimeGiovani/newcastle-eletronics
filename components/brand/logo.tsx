@@ -8,7 +8,12 @@ export function Logo({ size = "md", priority, className }: { size?: "md" | "lg";
     <span className={cn("inline-flex flex-col items-start leading-none", className)}>
       <Image src="/logo.png" alt="" width={877} height={160} priority={priority} className={cn(h, "w-auto dark:hidden")} />
       <Image src="/logo-white.png" alt="" width={877} height={160} priority={priority} className={cn(h, "hidden w-auto dark:block")} />
-      <span className="mt-1 w-full text-right text-[9px] font-semibold uppercase tracking-[.42em] text-ink-soft sm:text-[10px] dark:text-white/70" aria-hidden>Electronics</span>
+      <span
+        className="mt-1 w-full text-right text-[9px] font-semibold uppercase tracking-[.42em] text-ink-soft dark:text-white/70 sm:text-[10px]"
+        aria-hidden
+      >
+        Electronics
+      </span>
       <span className="sr-only">Newcastle Electronics</span>
     </span>
   );

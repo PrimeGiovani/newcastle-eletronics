@@ -11,7 +11,17 @@ export function BundleAdd({ products }: { products: CartProduct[] }) {
     <div className="text-center lg:w-56">
       <p className="text-sm text-muted-foreground">Total for {products.length} items</p>
       <p className="text-2xl font-semibold">{formatNaira(total)}</p>
-      <Button className="mt-3 w-full" disabled={!available.length} onClick={() => { available.forEach((p) => add(p)); notify(`${available.length} items added to cart`); }}><ShoppingBag />Add all to cart</Button>
+      <Button
+        className="mt-3 w-full"
+        disabled={!available.length}
+        onClick={() => {
+          available.forEach((p) => add(p));
+          notify(`${available.length} items added to cart`);
+        }}
+      >
+        <ShoppingBag />
+        Add all to cart
+      </Button>
     </div>
   );
 }

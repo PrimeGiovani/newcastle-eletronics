@@ -13,7 +13,9 @@ export const metadata: Metadata = { title: "Confirm", robots: { index: false, fo
 export default function ConfirmPage() {
   return (
     <section className="container flex min-h-[60vh] items-center justify-center py-12">
-      <Suspense><ConfirmCard /></Suspense>
+      <Suspense>
+        <ConfirmCard />
+      </Suspense>
     </section>
   );
 }

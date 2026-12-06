@@ -83,7 +83,9 @@ Without these, emails are skipped and logged to the server console.
 5. Email DNS: add the Resend SPF/DKIM records, plus `_dmarc TXT "v=DMARC1; p=quarantine"`.
 
 ## Checking your setup
+
 Open `https://YOUR-DOMAIN/api/health?token=YOUR_CRON_SECRET`. It reports, for every integration:
+
 - whether the variable is set
 - whether the key actually works (Paystack and Supabase are contacted live)
 - test or live mode
@@ -96,11 +98,13 @@ Key values are never shown. `"paymentsReady": true` means checkout will work.
 ## Troubleshooting payments and emails
 
 **A customer paid but saw "We couldn't confirm your payment"**
+
 1. Open the order in Admin → Orders and click **Check payment with Paystack**. If Paystack has the payment, the order becomes Paid, stock is deducted and the receipt and staff alert are sent.
 2. Check `NEXT_PUBLIC_SITE_URL` is exactly `https://www.newcastleelectronics.com` (no trailing slash). Paystack sends customers back to this address. `/api/health` warns if it doesn't match the site.
 3. Check the webhook URL is set in Paystack for the mode you're using (Test or Live). Paystack → Settings → API Keys & Webhooks.
 
 **Staff alerts (new order emails) don't arrive**
+
 1. Open `/api/health?token=YOUR_CRON_SECRET&testEmail=1`. `TEST_EMAIL` shows Resend's exact answer.
 2. "domain is not verified": verify `newcastleelectronics.com` in Resend → Domains and make `EMAIL_FROM` use that domain.
 3. "sent" but nothing arrives: look in spam, then in Resend → Emails (it shows Delivered, Bounced or Complained for each address). A bounce usually means that mailbox doesn't exist yet at your email host.
@@ -122,13 +126,13 @@ Key values are never shown. `"paymentsReady": true` means checkout will work.
 
 ## 7. Environment variables
 
-| Variable | Where | Required for |
-|---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | public | Canonical URLs, sitemap, Paystack callback |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | public | WhatsApp buttons (digits only, e.g. `2348031234567`) |
-| `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public | Catalogue from the database, auth |
-| `SUPABASE_SERVICE_ROLE_KEY` | **server** | Checkout, webhooks, leads, invoices |
-| `PAYSTACK_SECRET_KEY` | **server** | Payments |
-| `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` | public | Reserved for inline/popup checkout |
-| `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_NOTIFY_EMAIL` | server | Receipts and admin alerts |
-| `CRON_SECRET` | server | Protects the cron endpoint |
+| Variable                                                     | Where      | Required for                                         |
+| ------------------------------------------------------------ | ---------- | ---------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                                       | public     | Canonical URLs, sitemap, Paystack callback           |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER`                                | public     | WhatsApp buttons (digits only, e.g. `2348031234567`) |
+| `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public     | Catalogue from the database, auth                    |
+| `SUPABASE_SERVICE_ROLE_KEY`                                  | **server** | Checkout, webhooks, leads, invoices                  |
+| `PAYSTACK_SECRET_KEY`                                        | **server** | Payments                                             |
+| `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY`                            | public     | Reserved for inline/popup checkout                   |
+| `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_NOTIFY_EMAIL`         | server     | Receipts and admin alerts                            |
+| `CRON_SECRET`                                                | server     | Protects the cron endpoint                           |

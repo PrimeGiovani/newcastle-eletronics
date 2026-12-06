@@ -11,7 +11,8 @@ export function couponDiscount(c: Coupon | null, subtotal: number): { discount: 
 }
 
 /** A product can be bought online only if it's available and has a public price. */
-export const isPurchasable = (p: Pick<Product, "comingSoon" | "priceOnRequest" | "price">) => !p.comingSoon && !p.priceOnRequest && p.price > 0;
+export const isPurchasable = (p: Pick<Product, "comingSoon" | "priceOnRequest" | "price">) =>
+  !p.comingSoon && !p.priceOnRequest && p.price > 0;
 
 /**
  * Authoritative server-side totals. Never trust client prices.
@@ -23,5 +24,13 @@ export function computeTotals(args: { lines: { product: Product; quantity: numbe
   // Free-shipping threshold is checked on the goods value before any coupon discount
   const ship = shippingQuote(subtotal, args.method);
   const total = subtotal - discount + ship.fee;
-  return { subtotal, discount, couponError, shippingFee: ship.fee, freeShipping: ship.free, shippingToBeArranged: ship.arrangeLater, total };
+  return {
+    subtotal,
+    discount,
+    couponError,
+    shippingFee: ship.fee,
+    freeShipping: ship.free,
+    shippingToBeArranged: ship.arrangeLater,
+    total,
+  };
 }

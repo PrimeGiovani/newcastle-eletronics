@@ -1,12 +1,14 @@
 # Architecture
 
 ## Stack
+
 - **Framework:** Next.js 15 (App Router, React Server Components, Server Actions), React 19, TypeScript (strict)
 - **Styling:** Tailwind CSS 3 with shadcn/ui conventions: `components.json`, CSS-variable theme, `cva` variants in `components/ui`. Apple/Samsung-inspired design system (see README → Design system). Light and dark mode via `next-themes`.
 - **Backend:** Supabase (Postgres, Auth, Storage), Paystack and Resend
 - **Hosting:** Vercel (Paris region + cron), with Cloudflare in front for DNS and WAF
 
 ## Folder structure
+
 ```
 app/
   page.tsx                     Homepage (15 sections)
@@ -58,24 +60,27 @@ middleware.ts                  Session refresh + /account and /admin gate
 ```
 
 ## Database schema
-| Domain | Tables |
-|---|---|
+
+| Domain          | Tables                                                                                                                                    |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | Users and roles | `auth.users` (Supabase), `profiles` (role: customer / staff / admin), `addresses`, `payment_methods` (Paystack authorisation tokens only) |
-| Catalogue | `categories` (self-referencing tree), `brands`, `products` (generated `tsvector` search column), `product_images` |
-| Inventory | `inventory` (quantity, reserved, low-stock threshold), `inventory_movements` (audit log); views `low_stock`, `product_listing` |
-| Orders | `orders` (address snapshot, totals, ETA, tracking), `order_items` (price snapshot), `order_events` (timeline), `payments`, `returns` |
-| Shipping | Rules in code (`lib/nigeria.ts`); `orders.shipping_to_be_arranged` flags orders under ₦2M |
-| Marketing | `coupons`, `promotions`, `carts` (abandoned-cart tracking), `newsletter_subscribers` |
-| Engagement | `reviews` (photos, verified purchase; a trigger keeps product ratings up to date), `wishlists` |
-| Service | `support_tickets`, `ticket_messages`, `leads` (quote / contact / installation), `solar_consultations` |
+| Catalogue       | `categories` (self-referencing tree), `brands`, `products` (generated `tsvector` search column), `product_images`                         |
+| Inventory       | `inventory` (quantity, reserved, low-stock threshold), `inventory_movements` (audit log); views `low_stock`, `product_listing`            |
+| Orders          | `orders` (address snapshot, totals, ETA, tracking), `order_items` (price snapshot), `order_events` (timeline), `payments`, `returns`      |
+| Shipping        | Rules in code (`lib/nigeria.ts`); `orders.shipping_to_be_arranged` flags orders under ₦2M                                                 |
+| Marketing       | `coupons`, `promotions`, `carts` (abandoned-cart tracking), `newsletter_subscribers`                                                      |
+| Engagement      | `reviews` (photos, verified purchase; a trigger keeps product ratings up to date), `wishlists`                                            |
+| Service         | `support_tickets`, `ticket_messages`, `leads` (quote / contact / installation), `solar_consultations`                                     |
 
 Key functions:
+
 - `confirm_order_payment()`: atomic and idempotent payment fulfilment. Service role only.
 - `adjust_stock()`: staff only, writes an audit row.
 - `track_order()`: public lookup that requires a matching email or phone number.
 - `is_staff()` / `is_admin()`: role checks used throughout RLS.
 
 ## Security model
+
 - **Authentication:** Supabase Auth (email/password and Google OAuth, PKCE). Sessions are stored in HTTP-only cookies and refreshed in middleware.
 - **Authorisation:** three layers.
   1. Middleware gate on `/account` and `/admin`.
@@ -89,31 +94,36 @@ Key functions:
 - **Headers:** HSTS preload, nosniff, frame-options, referrer-policy, permissions-policy.
 
 ## SEO
+
 - Dynamic `generateMetadata` on category, product and search pages, with canonical URLs and Open Graph/Twitter cards. A generated OG image is included.
 - JSON-LD: Organization + ElectronicsStore, WebSite with SearchAction, Product (Offer, AggregateRating, Reviews, shipping, return policy), BreadcrumbList, CollectionPage/ItemList, FAQPage.
 - `sitemap.xml` covers every product and category. `robots.txt` blocks private and duplicate URLs, and filtered `/shop` URLs are `noindex`.
 - Clean URLs: `/category/1-5hp-split-unit`, `/product/lg-1-5hp-dualcool-inverter-split-ac`.
 
 ## Performance
+
 - Product and category pages are statically generated with ISR (10 minutes). The homepage revalidates every 5 minutes.
 - `next/image` serves AVIF/WebP with responsive `sizes`. Only the LCP image gets `priority`.
 - Fonts are self-hosted with `next/font`. Lucide icons are tree-shaken (`optimizePackageImports`).
 - About 103 kB of shared JS. Most components are Server Components, and client components are limited to interactive parts.
 
 ## Order & payment flow
-| Payment | Flow | Stock |
-|---|---|---|
-| **Paystack** (delivery or pickup) | pending → *(Paystack webhook / callback verified)* **paid** → processing → shipped → delivered, or → ready_for_pickup → collected | Deducted when paid. Orders still unpaid after 24h are checked with Paystack, then confirmed or auto-cancelled. |
-| **Pay at store** (pickup only) | pending, with a "reserved until" date (3 days) → *staff clicks "Mark as paid in store" (cash / POS / transfer)* **paid** → ready_for_pickup → collected | **Held** (`inventory.reserved`) when the order is placed and deducted when paid. Expired holds are released by the daily cron, and the customer is emailed. |
+
+| Payment                           | Flow                                                                                                                                                    | Stock                                                                                                                                                       |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Paystack** (delivery or pickup) | pending → _(Paystack webhook / callback verified)_ **paid** → processing → shipped → delivered, or → ready_for_pickup → collected                       | Deducted when paid. Orders still unpaid after 24h are checked with Paystack, then confirmed or auto-cancelled.                                              |
+| **Pay at store** (pickup only)    | pending, with a "reserved until" date (3 days) → _staff clicks "Mark as paid in store" (cash / POS / transfer)_ **paid** → ready_for_pickup → collected | **Held** (`inventory.reserved`) when the order is placed and deducted when paid. Expired holds are released by the daily cron, and the customer is emailed. |
 
 Emails: Paystack paid → receipt to the customer and an alert to `ADMIN_NOTIFY_EMAIL`. Pay at store → "Order received – pay at showroom" to the customer, plus a staff alert, as soon as the order is placed; then a receipt when it's marked paid. Status changes email the customer when "Email customer" is ticked. Sending requires Resend (`RESEND_API_KEY`, `EMAIL_FROM`).
 
 ## Testing
+
 - `npm test` runs the Node test runner: solar sizing, phone validation, shipping, coupons and server totals.
 - The SQL migrations were applied to PostgreSQL 16 with a Supabase auth/storage shim. That run covered payment idempotency, stock decrement, RLS isolation, role-escalation protection and order-tracking access control.
 - An end-to-end browser flow (Playwright) was run: add to cart, coupon, save for later, state shipping, all checkout steps, compare, wishlist, filters, mobile menu and the WhatsApp widget.
 
 ## Known limitations and next steps
+
 - **Rate limiter:** in-memory, per instance. Move to Upstash Redis for strict global limits.
 - **LGAs:** full lists for the 6 highest-volume states. Other states use free-text entry. Extend `LGAS` in `lib/nigeria.ts`.
 - **Newsletter:** sign-ups are collected. Campaigns are sent through an ESP (Resend Broadcasts, Mailchimp, Brevo) from the exported list.

@@ -4,7 +4,7 @@ export type Appliance = { name: string; watts: number; qty: number; hours: numbe
 export const APPLIANCE_PRESETS: Appliance[] = [
   { name: "LED bulb", watts: 10, qty: 10, hours: 8, nightHours: 6 },
   { name: "Ceiling / standing fan", watts: 75, qty: 3, hours: 10, nightHours: 8 },
-  { name: "TV (LED 55\")", watts: 120, qty: 1, hours: 6, nightHours: 4 },
+  { name: 'TV (LED 55")', watts: 120, qty: 1, hours: 6, nightHours: 4 },
   { name: "Refrigerator", watts: 150, qty: 1, hours: 24, nightHours: 12 },
   { name: "1HP inverter AC", watts: 800, qty: 1, hours: 6, nightHours: 4 },
   { name: "1.5HP inverter AC", watts: 1100, qty: 0, hours: 6, nightHours: 4 },

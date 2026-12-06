@@ -20,12 +20,18 @@ test("shop lists products and a product page opens", async ({ page }) => {
 test("browse → add to cart → cart → checkout form", async ({ page }) => {
   // A deals/shop product that is purchasable (not coming soon / price on request).
   await page.goto("/shop");
-  const links = await page.locator('a[href^="/product/"]').evaluateAll((els) => [...new Set(els.map((e) => (e as HTMLAnchorElement).getAttribute("href")!))]);
+  const links = await page
+    .locator('a[href^="/product/"]')
+    .evaluateAll((els) => [...new Set(els.map((e) => (e as HTMLAnchorElement).getAttribute("href")!))]);
   let added = false;
   for (const href of links.slice(0, 15)) {
     await page.goto(href);
     const add = page.getByRole("button", { name: "Add to Cart" }).first();
-    if (await add.isVisible() && (await add.isEnabled())) { await add.click(); added = true; break; }
+    if ((await add.isVisible()) && (await add.isEnabled())) {
+      await add.click();
+      added = true;
+      break;
+    }
   }
   expect(added, "found a purchasable product").toBe(true);
 

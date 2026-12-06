@@ -6,12 +6,19 @@ import { site } from "./config";
 /** `to` may be one address or several separated by commas (e.g. ADMIN_NOTIFY_EMAIL="admin@…, sales@…"). */
 export async function sendEmail(to: string, subject: string, html: string): Promise<{ ok: boolean; error?: string }> {
   const key = process.env.RESEND_API_KEY;
-  const recipients = to.split(",").map((t) => t.trim()).filter(Boolean);
-  if (!key) { console.warn(`[email] skipped – RESEND_API_KEY not set: "${subject}"`); return { ok: false, error: "RESEND_API_KEY is not set" }; }
+  const recipients = to
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
+  if (!key) {
+    console.warn(`[email] skipped – RESEND_API_KEY not set: "${subject}"`);
+    return { ok: false, error: "RESEND_API_KEY is not set" };
+  }
   if (!recipients.length) return { ok: false, error: "no recipient" };
   try {
     const res = await fetch("https://api.resend.com/emails", {
-      method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: process.env.EMAIL_FROM ?? `${site.name} <onboarding@resend.dev>`, to: recipients, subject, html }),
     });
     if (!res.ok) {
@@ -26,9 +33,22 @@ export async function sendEmail(to: string, subject: string, html: string): Prom
   }
 }
 
-type ReceiptOrder = { reference: string; customer_name: string; total: number; subtotal: number; shipping_fee: number; discount: number; items: { name: string; quantity: number; unit_price: number }[] };
+type ReceiptOrder = {
+  reference: string;
+  customer_name: string;
+  total: number;
+  subtotal: number;
+  shipping_fee: number;
+  discount: number;
+  items: { name: string; quantity: number; unit_price: number }[];
+};
 export function receiptHtml(o: ReceiptOrder) {
-  const rows = o.items.map((i) => `<tr><td style="padding:8px 0">${escapeHtml(i.name)} × ${i.quantity}</td><td align="right">${formatNaira(i.unit_price * i.quantity)}</td></tr>`).join("");
+  const rows = o.items
+    .map(
+      (i) =>
+        `<tr><td style="padding:8px 0">${escapeHtml(i.name)} × ${i.quantity}</td><td align="right">${formatNaira(i.unit_price * i.quantity)}</td></tr>`,
+    )
+    .join("");
   return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#1C1F26">
   <h2 style="color:#0A1F44">Thank you for your order, ${escapeHtml(o.customer_name)}!</h2>
   <p>Order <b>${escapeHtml(o.reference)}</b> has been paid successfully.</p>
@@ -44,11 +64,23 @@ export function receiptHtml(o: ReceiptOrder) {
 const wrap = (inner: string) => `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#1D1D1F">${inner}
   <p style="color:#666;font-size:12px;margin-top:24px">${site.name} · ${site.addressLine}<br>Call ${site.phone} · WhatsApp ${site.whatsappDisplay} · ${site.email}</p></div>`;
 const itemRows = (items: { name: string; quantity: number; unit_price: number }[]) =>
-  items.map((i) => `<tr><td style="padding:6px 0">${escapeHtml(i.name)} × ${i.quantity}</td><td align="right">${formatNaira(i.unit_price * i.quantity)}</td></tr>`).join("");
-const fmtDate = (d: string | Date) => new Date(d).toLocaleDateString("en-NG", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  items
+    .map(
+      (i) =>
+        `<tr><td style="padding:6px 0">${escapeHtml(i.name)} × ${i.quantity}</td><td align="right">${formatNaira(i.unit_price * i.quantity)}</td></tr>`,
+    )
+    .join("");
+const fmtDate = (d: string | Date) =>
+  new Date(d).toLocaleDateString("en-NG", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
 /** Pay-at-store: sent immediately when the reservation is made. */
-export function inStoreReservedHtml(o: { reference: string; customer_name: string; total: number; hold_until: string; items: { name: string; quantity: number; unit_price: number }[] }) {
+export function inStoreReservedHtml(o: {
+  reference: string;
+  customer_name: string;
+  total: number;
+  hold_until: string;
+  items: { name: string; quantity: number; unit_price: number }[];
+}) {
   return wrap(`<h2 style="color:#1D1D1F">Order received – please pay at our showroom</h2>
   <p>Hi ${escapeHtml(o.customer_name)}, thank you for your order. Your items are <b>reserved for you until ${fmtDate(o.hold_until)}</b>.</p>
   <p style="font-size:18px">Order number: <b>${escapeHtml(o.reference)}</b></p>
@@ -64,7 +96,11 @@ export function inStoreExpiredHtml(o: { reference: string; customer_name: string
   <p>Still interested? Place a new order at <a href="${site.url}" style="color:#0071E3">${site.url.replace("https://", "")}</a> or WhatsApp us on ${site.whatsappLocal}.</p>`);
 }
 /** Status update email (admin "Email customer" tick). */
-export function statusUpdateHtml(o: { reference: string; customer_name: string }, status: string, extra: { tracking?: string; carrier?: string; pickup?: boolean }) {
+export function statusUpdateHtml(
+  o: { reference: string; customer_name: string },
+  status: string,
+  extra: { tracking?: string; carrier?: string; pickup?: boolean },
+) {
   const msg: Record<string, string> = {
     processing: "We're preparing your order.",
     ready_for_pickup: `Good news – your order is <b>ready for pickup</b> at our showroom: ${site.addressLine} (${site.hours}). Please bring your order number.`,

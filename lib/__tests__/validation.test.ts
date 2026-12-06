@@ -27,7 +27,10 @@ test("checkout: email is lowercased, coupon uppercased", () => {
 });
 
 test("checkout: pay-in-store only with pickup", () => {
-  assert.equal(checkoutSchema.safeParse({ customer, deliveryMethod: "standard", shipping: address, paymentMethod: "in_store", items }).success, false);
+  assert.equal(
+    checkoutSchema.safeParse({ customer, deliveryMethod: "standard", shipping: address, paymentMethod: "in_store", items }).success,
+    false,
+  );
   assert.equal(checkoutSchema.safeParse({ customer, deliveryMethod: "pickup", paymentMethod: "in_store", items }).success, true);
 });
 

@@ -18,5 +18,7 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|robots.txt|sitemap.xml|api/paystack/webhook|.*\\.(?:png|jpg|jpeg|svg|webp|avif)$).*)"],
+  matcher: [
+    "/((?!_next/static|_next/image|favicon.ico|icon.svg|robots.txt|sitemap.xml|api/paystack/webhook|.*\\.(?:png|jpg|jpeg|svg|webp|avif)$).*)",
+  ],
 };

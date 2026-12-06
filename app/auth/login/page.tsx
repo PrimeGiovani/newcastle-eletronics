@@ -5,7 +5,9 @@ export const metadata: Metadata = { title: "Sign in", robots: { index: false, fo
 export default function LoginPage() {
   return (
     <section className="container flex min-h-[70vh] items-center justify-center py-12">
-      <Suspense><AuthForm /></Suspense>
+      <Suspense>
+        <AuthForm />
+      </Suspense>
     </section>
   );
 }

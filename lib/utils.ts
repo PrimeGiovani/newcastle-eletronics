@@ -8,7 +8,13 @@ const naira = new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN
 export const formatNaira = (n: number) => naira.format(n).replace("NGN", "₦").replace(/\s/, "");
 
 export const slugify = (s: string) =>
-  s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_-]+/g, "-").replace(/^-+|-+$/g, "");
+  s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^\w\s-]/g, "")
+    .trim()
+    .replace(/[\s_-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 
 export const discountPct = (price: number, compareAt?: number | null) =>
   compareAt && compareAt > price ? Math.round(((compareAt - price) / compareAt) * 100) : 0;

@@ -23,6 +23,6 @@ export async function GET(req: Request) {
   }
   const msg = isReset
     ? "That reset link couldn't be used (it may have expired, or been opened in a different browser). Please request a new one."
-    : supaError ?? "Could not sign you in. Please try again.";
+    : (supaError ?? "Could not sign you in. Please try again.");
   return NextResponse.redirect(new URL(`${isReset ? "/auth/reset" : "/auth/login"}?error=${encodeURIComponent(msg)}`, url.origin));
 }

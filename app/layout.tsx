@@ -18,15 +18,28 @@ export const metadata: Metadata = {
   title: { default: `${site.name} | Inverter ACs, Appliances, Sound & Solar in Nigeria`, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
-  keywords: ["Newcastle air conditioner", "inverter AC price Nigeria", "Newcastle gas cooker", "sound bar Nigeria", "home appliances Nigeria", "solar inverter Lagos", "lithium battery Nigeria"],
+  keywords: [
+    "Newcastle air conditioner",
+    "inverter AC price Nigeria",
+    "Newcastle gas cooker",
+    "sound bar Nigeria",
+    "home appliances Nigeria",
+    "solar inverter Lagos",
+    "lithium battery Nigeria",
+  ],
   openGraph: { type: "website", siteName: site.name, locale: "en_NG", url: "/", title: site.name, description: site.description },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true, googleBot: { "max-image-preview": "large" } },
   formatDetection: { telephone: true },
 };
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#000000" }],
-  width: "device-width", initialScale: 1, viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

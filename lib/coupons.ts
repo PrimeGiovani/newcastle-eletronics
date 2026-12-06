@@ -14,4 +14,12 @@ export async function findCoupon(code?: string | null): Promise<Coupon | null> {
   return mapC(data);
 }
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const mapC = (d: any): Coupon => ({ code: d.code, type: d.type, value: Number(d.value), minSubtotal: Number(d.min_subtotal), maxDiscount: d.max_discount ? Number(d.max_discount) : null, expiresAt: d.expires_at, active: d.active });
+const mapC = (d: any): Coupon => ({
+  code: d.code,
+  type: d.type,
+  value: Number(d.value),
+  minSubtotal: Number(d.min_subtotal),
+  maxDiscount: d.max_discount ? Number(d.max_discount) : null,
+  expiresAt: d.expires_at,
+  active: d.active,
+});

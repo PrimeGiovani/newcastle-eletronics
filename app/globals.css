@@ -5,22 +5,22 @@
 /* Palette: #FFFFFF · #F5F5F7 · #1D1D1F, Apple blue #0071E3 for actions */
 @layer base {
   :root {
-    --background: 0 0% 100%;            /* #FFFFFF */
-    --foreground: 240 3% 12%;           /* #1D1D1F */
+    --background: 0 0% 100%; /* #FFFFFF */
+    --foreground: 240 3% 12%; /* #1D1D1F */
     --card: 0 0% 100%;
     --card-foreground: 240 3% 12%;
-    --primary: 240 3% 12%;              /* #1D1D1F – primary pills */
+    --primary: 240 3% 12%; /* #1D1D1F – primary pills */
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 11% 96%;           /* #F5F5F7 */
+    --secondary: 240 11% 96%; /* #F5F5F7 */
     --secondary-foreground: 240 3% 12%;
-    --muted: 240 11% 96%;               /* #F5F5F7 */
-    --muted-foreground: 240 2% 44%;     /* #6E6E73 */
-    --accent: 211 100% 45%;             /* #0071E3 */
+    --muted: 240 11% 96%; /* #F5F5F7 */
+    --muted-foreground: 240 2% 44%; /* #6E6E73 */
+    --accent: 211 100% 45%; /* #0071E3 */
     --accent-foreground: 0 0% 100%;
     --destructive: 0 72% 46%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 9% 91%;               /* #E8E8ED */
-    --input: 240 6% 84%;                /* #D2D2D7 */
+    --border: 240 9% 91%; /* #E8E8ED */
+    --input: 240 6% 84%; /* #D2D2D7 */
     --ring: 211 100% 45%;
     --radius: 1.125rem;
   }
@@ -39,40 +39,110 @@
     --input: 240 3% 26%;
     --ring: 211 100% 55%;
   }
-  * { @apply border-border; }
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
   /* Respect iPhone notch / home indicator */
-  body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
-  input, select, textarea, button { font: inherit; }
-  input[type="search"]::-webkit-search-decoration, input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
-  body { @apply bg-background text-foreground antialiased; font-feature-settings: "cv11", "ss01", "ss03"; letter-spacing: -.011em; }
-  h1, h2, h3 { text-wrap: balance; letter-spacing: -.025em; }
-  ::selection { background: #0071E3; color: #fff; }
-  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01", "ss03";
+    letter-spacing: -0.011em;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+  ::selection {
+    background: #0071e3;
+    color: #fff;
+  }
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+  }
 }
 
 @layer components {
   /* Apple-style section rhythm */
-  .section { @apply py-20 sm:py-28; }
-  .eyebrow { @apply text-sm font-semibold text-flame; }
-  .headline { @apply font-display text-4xl font-semibold tracking-tightest sm:text-5xl lg:text-6xl; }
-  .subhead { @apply mt-4 text-lg text-ink-muted sm:text-xl dark:text-muted-foreground; }
-  .link-arrow { @apply inline-flex items-center gap-1 text-[17px] font-normal text-electric hover:underline underline-offset-4; }
-  .tile { @apply relative overflow-hidden rounded-[28px] bg-cloud dark:bg-muted; }
+  .section {
+    @apply py-20 sm:py-28;
+  }
+  .eyebrow {
+    @apply text-sm font-semibold text-flame;
+  }
+  .headline {
+    @apply font-display text-4xl font-semibold tracking-tightest sm:text-5xl lg:text-6xl;
+  }
+  .subhead {
+    @apply mt-4 text-lg text-ink-muted dark:text-muted-foreground sm:text-xl;
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-1 text-[17px] font-normal text-electric underline-offset-4 hover:underline;
+  }
+  .tile {
+    @apply relative overflow-hidden rounded-[28px] bg-cloud dark:bg-muted;
+  }
 }
 
 @layer utilities {
-  .no-scrollbar::-webkit-scrollbar { display: none; }
-  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
 }
 
 /* Scroll-driven reveal (progressive enhancement – static where unsupported) */
 @supports (animation-timeline: view()) {
-  .reveal { animation: fade-up linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+  .reveal {
+    animation: fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+  }
 }
-@keyframes fade-up { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  .reveal { animation: none !important; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    animation: none !important;
+  }
 }

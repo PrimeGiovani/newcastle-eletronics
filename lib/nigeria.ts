@@ -2,25 +2,142 @@
 export type Zone = "lagos" | "south-west" | "fct" | "south" | "north";
 
 export const STATES: { name: string; zone: Zone }[] = [
-  ["Abia", "south"], ["Adamawa", "north"], ["Akwa Ibom", "south"], ["Anambra", "south"], ["Bauchi", "north"],
-  ["Bayelsa", "south"], ["Benue", "north"], ["Borno", "north"], ["Cross River", "south"], ["Delta", "south"],
-  ["Ebonyi", "south"], ["Edo", "south"], ["Ekiti", "south-west"], ["Enugu", "south"], ["FCT - Abuja", "fct"],
-  ["Gombe", "north"], ["Imo", "south"], ["Jigawa", "north"], ["Kaduna", "north"], ["Kano", "north"],
-  ["Katsina", "north"], ["Kebbi", "north"], ["Kogi", "north"], ["Kwara", "north"], ["Lagos", "lagos"],
-  ["Nasarawa", "north"], ["Niger", "north"], ["Ogun", "south-west"], ["Ondo", "south-west"], ["Osun", "south-west"],
-  ["Oyo", "south-west"], ["Plateau", "north"], ["Rivers", "south"], ["Sokoto", "north"], ["Taraba", "north"],
-  ["Yobe", "north"], ["Zamfara", "north"],
+  ["Abia", "south"],
+  ["Adamawa", "north"],
+  ["Akwa Ibom", "south"],
+  ["Anambra", "south"],
+  ["Bauchi", "north"],
+  ["Bayelsa", "south"],
+  ["Benue", "north"],
+  ["Borno", "north"],
+  ["Cross River", "south"],
+  ["Delta", "south"],
+  ["Ebonyi", "south"],
+  ["Edo", "south"],
+  ["Ekiti", "south-west"],
+  ["Enugu", "south"],
+  ["FCT - Abuja", "fct"],
+  ["Gombe", "north"],
+  ["Imo", "south"],
+  ["Jigawa", "north"],
+  ["Kaduna", "north"],
+  ["Kano", "north"],
+  ["Katsina", "north"],
+  ["Kebbi", "north"],
+  ["Kogi", "north"],
+  ["Kwara", "north"],
+  ["Lagos", "lagos"],
+  ["Nasarawa", "north"],
+  ["Niger", "north"],
+  ["Ogun", "south-west"],
+  ["Ondo", "south-west"],
+  ["Osun", "south-west"],
+  ["Oyo", "south-west"],
+  ["Plateau", "north"],
+  ["Rivers", "south"],
+  ["Sokoto", "north"],
+  ["Taraba", "north"],
+  ["Yobe", "north"],
+  ["Zamfara", "north"],
 ].map(([name, zone]) => ({ name, zone: zone as Zone }));
 
 /** LGAs for the highest-volume delivery states. Other states fall back to free-text LGA entry.
  *  To add a state, extend this map (full list: 774 LGAs – NBS / INEC). */
 export const LGAS: Record<string, string[]> = {
-  Lagos: ["Agege", "Ajeromi-Ifelodun", "Alimosho", "Amuwo-Odofin", "Apapa", "Badagry", "Epe", "Eti-Osa", "Ibeju-Lekki", "Ifako-Ijaiye", "Ikeja", "Ikorodu", "Kosofe", "Lagos Island", "Lagos Mainland", "Mushin", "Ojo", "Oshodi-Isolo", "Shomolu", "Surulere"],
+  Lagos: [
+    "Agege",
+    "Ajeromi-Ifelodun",
+    "Alimosho",
+    "Amuwo-Odofin",
+    "Apapa",
+    "Badagry",
+    "Epe",
+    "Eti-Osa",
+    "Ibeju-Lekki",
+    "Ifako-Ijaiye",
+    "Ikeja",
+    "Ikorodu",
+    "Kosofe",
+    "Lagos Island",
+    "Lagos Mainland",
+    "Mushin",
+    "Ojo",
+    "Oshodi-Isolo",
+    "Shomolu",
+    "Surulere",
+  ],
   "FCT - Abuja": ["Abaji", "Abuja Municipal (AMAC)", "Bwari", "Gwagwalada", "Kuje", "Kwali"],
-  Rivers: ["Abua/Odual", "Ahoada East", "Ahoada West", "Akuku-Toru", "Andoni", "Asari-Toru", "Bonny", "Degema", "Eleme", "Emohua", "Etche", "Gokana", "Ikwerre", "Khana", "Obio/Akpor", "Ogba/Egbema/Ndoni", "Ogu/Bolo", "Okrika", "Omuma", "Opobo/Nkoro", "Oyigbo", "Port Harcourt", "Tai"],
-  Oyo: ["Akinyele", "Egbeda", "Ibadan North", "Ibadan North-East", "Ibadan North-West", "Ibadan South-East", "Ibadan South-West", "Ido", "Ogbomosho North", "Ogbomosho South", "Oluyole", "Ona Ara", "Oyo East", "Oyo West", "Saki East", "Saki West"],
-  Kano: ["Dala", "Fagge", "Gwale", "Kano Municipal", "Kumbotso", "Nasarawa", "Tarauni", "Ungogo", "Dawakin Kudu", "Gezawa", "Kura", "Madobi", "Minjibir", "Warawa"],
-  Ogun: ["Abeokuta North", "Abeokuta South", "Ado-Odo/Ota", "Ifo", "Ijebu Ode", "Obafemi Owode", "Sagamu", "Ewekoro", "Ikenne", "Remo North"],
+  Rivers: [
+    "Abua/Odual",
+    "Ahoada East",
+    "Ahoada West",
+    "Akuku-Toru",
+    "Andoni",
+    "Asari-Toru",
+    "Bonny",
+    "Degema",
+    "Eleme",
+    "Emohua",
+    "Etche",
+    "Gokana",
+    "Ikwerre",
+    "Khana",
+    "Obio/Akpor",
+    "Ogba/Egbema/Ndoni",
+    "Ogu/Bolo",
+    "Okrika",
+    "Omuma",
+    "Opobo/Nkoro",
+    "Oyigbo",
+    "Port Harcourt",
+    "Tai",
+  ],
+  Oyo: [
+    "Akinyele",
+    "Egbeda",
+    "Ibadan North",
+    "Ibadan North-East",
+    "Ibadan North-West",
+    "Ibadan South-East",
+    "Ibadan South-West",
+    "Ido",
+    "Ogbomosho North",
+    "Ogbomosho South",
+    "Oluyole",
+    "Ona Ara",
+    "Oyo East",
+    "Oyo West",
+    "Saki East",
+    "Saki West",
+  ],
+  Kano: [
+    "Dala",
+    "Fagge",
+    "Gwale",
+    "Kano Municipal",
+    "Kumbotso",
+    "Nasarawa",
+    "Tarauni",
+    "Ungogo",
+    "Dawakin Kudu",
+    "Gezawa",
+    "Kura",
+    "Madobi",
+    "Minjibir",
+    "Warawa",
+  ],
+  Ogun: [
+    "Abeokuta North",
+    "Abeokuta South",
+    "Ado-Odo/Ota",
+    "Ifo",
+    "Ijebu Ode",
+    "Obafemi Owode",
+    "Sagamu",
+    "Ewekoro",
+    "Ikenne",
+    "Remo North",
+  ],
 };
 
 /** Orders at or above this subtotal get free delivery anywhere in Nigeria. */
@@ -29,7 +146,10 @@ export const FREE_SHIPPING_THRESHOLD = 2_000_000;
 /** "standard" = delivery to the customer's address; "pickup" = collect from the Newcastle showroom. */
 export type DeliveryMethod = "standard" | "pickup";
 export const DELIVERY_METHODS: Record<DeliveryMethod, { label: string; note: string }> = {
-  standard: { label: "Delivery to my address", note: "Free on orders of ₦2,000,000 and above. Below that, Newcastle will contact you to arrange shipping." },
+  standard: {
+    label: "Delivery to my address",
+    note: "Free on orders of ₦2,000,000 and above. Below that, Newcastle will contact you to arrange shipping.",
+  },
   pickup: { label: "Pick up at our showroom", note: "Free – 18 Oba Daudu St, Iyana Iba, Ojo, Lagos. We'll call when your order is ready." },
 };
 
@@ -57,10 +177,10 @@ export const shippingLabel = (q: ReturnType<typeof shippingQuote>, method: Deliv
 export function normalizePhone(input: string): string | null {
   let d = input.trim().replace(/[\s().\-/]/g, "");
   if (d.startsWith("00")) d = "+" + d.slice(2);
-  if (/^0[789][01]\d{8}$/.test(d)) return "+234" + d.slice(1);           // Nigerian mobile, local format
-  if (/^0[1-9]\d{7,9}$/.test(d)) return "+234" + d.slice(1);            // Nigerian landline, local format
-  if (/^234\d{8,10}$/.test(d)) d = "+" + d;                               // 234… without "+"
-  if (!/^\+[1-9]\d{7,14}$/.test(d)) return null;                           // E.164: 8–15 digits
+  if (/^0[789][01]\d{8}$/.test(d)) return "+234" + d.slice(1); // Nigerian mobile, local format
+  if (/^0[1-9]\d{7,9}$/.test(d)) return "+234" + d.slice(1); // Nigerian landline, local format
+  if (/^234\d{8,10}$/.test(d)) d = "+" + d; // 234… without "+"
+  if (!/^\+[1-9]\d{7,14}$/.test(d)) return null; // E.164: 8–15 digits
   if (d.startsWith("+234") && !/^\+234[1-9]\d{7,9}$/.test(d)) return null; // sanity-check Nigerian numbers
   return d;
 }

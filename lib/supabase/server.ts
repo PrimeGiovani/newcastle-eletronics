@@ -10,7 +10,13 @@ export async function createClient() {
   return createServerClient(SUPABASE_URL, SUPABASE_ANON, {
     cookies: {
       getAll: () => store.getAll(),
-      setAll: (list) => { try { list.forEach(({ name, value, options }) => store.set(name, value, options)); } catch { /* called from a Server Component */ } },
+      setAll: (list) => {
+        try {
+          list.forEach(({ name, value, options }) => store.set(name, value, options));
+        } catch {
+          /* called from a Server Component */
+        }
+      },
     },
   });
 }
