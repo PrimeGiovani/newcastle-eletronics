@@ -1,14 +1,16 @@
 "use client";
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { APPLIANCE_PRESETS, sizeSolarSystem, type Appliance } from "@/lib/solar";
+import { APPLIANCE_PRESETS, recommendSolarPackages, sizeSolarSystem, type Appliance, type SolarProduct } from "@/lib/solar";
 import { Button } from "@/components/ui/button";
 import { LeadForm } from "@/components/forms/lead-forms";
 
-export function SolarCalculator() {
+export function SolarCalculator({ products = [] }: { products?: SolarProduct[] }) {
   const [items, setItems] = useState<Appliance[]>(APPLIANCE_PRESETS);
   const [sun, setSun] = useState(4.5);
   const r = useMemo(() => sizeSolarSystem(items, { sunHours: sun }), [items, sun]);
+  const packages = useMemo(() => recommendSolarPackages(r, products), [r, products]);
   const set = (i: number, patch: Partial<Appliance>) => setItems((xs) => xs.map((x, j) => (j === i ? { ...x, ...patch } : x)));
   const cell = "h-10 w-full rounded-lg border bg-background px-2 text-base lg:h-9 lg:text-sm";
 
@@ -126,16 +128,16 @@ export function SolarCalculator() {
         </div>
       </div>
 
-      <aside className="h-fit space-y-4 rounded-[28px] bg-cloud p-7 dark:bg-muted lg:sticky lg:top-36" aria-live="polite">
+      <aside className="h-fit space-y-4 rounded-[28px] bg-cloud p-7 dark:bg-muted" aria-live="polite">
         <p className="text-sm font-semibold text-flame">Your estimated system</p>
         <dl className="grid grid-cols-2 gap-3">
           {[
             ["Daily power usage", `${r.dailyKwh} kWh`],
             ["Peak load", `${r.peakW.toLocaleString()} W`],
-            ["Recommended inverter", `${r.inverterKva} kVA hybrid`],
-            ["Battery storage", `${r.batteryKwh} kWh (${r.batteryModules}× 5kWh lithium)`],
-            ["Solar panels", `${r.panels} × 550W`],
-            ["Array size", `${r.arrayKw} kWp`],
+            ["Night-time usage", `${r.nightKwh} kWh`],
+            ["Inverter size", `${r.needKw} kW or more`],
+            ["Battery storage", `${r.needBatteryKwh} kWh`],
+            ["Solar array", `${(r.needPanelW / 1000).toFixed(2)} kWp`],
           ].map(([k, v]) => (
             <div key={k} className="rounded-2xl bg-white p-4 shadow-card dark:bg-card">
               <dt className="text-xs text-muted-foreground">{k}</dt>
@@ -143,9 +145,40 @@ export function SolarCalculator() {
             </div>
           ))}
         </dl>
+        {r.peakW > 0 && (
+          <div className="space-y-3">
+            <p className="text-sm font-semibold">Recommended Newcastle solutions</p>
+            {packages.length === 0 ? (
+              <p className="rounded-2xl bg-white p-4 text-sm shadow-card dark:bg-card">
+                This load is bigger than our standard packages. Request a free quote and our engineer will design a custom system for you.
+              </p>
+            ) : (
+              packages.map((pkg, i) => (
+                <div key={pkg.id} className="rounded-2xl bg-white p-4 shadow-card dark:bg-card">
+                  <p className="text-xs font-medium text-muted-foreground">
+                    Option {i + 1}: {pkg.title}
+                  </p>
+                  <ul className="mt-2 space-y-2 text-sm">
+                    {pkg.lines.map((l) => (
+                      <li key={l.role + l.slug} className="flex gap-2">
+                        <span className="shrink-0 font-semibold">{l.qty}×</span>
+                        <span>
+                          <Link href={`/product/${l.slug}`} className="font-medium hover:underline">
+                            {l.name}
+                          </Link>
+                          <span className="block text-xs text-muted-foreground">{l.detail}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            )}
+          </div>
+        )}
         <p className="text-xs text-muted-foreground">
-          Estimates include 25% inverter headroom, 90% battery depth-of-discharge and 20% system losses. A site survey confirms final
-          sizing.
+          Estimates include 25% inverter headroom, 90% battery depth-of-discharge and 20% system losses. A site survey confirms final sizing
+          and compatibility.
         </p>
         <a
           href="#consultation"
@@ -160,7 +193,7 @@ export function SolarCalculator() {
         <p className="mb-6 mt-1 text-muted-foreground">
           Your calculator results are attached automatically so our engineer can prepare an accurate proposal.
         </p>
-        <LeadForm type="solar_consultation" meta={{ ...r, sunHours: sun, appliances: items.filter((a) => a.qty > 0) }} />
+        <LeadForm type="solar_consultation" meta={{ ...r, sunHours: sun, appliances: items.filter((a) => a.qty > 0), packages }} />
       </div>
     </div>
   );
