@@ -1,4 +1,5 @@
 import "server-only";
+import type { SolarProduct } from "@/lib/solar";
 import { cache } from "react";
 import { isSupabaseConfigured } from "./supabase/env";
 import { createPublicClient } from "./supabase/server";
@@ -314,4 +315,10 @@ export async function getTopReviews(n = 3): Promise<(Review & { productName: str
       productSlug: prod?.slug ?? "",
     };
   });
+}
+
+/** Solar catalogue in the minimal shape the calculator's package recommender needs. */
+export async function getSolarProducts(): Promise<SolarProduct[]> {
+  const { items } = await searchProducts({ category: "solar-solutions", perPage: 60 });
+  return items.map(({ slug, name, categorySlug, specs }) => ({ slug, name, categorySlug, specs }));
 }

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BatteryCharging, Calculator, ShieldCheck, Sun, Zap } from "lucide-react";
-import { searchProducts } from "@/lib/catalog";
+import { getSolarProducts, searchProducts } from "@/lib/catalog";
 import { buildMetadata, faqJsonLd } from "@/lib/seo";
 import { ART, IMG } from "@/lib/seed-data";
 import { JsonLd } from "@/components/json-ld";
@@ -36,7 +36,7 @@ const faqs = [
 ];
 
 export default async function SolarPage() {
-  const { items } = await searchProducts({ category: "solar-solutions", perPage: 12 });
+  const [{ items }, solarProducts] = await Promise.all([searchProducts({ category: "solar-solutions", perPage: 12 }), getSolarProducts()]);
   return (
     <>
       <JsonLd data={faqJsonLd(faqs)} />
@@ -107,7 +107,7 @@ export default async function SolarPage() {
         <p className="mb-8 mt-2 text-muted-foreground">
           Adjust your appliances to estimate daily power usage, inverter size, battery storage and number of panels.
         </p>
-        <SolarCalculator />
+        <SolarCalculator products={solarProducts} />
       </section>
 
       <section className="section container max-w-3xl">
