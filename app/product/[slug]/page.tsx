@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { BadgeCheck, RotateCcw, ShieldCheck, Wrench } from "lucide-react";
 import { getAllProductSlugs, getCategory, getFrequentlyBoughtTogether, getProductBySlug, getRelated, getReviews } from "@/lib/catalog";
 import { buildMetadata, clip, productJsonLd } from "@/lib/seo";
+import { productMedia } from "@/lib/product-media";
 import { discountPct, formatNaira } from "@/lib/utils";
 import { Breadcrumbs } from "@/components/page-breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
@@ -37,7 +38,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `Buy ${p.name} for ${formatNaira(p.price)}. ${p.shortDescription} ${p.warranty} warranty. Fast delivery across Nigeria.`,
     ),
     path: `/product/${p.slug}`,
-    images: p.images.slice(0, 1),
+    // Wide 1200×630 photo for WhatsApp/Facebook link previews when we have one
+    images: [productMedia[p.sku]?.og ?? p.images[0]],
   });
 }
 
