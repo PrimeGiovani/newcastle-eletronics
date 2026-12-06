@@ -1,4 +1,4 @@
-import { getBestSellers, getHeroTiles, getTopCategories, getTopReviews, searchProducts } from "@/lib/catalog";
+import { getBestSellers, getTopCategories, getTopReviews, searchProducts } from "@/lib/catalog";
 import { Hero, TrustBadges } from "@/components/home/hero";
 import { CategoryTiles } from "@/components/home/category-tiles";
 import { Deals } from "@/components/home/deals";
@@ -14,19 +14,18 @@ export const revalidate = 300;
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
-  const [categories, best, newRes, saleRes, topReviews, heroTiles] = await Promise.all([
+  const [categories, best, newRes, saleRes, topReviews] = await Promise.all([
     getTopCategories(),
     getBestSellers(3),
     searchProducts({ isNew: true, perPage: 4 }),
     searchProducts({ deals: true, perPage: 8 }),
     getTopReviews(3),
-    getHeroTiles(),
   ]);
   const spotlight = best.find((p) => p.categorySlug === "gas-hobs") ?? best[0];
 
   return (
     <>
-      <Hero tiles={heroTiles} />
+      <Hero />
       <TrustBadges />
       <CategoryTiles categories={categories} />
       <Deals onSale={saleRes.items} />
