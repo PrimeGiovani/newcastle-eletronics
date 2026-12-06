@@ -43,7 +43,7 @@ const cols = [
 export function Footer() {
   return (
     <footer className="mt-28 bg-cloud text-[13px] text-ink-muted dark:bg-[#161617] dark:text-white/60">
-      <div className="container grid gap-12 py-16 lg:grid-cols-[1.2fr_2fr]">
+      <div className="container grid grid-cols-1 gap-12 py-16 lg:grid-cols-[1.2fr_2fr]">
         <div>
           <Logo size="lg" />
           <p className="mt-4 max-w-sm leading-relaxed">
