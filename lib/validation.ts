@@ -1,9 +1,9 @@
 import { z } from "zod";
-import { normalizePhone, STATES } from "./nigeria";
+import { normalizePhone, STATES } from "./nigeria.ts";
 
 export const phoneNumber = z.string().trim().transform((v, ctx) => {
   const n = normalizePhone(v);
-  if (!n) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Enter a valid phone number. Include your country code if outside Nigeria, e.g. +44 7700 900123" }); return z.NEVER; }
+  if (!n) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Enter a valid phone number. Include your country code if outside Nigeria, e.g. +447700900123" }); return z.NEVER; }
   return n;
 });
 const stateName = z.string().refine((s) => STATES.some((x) => x.name === s), "Select a valid state");

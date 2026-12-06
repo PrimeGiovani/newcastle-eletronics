@@ -1,4 +1,4 @@
-# Importing the database into Supabase (step by step)
+﻿# Importing the database into Supabase (step by step)
 
 Your Supabase project starts with **no tables**. You'll run six SQL files **once, in this order**. It takes about 5 minutes.
 
@@ -102,7 +102,7 @@ Run `supabase/migrations/0004_grants.sql` (Step 2c), then redeploy in Vercel. No
 
 ## Already imported before 25 Nov 2026?
 - Run `supabase/migrations/0003_reviews.sql` (Step 2b) and `0004_grants.sql` (Step 2c).
-- Then run `supabase/updates/001_rose_gold.sql`, which renames NC 18CFIN/GT to **Rose Gold**. Re-running `seed.sql` won't change products that already exist.
+- Then run `supabase/migrations/0006_rose_gold.sql`, which renames NC 18CFIN/GT to **Rose Gold**. Re-running `seed.sql` won't change products that already exist.
 
 ## Updating products later
 - **Day-to-day:** use **/admin → Products** to change prices, stock, sale prices, "coming soon", "price on request" and photos. Changes appear on the site within about 10 minutes.
