@@ -4,15 +4,13 @@ import { ChevronRight, CreditCard, BadgeCheck, MessageCircle, ShieldCheck, Sun, 
 import { buttonVariants } from "@/components/ui/button";
 import { site, waLink } from "@/lib/config";
 import { ART } from "@/lib/seed-data";
-import type { HeroTile } from "@/lib/catalog";
 import { CAT_COPY } from "./copy";
 
-/** `tiles`: the four products in the 2 x 2 grid, chosen in Admin → Marketing → Homepage hero products. */
-export function Hero({ tiles }: { tiles: HeroTile[] }) {
+export function Hero() {
   return (
     <section className="overflow-hidden bg-cloud dark:bg-[#1D1D1F]">
-      <div className="container grid items-center gap-8 pt-10 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:pt-20">
-        <div className="text-center lg:text-left">
+      <div className="container pt-10 sm:pt-16 lg:pt-20">
+        <div className="mx-auto max-w-3xl text-center">
           <Link
             href="/solar-solutions"
             className="mb-4 inline-flex animate-fade-up items-center gap-2 rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-white transition hover:bg-ink/90 dark:bg-white dark:text-ink"
@@ -25,14 +23,14 @@ export function Hero({ tiles }: { tiles: HeroTile[] }) {
             <ChevronRight className="h-4 w-4" />
           </Link>
           <p className="animate-fade-up text-sm font-semibold text-flame sm:text-base">Trusted Nigerian brand · Showroom in Ojo, Lagos</p>
-          <h1 className="mx-auto mt-3 max-w-3xl animate-fade-up text-[34px] font-semibold leading-[1.08] tracking-tightest [animation-delay:80ms] sm:text-5xl lg:mx-0 lg:text-6xl">
+          <h1 className="mx-auto mt-3 max-w-3xl animate-fade-up text-[34px] font-semibold leading-[1.08] tracking-tightest [animation-delay:80ms] sm:text-5xl lg:text-6xl">
             Smart Living Made Easy.
           </h1>
-          <p className="mx-auto mt-4 max-w-xl animate-fade-up text-lg text-ink-muted [animation-delay:160ms] dark:text-white/70 sm:mt-5 sm:text-xl sm:leading-snug lg:mx-0">
+          <p className="mx-auto mt-4 max-w-xl animate-fade-up text-lg text-ink-muted [animation-delay:160ms] dark:text-white/70 sm:mt-5 sm:text-xl sm:leading-snug">
             Air conditioners, gas hobs and sound systems from a brand Nigerian homes have trusted for over 30 years. Visit our showroom in
             Iyana Iba, Ojo, Lagos, or get delivery in {site.deliveryPromise}.
           </p>
-          <div className="mt-7 flex animate-fade-up flex-col justify-center gap-3 [animation-delay:240ms] sm:flex-row lg:justify-start">
+          <div className="mt-7 flex animate-fade-up flex-col justify-center gap-3 [animation-delay:240ms] sm:flex-row">
             <Link href="/shop" className={buttonVariants({ variant: "electric", size: "lg" })}>
               Shop Now
             </Link>
@@ -40,7 +38,7 @@ export function Hero({ tiles }: { tiles: HeroTile[] }) {
               href={waLink("sales")}
               target="_blank"
               rel="noopener noreferrer"
-              className={buttonVariants({ variant: "whatsapp", size: "lg" })}
+              className={buttonVariants({ variant: "whatsappOutline", size: "lg" })}
             >
               <MessageCircle />
               Chat on WhatsApp
@@ -54,7 +52,7 @@ export function Hero({ tiles }: { tiles: HeroTile[] }) {
           </p>
           {/* Quick category rail, directly under the buttons so it shows on the first phone screen */}
           <nav aria-label="Quick categories" className="mt-8">
-            <ul className="no-scrollbar -mx-4 flex justify-start gap-1 overflow-x-auto px-4 sm:mx-0 sm:justify-center sm:px-0 lg:justify-start">
+            <ul className="no-scrollbar -mx-4 flex justify-start gap-1 overflow-x-auto px-4 sm:mx-0 sm:justify-center sm:px-0">
               {Object.entries(CAT_COPY).map(([slug, c]) => (
                 <li key={slug} className="shrink-0">
                   <Link
@@ -76,24 +74,6 @@ export function Hero({ tiles }: { tiles: HeroTile[] }) {
               ))}
             </ul>
           </nav>
-        </div>
-        <div className="mx-auto grid w-full max-w-xl animate-scale-in grid-cols-2 gap-3 [animation-delay:200ms] sm:gap-4">
-          {tiles.map((t, i) => (
-            <Link
-              key={`${i}-${t.href}`}
-              href={t.href}
-              className="group relative aspect-square overflow-hidden rounded-[24px] bg-white shadow-card dark:bg-card"
-            >
-              <Image
-                src={t.image}
-                alt={t.name}
-                fill
-                priority={i < 2}
-                sizes="(min-width:1024px) 22vw, 45vw"
-                className="object-cover transition duration-500 group-hover:scale-105"
-              />
-            </Link>
-          ))}
         </div>
       </div>
       <div className="pb-8 sm:pb-12" />
