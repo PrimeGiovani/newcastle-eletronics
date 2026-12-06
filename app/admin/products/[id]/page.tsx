@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select, Textarea } from "@/components/ui/input";
-import { deleteProduct, deleteProductImage, saveProduct } from "../../actions";
+import { deleteProduct, deleteProductImage, saveProduct } from "../../_actions/products";
 import { PageTitle } from "../../ui";
 
 export default async function EditProduct({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> }) {

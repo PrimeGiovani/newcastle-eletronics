@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select } from "@/components/ui/input";
-import { deleteCategory, saveBrand, saveCategory } from "../actions";
+import { deleteCategory, saveBrand, saveCategory } from "../_actions/catalog";
 import { PageTitle, Table, Td } from "../ui";
 
 export default async function Categories() {

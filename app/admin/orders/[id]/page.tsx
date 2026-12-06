@@ -5,7 +5,7 @@ import { formatNaira } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select } from "@/components/ui/input";
 import { StatusBadge } from "../../../account/status-badge";
-import { markPaidInStore, recheckPaystackPayment, updateOrderStatus, updateReturn } from "../../actions";
+import { markPaidInStore, recheckPaystackPayment, updateOrderStatus, updateReturn } from "../../_actions/orders";
 import { PageTitle, Table, Td } from "../../ui";
 
 /** Fulfilment workflow: paid → processing (picked/packed) → shipped (tracking) → delivered. */

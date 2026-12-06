@@ -3,7 +3,8 @@ import { formatNaira } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/misc";
-import { saveCoupon, toggleCoupon, updateLeadStatus } from "../actions";
+import { saveCoupon, toggleCoupon } from "../_actions/marketing";
+import { updateLeadStatus } from "../_actions/support";
 import { PageTitle, Stat, Table, Td } from "../ui";
 
 export default async function Marketing() {

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input, Label, Select, Textarea } from "@/components/ui/input";
 import { Badge } from "@/components/ui/misc";
 import { Rating } from "@/components/product/rating";
-import { addReview, deleteReview, setReviewStatus } from "../actions";
+import { addReview, deleteReview, setReviewStatus } from "../_actions/reviews";
 import { PageTitle, Table, Td } from "../ui";
 
 const SOURCE: Record<string, string> = { website: "Website", staff: "Added by staff", imported: "Imported (reviews.csv)" };

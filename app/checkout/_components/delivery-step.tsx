@@ -1,0 +1,42 @@
+import type { Dispatch, SetStateAction } from "react";
+import { Info, Store, Truck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Field, Textarea } from "@/components/ui/input";
+import { DELIVERY_METHODS, FREE_SHIPPING_THRESHOLD, shippingLabel, shippingQuote, type DeliveryMethod } from "@/lib/nigeria";
+import { cn, formatNaira } from "@/lib/utils";
+import type { Customer } from "./types";
+
+type Props = {
+  onSubmit: (e: React.FormEvent) => void; method: DeliveryMethod; setMethod: (m: DeliveryMethod) => void; subtotal: number;
+  ship: ReturnType<typeof shippingQuote>; customer: Customer; notes: string; setNotes: Dispatch<SetStateAction<string>>;
+};
+
+export function DeliveryStep({ onSubmit: next, method, setMethod, subtotal, ship, customer, notes, setNotes }: Props) {
+  return (
+            <form onSubmit={next} className="space-y-4">
+              <h2 className="text-xl font-semibold">How would you like to get your order?</h2>
+              <fieldset className="space-y-3">
+                <legend className="sr-only">Delivery method</legend>
+                {(Object.keys(DELIVERY_METHODS) as DeliveryMethod[]).map((m) => {
+                  const q = shippingQuote(subtotal, m); const Icon = m === "pickup" ? Store : Truck;
+                  return (
+                    <label key={m} className={cn("flex cursor-pointer items-start gap-4 rounded-2xl border p-4", method === m && "border-electric ring-2 ring-electric/20")}>
+                      <input type="radio" name="method" checked={method === m} onChange={() => setMethod(m)} className="mt-1 h-4 w-4 accent-electric" />
+                      <Icon className="mt-0.5 h-5 w-5 shrink-0 text-electric" />
+                      <span className="flex-1"><b className="block">{DELIVERY_METHODS[m].label}</b><span className="text-sm text-muted-foreground">{DELIVERY_METHODS[m].note}</span></span>
+                      <b className="shrink-0">{shippingLabel(q, m)}</b>
+                    </label>
+                  );
+                })}
+              </fieldset>
+              {method === "standard" && ship.arrangeLater && (
+                <p className="flex gap-3 rounded-2xl bg-electric-50 p-4 text-sm dark:bg-electric/10">
+                  <Info className="h-5 w-5 shrink-0 text-electric" />
+                  <span>Your order is under {formatNaira(FREE_SHIPPING_THRESHOLD)}, so shipping isn't included. After payment, Newcastle will contact you on {customer.phone || "your phone"} to arrange delivery and confirm any shipping cost. Spend {formatNaira(FREE_SHIPPING_THRESHOLD - subtotal)} more for free delivery, or choose free pickup.</span>
+                </p>
+              )}
+              <Field label="Order notes (optional)"><Textarea value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={500} placeholder="Preferred delivery/pickup time, gate code…" className="mt-1.5" /></Field>
+              <Button type="submit" size="lg" className="w-full">{method === "pickup" ? "Continue to payment" : "Continue to shipping address"}</Button>
+            </form>
+  );
+}

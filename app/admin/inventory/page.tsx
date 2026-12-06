@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { Badge } from "@/components/ui/misc";
-import { adjustStock } from "../actions";
+import { adjustStock } from "../_actions/inventory";
 import { PageTitle, Stat, Table, Td } from "../ui";
 import { formatNaira } from "@/lib/utils";
 

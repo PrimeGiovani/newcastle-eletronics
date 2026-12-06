@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/misc";
-import { replyTicket } from "../actions";
+import { replyTicket } from "../_actions/support";
 import { PageTitle } from "../ui";
 
 export default async function Tickets({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
