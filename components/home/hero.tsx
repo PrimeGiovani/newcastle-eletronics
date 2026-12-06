@@ -52,12 +52,13 @@ export function Hero() {
           </p>
           {/* Quick category rail, directly under the buttons so it shows on the first phone screen */}
           <nav aria-label="Quick categories" className="mt-8">
-            <ul className="no-scrollbar -mx-4 flex justify-start gap-1 overflow-x-auto px-4 sm:mx-0 sm:justify-center sm:px-0">
+            {/* Phones: four equal columns, so the icons are centred and always fit; larger screens: a centred row */}
+            <ul className="grid grid-cols-4 gap-1 sm:flex sm:justify-center">
               {Object.entries(CAT_COPY).map(([slug, c]) => (
-                <li key={slug} className="shrink-0">
+                <li key={slug} className="min-w-0 sm:shrink-0">
                   <Link
                     href={c.href}
-                    className="group flex w-[84px] flex-col items-center gap-2 rounded-3xl px-1 py-2 text-center transition hover:bg-white dark:hover:bg-white/5"
+                    className="group flex w-full flex-col items-center gap-2 rounded-3xl px-1 py-2 text-center transition hover:bg-white dark:hover:bg-white/5 sm:w-[84px]"
                   >
                     <span className="relative h-14 w-14 overflow-hidden rounded-2xl bg-white shadow-card dark:bg-card sm:h-16 sm:w-16">
                       <Image
