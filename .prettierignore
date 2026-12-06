@@ -1,0 +1,9 @@
+.next
+node_modules
+package-lock.json
+public
+supabase/seed.sql
+data
+docs/screenshots
+lib/products-data.ts
+lib/seed-data.ts

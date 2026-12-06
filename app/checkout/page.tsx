@@ -44,7 +44,6 @@ export default function CheckoutPage() {
     if (!coupon?.code || !subtotal) return;
     fetch("/api/coupons/validate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: coupon.code, subtotal }) })
       .then(async (r) => { const j = await r.json(); setCoupon(r.ok ? { code: j.code, discount: j.discount } : null); });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [subtotal, coupon?.code]);
 
   const ship = shippingQuote(subtotal, method);

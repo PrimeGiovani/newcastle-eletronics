@@ -23,7 +23,7 @@ export const mapProduct = (r: Row): Product => ({
 });
 const mapCategory = (r: Row): Category => ({ id: r.id, slug: r.slug, name: r.name, description: r.description ?? "", image: r.image_url ?? "", parentSlug: r.parent_slug ?? null, sortOrder: r.sort_order ?? 0 });
 
-const useDb = isSupabaseConfigured;
+const hasDb = isSupabaseConfigured;
 /** Never fail silently: database errors show in Vercel → Logs (and /api/health explains the fix). */
 const logDbError = (where: string, error: { code?: string; message: string } | null) => {
   if (!error) return;
@@ -32,7 +32,7 @@ const logDbError = (where: string, error: { code?: string; message: string } | n
 
 /* ───────────── Categories & brands ───────────── */
 export const getCategories = cache(async (): Promise<Category[]> => {
-  if (!useDb()) return seed.categories;
+  if (!hasDb()) return seed.categories;
   const { data, error } = await createPublicClient().from("category_tree").select("*").order("sort_order");
   logDbError("categories", error);
   return (data ?? []).map(mapCategory);
@@ -42,7 +42,7 @@ export const getCategory = async (slug: string) => (await getCategories()).find(
 export const getSubcategories = async (slug: string) => (await getCategories()).filter((c) => c.parentSlug === slug);
 
 export const getBrands = cache(async (): Promise<Brand[]> => {
-  if (!useDb()) return seed.brands;
+  if (!hasDb()) return seed.brands;
   const { data } = await createPublicClient().from("brands").select("id, slug, name").order("name");
   return (data ?? []) as Brand[];
 });
@@ -74,7 +74,7 @@ function filterInMemory(all: Product[], f: ProductFilters) {
 
 export async function searchProducts(f: ProductFilters): Promise<{ items: Product[]; total: number; page: number; pages: number }> {
   const perPage = f.perPage ?? 24, page = Math.max(1, f.page ?? 1);
-  if (!useDb()) {
+  if (!hasDb()) {
     const all = filterInMemory(seed.products, f);
     return { items: all.slice((page - 1) * perPage, page * perPage), total: all.length, page, pages: Math.max(1, Math.ceil(all.length / perPage)) };
   }
@@ -98,20 +98,20 @@ export async function searchProducts(f: ProductFilters): Promise<{ items: Produc
 }
 
 export const getProductBySlug = cache(async (slug: string): Promise<Product | null> => {
-  if (!useDb()) return seed.products.find((p) => p.slug === slug) ?? null;
+  if (!hasDb()) return seed.products.find((p) => p.slug === slug) ?? null;
   const { data } = await createPublicClient().from("product_listing").select("*").eq("slug", slug).eq("status", "active").maybeSingle();
   return data ? mapProduct(data) : null;
 });
 
 export async function getProductsByIds(ids: string[]): Promise<Product[]> {
   if (!ids.length) return [];
-  if (!useDb()) return seed.products.filter((p) => ids.includes(p.id));
+  if (!hasDb()) return seed.products.filter((p) => ids.includes(p.id));
   const { data } = await createPublicClient().from("product_listing").select("*").in("id", ids);
   return (data ?? []).map(mapProduct);
 }
 
 export async function getAllProductSlugs(): Promise<{ slug: string; updatedAt: string }[]> {
-  if (!useDb()) return seed.products.map((p) => ({ slug: p.slug, updatedAt: p.createdAt }));
+  if (!hasDb()) return seed.products.map((p) => ({ slug: p.slug, updatedAt: p.createdAt }));
   const { data } = await createPublicClient().from("products").select("slug, updated_at").eq("status", "active");
   return (data ?? []).map((r) => ({ slug: r.slug, updatedAt: r.updated_at }));
 }
@@ -139,7 +139,7 @@ export async function getFrequentlyBoughtTogether(p: Product, n = 2) {
 }
 
 export async function getReviews(productId: string): Promise<Review[]> {
-  if (!useDb()) return seed.reviews.filter((r) => r.productId === productId);
+  if (!hasDb()) return seed.reviews.filter((r) => r.productId === productId);
   const { data } = await createPublicClient().from("reviews")
     .select("id, product_id, author_name, rating, title, body, photos, verified_purchase, created_at")
     .eq("product_id", productId).eq("status", "approved").order("created_at", { ascending: false }).limit(50);
@@ -148,7 +148,7 @@ export async function getReviews(productId: string): Promise<Review[]> {
 
 /** Latest 4–5★ reviews for the homepage "What our customers say" section. */
 export async function getTopReviews(n = 3): Promise<(Review & { productName: string; productSlug: string })[]> {
-  if (!useDb()) {
+  if (!hasDb()) {
     return seed.reviews.filter((r) => r.rating >= 4).sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)).slice(0, n)
       .map((r) => { const p = seed.products.find((x) => x.id === r.productId)!; return { ...r, productName: p.name, productSlug: p.slug }; });
   }
