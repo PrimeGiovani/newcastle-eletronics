@@ -12,7 +12,7 @@ import { buttonVariants } from "@/components/ui/button";
 
 export const revalidate = 600;
 export const metadata = buildMetadata({
-  title: "Solar Solutions – Panels, Lithium Batteries, Inverters & ESS",
+  title: "Solar Panels, Batteries & Inverters in Nigeria",
   description:
     "Newcastle solar panels, lithium batteries, hybrid inverters and energy storage systems. Free solar calculator and consultation across Nigeria.",
   path: "/solar-solutions",

@@ -2,19 +2,30 @@ import type { Metadata } from "next";
 import { site } from "./config";
 import type { Product, Review } from "./types";
 
+/** Shorten text to `max` characters at a word boundary, adding an ellipsis when cut */
+export function clip(text: string, max = 158): string {
+  const t = text.replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,.;:–-]+$/, "") + "…";
+}
+
 export function buildMetadata({
   title,
   description,
   path,
   images,
+  absoluteTitle = false,
 }: {
   title: string;
   description: string;
   path: string;
   images?: string[];
+  /** Skip the " | Newcastle Electronics" suffix (for titles that already name the brand) */
+  absoluteTitle?: boolean;
 }): Metadata {
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {
@@ -30,27 +41,46 @@ export function buildMetadata({
   };
 }
 
+/** E.164 form (no spaces), as search engines expect in structured data */
+const e164 = (phone: string) => phone.replace(/[^\d+]/g, "");
+
+/** The Newcastle brand / company */
 export const organizationJsonLd = () => ({
   "@context": "https://schema.org",
-  "@type": ["Organization", "ElectronicsStore"],
+  "@type": "Organization",
   "@id": `${site.url}/#org`,
   brand: { "@type": "Brand", name: "Newcastle" },
   name: site.name,
   url: site.url,
   logo: `${site.url}/logo.png`,
-  image: `${site.url}/emblem.png`,
-  telephone: site.phone,
+  telephone: e164(site.phone),
   email: site.email,
   contactPoint: [
-    { "@type": "ContactPoint", telephone: site.phone, contactType: "sales", areaServed: "NG", availableLanguage: "en" },
+    { "@type": "ContactPoint", telephone: e164(site.phone), contactType: "sales", areaServed: "NG", availableLanguage: "en" },
     {
       "@type": "ContactPoint",
-      telephone: site.whatsappDisplay,
+      telephone: e164(site.whatsappDisplay),
       contactType: "customer service",
       contactOption: "WhatsApp only",
       areaServed: "NG",
     },
   ],
+  sameAs: Object.values(site.social),
+});
+
+/** The Ojo, Lagos showroom – the local business that appears in map results */
+export const storeJsonLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "ElectronicsStore",
+  "@id": `${site.url}/#store`,
+  name: site.name,
+  url: site.url,
+  parentOrganization: { "@id": `${site.url}/#org` },
+  // TODO: replace with a photo of the showroom front once available
+  image: `${site.url}/logo.png`,
+  logo: `${site.url}/logo.png`,
+  telephone: e164(site.phone),
+  email: site.email,
   priceRange: "₦₦",
   address: {
     "@type": "PostalAddress",
@@ -60,7 +90,15 @@ export const organizationJsonLd = () => ({
     postalCode: site.address.postalCode,
     addressCountry: "NG",
   },
-  openingHours: "Mo-Sa 08:30-18:30",
+  openingHoursSpecification: site.openingHours.map((h) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: h.days,
+    opens: h.opens,
+    closes: h.closes,
+  })),
+  areaServed: site.areaServed.map((name) => ({ "@type": name === "Nigeria" ? "Country" : "State", name })),
+  ...(site.geo && { geo: { "@type": "GeoCoordinates", latitude: site.geo.latitude, longitude: site.geo.longitude } }),
+  ...(site.mapUrl && { hasMap: site.mapUrl }),
   sameAs: Object.values(site.social),
 });
 
@@ -84,7 +122,6 @@ export const productJsonLd = (p: Product, reviews: Review[]) => ({
   image: p.images,
   description: p.description,
   brand: { "@type": "Brand", name: p.brand },
-  manufacturer: { "@id": `${site.url}/#org` },
   category: p.category,
   ...(p.reviewCount > 0 && { aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating, reviewCount: p.reviewCount } }),
   review: reviews.slice(0, 5).map((r) => ({
