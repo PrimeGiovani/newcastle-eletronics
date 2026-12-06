@@ -3,20 +3,25 @@ import { formatNaira } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/misc";
-import { saveCoupon, toggleCoupon } from "../_actions/marketing";
+import { HERO_TILE_PLACEMENT } from "@/lib/catalog";
+import { saveCoupon, saveHeroTiles, toggleCoupon } from "../_actions/marketing";
 import { updateLeadStatus } from "../_actions/support";
 import { PageTitle, Stat, Table, Td } from "../ui";
 
 export default async function Marketing() {
   const sb = await createClient();
   const hourAgo = new Date(Date.now() - 36e5).toISOString();
-  const [{ data: coupons }, { data: carts }, { count: subs }, { data: leads }, { data: solar }] = await Promise.all([
-    sb.from("coupons").select("*").order("created_at", { ascending: false }),
-    sb.from("carts").select("*").eq("status", "open").lt("updated_at", hourAgo).order("updated_at", { ascending: false }).limit(50),
-    sb.from("newsletter_subscribers").select("email", { count: "exact", head: true }).is("unsubscribed_at", null),
-    sb.from("leads").select("*").order("created_at", { ascending: false }).limit(50),
-    sb.from("solar_consultations").select("*").order("created_at", { ascending: false }).limit(30),
-  ]);
+  const [{ data: coupons }, { data: carts }, { count: subs }, { data: leads }, { data: solar }, { data: heroPicks }, { data: catalogue }] =
+    await Promise.all([
+      sb.from("coupons").select("*").order("created_at", { ascending: false }),
+      sb.from("carts").select("*").eq("status", "open").lt("updated_at", hourAgo).order("updated_at", { ascending: false }).limit(50),
+      sb.from("newsletter_subscribers").select("email", { count: "exact", head: true }).is("unsubscribed_at", null),
+      sb.from("leads").select("*").order("created_at", { ascending: false }).limit(50),
+      sb.from("solar_consultations").select("*").order("created_at", { ascending: false }).limit(30),
+      sb.from("promotions").select("link, sort_order").eq("placement", HERO_TILE_PLACEMENT),
+      sb.from("product_listing").select("slug, name, category_name").eq("status", "active").order("category_name").order("name"),
+    ]);
+  const heroSlot = (i: number) => heroPicks?.find((r) => r.sort_order === i)?.link ?? "";
   const abandonedValue = (carts ?? []).reduce((s, c) => s + Number(c.subtotal), 0);
   const leadStatuses = ["new", "contacted", "quoted", "won", "lost"];
   return (
@@ -27,6 +32,31 @@ export default async function Marketing() {
         <Stat label="Abandoned carts (>1h)" value={String(carts?.length ?? 0)} sub={`${formatNaira(abandonedValue)} recoverable`} />
         <Stat label="Active coupons" value={String(coupons?.filter((c) => c.active).length ?? 0)} />
       </div>
+
+      <form action={saveHeroTiles} className="mb-10 rounded-3xl border p-6">
+        <h2 className="font-semibold">Homepage hero products</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          The 4 pictures beside the homepage headline, in reading order (top left, top right, bottom left, bottom right). Each shows the
+          product&apos;s first photo and links to its page. Leave a slot on &ldquo;Default picture&rdquo; to keep the standard drawing.
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i}>
+              <Label htmlFor={`slot${i}`}>Slot {i + 1}</Label>
+              <Select id={`slot${i}`} name={`slot${i}`} defaultValue={heroSlot(i)}>
+                <option value="">Default picture</option>
+                {catalogue?.map((p) => (
+                  <option key={p.slug} value={p.slug}>
+                    {p.category_name ? `${p.category_name}: ` : ""}
+                    {p.name}
+                  </option>
+                ))}
+              </Select>
+            </div>
+          ))}
+        </div>
+        <Button className="mt-4">Save homepage products</Button>
+      </form>
 
       <section className="grid gap-6 xl:grid-cols-[1fr_340px]">
         <div>

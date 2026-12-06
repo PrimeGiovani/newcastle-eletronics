@@ -25,7 +25,7 @@ export const sheetProducts: SheetProduct[] = [
    "Colour": "White",
    "Model": "NC 09SCSINV/L"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -60,7 +60,7 @@ export const sheetProducts: SheetProduct[] = [
    "Colour": "Black",
    "Model": "NC 12SCSINV/BL"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": true,
   "isBestSeller": false,
   "isNew": false,
@@ -95,7 +95,7 @@ export const sheetProducts: SheetProduct[] = [
    "Colour": "White",
    "Model": "NC 12SCSINV/L/Y"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -130,7 +130,7 @@ export const sheetProducts: SheetProduct[] = [
    "Colour": "Black",
    "Model": "NC 18CFIN/TB"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -165,7 +165,7 @@ export const sheetProducts: SheetProduct[] = [
    "Colour": "Rose Gold",
    "Model": "NC 18CFIN/GT"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": true,
   "isBestSeller": false,
   "isNew": false,
@@ -200,7 +200,7 @@ export const sheetProducts: SheetProduct[] = [
    "Colour": "White",
    "Model": "NC 18CFINV/ST"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -235,7 +235,7 @@ export const sheetProducts: SheetProduct[] = [
    "Colour": "White",
    "Model": "NC 18SCSINV/Y"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -270,7 +270,7 @@ export const sheetProducts: SheetProduct[] = [
    "Colour": "White",
    "Model": "NC 24CF"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": true,
   "isBestSeller": false,
   "isNew": false,
@@ -305,7 +305,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Table-top gas cooker",
    "Model": "NCT 17"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -340,7 +340,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Gas hob",
    "Model": "NC 202G"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -375,7 +375,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Gas hob",
    "Model": "NC 406G"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -411,7 +411,7 @@ export const sheetProducts: SheetProduct[] = [
    "Edition": "New edition",
    "Model": "NC 5001"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": true,
   "isBestSeller": true,
   "isNew": true,
@@ -447,7 +447,7 @@ export const sheetProducts: SheetProduct[] = [
    "Edition": "Previous edition",
    "Model": "NC 5001G"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -482,7 +482,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Gas hob",
    "Model": "NC 5002GS"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -517,7 +517,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Gas hob",
    "Model": "NC 590B"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -553,7 +553,7 @@ export const sheetProducts: SheetProduct[] = [
    "Edition": "New edition",
    "Model": "NC 590G"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -589,7 +589,7 @@ export const sheetProducts: SheetProduct[] = [
    "Edition": "Previous edition",
    "Model": "NC 590G"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -624,7 +624,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Gas hob",
    "Model": "NC 591G"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -659,7 +659,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Gas hob",
    "Model": "NC 592GE"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -695,7 +695,7 @@ export const sheetProducts: SheetProduct[] = [
    "Edition": "New edition",
    "Model": "NC 7506"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -731,7 +731,7 @@ export const sheetProducts: SheetProduct[] = [
    "Edition": "Previous edition",
    "Model": "NC 7506"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -766,7 +766,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Gas hob",
    "Model": "NC 760G"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -801,7 +801,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Gas hob",
    "Model": "NC 7606GE"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -836,7 +836,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Gas hob",
    "Model": "NC 805G"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -871,7 +871,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Gas hob",
    "Model": "NC 806G"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -906,7 +906,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Gas hob",
    "Model": "NC 860"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -941,7 +941,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Gas hob",
    "Model": "NC 862"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -976,7 +976,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Gas hob",
    "Model": "NC 863"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -1013,7 +1013,7 @@ export const sheetProducts: SheetProduct[] = [
    "Timer": "Yes",
    "Model": "NC 9001G"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": true,
   "isBestSeller": false,
   "isNew": true,
@@ -1049,7 +1049,7 @@ export const sheetProducts: SheetProduct[] = [
    "Flame safety device": "No",
    "Model": "NC 9001GE"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -1086,7 +1086,7 @@ export const sheetProducts: SheetProduct[] = [
    "Flame safety device": "Yes",
    "Model": "NC 9001GED"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -1123,7 +1123,7 @@ export const sheetProducts: SheetProduct[] = [
    "Timer": "Yes",
    "Model": "NC 9012G"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -1158,7 +1158,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Gas hob",
    "Model": "NC 905G"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -1193,7 +1193,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Gas hob",
    "Model": "NC 963SB"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": true,
@@ -1224,7 +1224,7 @@ export const sheetProducts: SheetProduct[] = [
    "Colour": "Black",
    "Model": "NC E010(B)"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1255,7 +1255,7 @@ export const sheetProducts: SheetProduct[] = [
    "Colour": "Silver",
    "Model": "NC E010"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": true,
   "isNew": false,
@@ -1288,7 +1288,7 @@ export const sheetProducts: SheetProduct[] = [
    "Features": "Filter",
    "Model": "NC E011(B)"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1321,7 +1321,7 @@ export const sheetProducts: SheetProduct[] = [
    "Features": "Filter",
    "Model": "NC E011"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1352,7 +1352,7 @@ export const sheetProducts: SheetProduct[] = [
    "Colour": "Black",
    "Model": "NC E015"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1385,7 +1385,7 @@ export const sheetProducts: SheetProduct[] = [
    "Features": "Filter",
    "Model": "NC E016"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1416,7 +1416,7 @@ export const sheetProducts: SheetProduct[] = [
    "Colour": "Black",
    "Model": "NC E017[B]"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1450,7 +1450,7 @@ export const sheetProducts: SheetProduct[] = [
    "Features": "Filter, Hand-wave sensor",
    "Model": "NC E017[T]"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": true,
   "isBestSeller": false,
   "isNew": false,
@@ -1483,7 +1483,7 @@ export const sheetProducts: SheetProduct[] = [
    "Features": "Plasma purification",
    "Model": "NC E018[P]"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1517,7 +1517,7 @@ export const sheetProducts: SheetProduct[] = [
    "Features": "Filter, Hand-wave sensor",
    "Model": "NC E19SCMP2"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1548,7 +1548,7 @@ export const sheetProducts: SheetProduct[] = [
    "Colour": "Silver",
    "Model": "NC 9-010"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1581,7 +1581,7 @@ export const sheetProducts: SheetProduct[] = [
    "Features": "Soft-touch controls",
    "Model": "NC 12"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1612,7 +1612,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Countertop (surface)",
    "Model": "NC 20MX89"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1643,7 +1643,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Built-in (cabinet)",
    "Model": "NC 2020"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1674,7 +1674,7 @@ export const sheetProducts: SheetProduct[] = [
    "Fuel": "Electric",
    "Model": "NC 6017"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1707,7 +1707,7 @@ export const sheetProducts: SheetProduct[] = [
    "Controls": "Soft touch",
    "Model": "NC 6020"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1738,7 +1738,7 @@ export const sheetProducts: SheetProduct[] = [
    "Fuel": "Electric & gas",
    "Model": "NC B060GE"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1767,7 +1767,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Blender",
    "Model": "NC 1589"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1796,7 +1796,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Air Fryer",
    "Model": "NC G31"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1825,7 +1825,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Charcoal Stove",
    "Model": "NC 68CK"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1854,7 +1854,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Home Theatre Multimedia Speaker",
    "Model": "NC 1515"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1883,7 +1883,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Home Theatre Multimedia Speaker",
    "Model": "NC 1818"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": true,
   "isBestSeller": false,
   "isNew": false,
@@ -1912,7 +1912,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Soundbar",
    "Model": "NC 2036"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1941,7 +1941,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Soundbar",
    "Model": "NC 2038"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -1970,7 +1970,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Soundbar",
    "Model": "NC 2041"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": true,
   "isBestSeller": true,
   "isNew": false,
@@ -1999,7 +1999,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Soundbar",
    "Model": "NC 2042"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -2028,7 +2028,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Soundbar",
    "Model": "NC 2051"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -2057,7 +2057,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Soundbar",
    "Model": "NC 2053"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -2086,7 +2086,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Soundbar",
    "Model": "NC 2057"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -2115,7 +2115,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Boom Box MP Player",
    "Model": "NC 2059"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -2148,7 +2148,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Portable power station",
    "Model": "JTH-ESS-500W+1KWH"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -2181,7 +2181,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Portable power station",
    "Model": "JTH-ESS-1000W+2KWH"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -2214,7 +2214,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "All-in-one energy storage system",
    "Model": "JTH-ESS-4KW+5KWH"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -2247,7 +2247,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "All-in-one energy storage system",
    "Model": "JTH-ESS-6.5KW+16KWH"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -2276,7 +2276,7 @@ export const sheetProducts: SheetProduct[] = [
    "Chemistry": "Lithium",
    "Model": "Lithium Battery"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -2311,7 +2311,7 @@ export const sheetProducts: SheetProduct[] = [
    "Amp-hours": "200Ah",
    "Model": "JTH-2200L"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -2344,7 +2344,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Solar inverter",
    "Model": "JTH-2.5K12v-12V1"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -2377,7 +2377,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Solar inverter",
    "Model": "JTH-4K24V-12V1"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -2410,7 +2410,7 @@ export const sheetProducts: SheetProduct[] = [
    "Cell type": "182mm monocrystalline",
    "Model": "182mono 32V-580W"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -2443,7 +2443,7 @@ export const sheetProducts: SheetProduct[] = [
    "Cell type": "182mm monocrystalline",
    "Model": "182mono 42V-620W"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -2474,7 +2474,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Solar street light",
    "Model": "JTH-300W"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,
@@ -2505,7 +2505,7 @@ export const sheetProducts: SheetProduct[] = [
    "Type": "Solar street light",
    "Model": "JTH-400W"
   },
-  "warranty": "Newcastle manufacturer warranty – contact us for terms",
+  "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
   "isBestSeller": false,
   "isNew": false,

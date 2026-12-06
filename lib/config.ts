@@ -13,8 +13,9 @@ export const features = {
 export const site = {
   name: "Newcastle Electronics",
   tagline: "Reliable Technology For Every Home",
+  /** Kept under 160 characters so Google shows it in full */
   description:
-    "For over 30 years, Newcastle has designed and manufactured inverter air conditioners, sound systems, gas cookers, home appliances and solar solutions. Factory-direct prices, nationwide delivery and warranty across Nigeria.",
+    "Reliable inverter ACs, gas cookers and sound systems made for Nigerian homes, with solar coming soon. Visit our Ojo, Lagos showroom or order online.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.newcastleelectronics.com",
   /** Calls only */
   phone: "+234 810 902 4035",
@@ -28,7 +29,19 @@ export const site = {
   address: { street: "18 Oba Daudu St, Iyana Iba", city: "Ojo", state: "Lagos", country: "NG", postalCode: "102101" },
   /** One-line display form used across the site */
   addressLine: "18 Oba Daudu St, Iyana Iba, Ojo, Lagos, Nigeria",
-  hours: "Mon–Sat 8:30am – 6:30pm",
+  hours: "Mon–Sat 8am – 6pm",
+  /** Delivery time promised on the homepage and header */
+  deliveryPromise: "1–2 business days",
+  /** Structured opening hours for search engines – keep in step with `hours` above */
+  openingHours: [{ days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "08:00", closes: "18:00" }],
+  /**
+   * Showroom map pin and Google Business Profile link, used in structured data.
+   * TODO: fill in from the Google Business Profile (left empty until confirmed, so no wrong pin is published).
+   */
+  geo: null as { latitude: number; longitude: number } | null,
+  mapUrl: "",
+  /** Where the showroom serves customers (delivery is nationwide) */
+  areaServed: ["Lagos", "Nigeria"],
   social: {
     instagram: "https://instagram.com/newcastleelectronics",
     facebook: "https://facebook.com/newcastleelectronics",
@@ -48,12 +61,16 @@ export const mainNav = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-export type WaIntent = "sales" | "product" | "quote" | "support";
+export type WaIntent = "sales" | "product" | "quote" | "support" | "updates";
 const waTemplates: Record<WaIntent, string> = {
   sales: "Hello Newcastle Electronics, I'd like to speak with sales.",
   product: "Hello, I have a question about this product:",
   quote: "Hello, I'd like a quotation for:",
   support: "Hello, I need help with my order. Order number:",
+  updates: "Hello, please send me Newcastle deals and new product updates on WhatsApp.",
 };
+/** Google Maps link to the showroom: the Business Profile link once set, otherwise directions to the street address */
+export const mapsLink = () => site.mapUrl || `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.addressLine)}`;
+
 export const waLink = (intent: WaIntent = "sales", extra = "") =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`${waTemplates[intent]} ${extra}`.trim())}`;
