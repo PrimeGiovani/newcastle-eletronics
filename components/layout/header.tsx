@@ -1,20 +1,19 @@
 "use client";
 import { Logo } from "@/components/brand/logo";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { GitCompareArrows, Heart, Menu, MessageCircle, Search, ShoppingBag, User, X, Phone, Truck } from "lucide-react";
+import { GitCompareArrows, Heart, Menu, MessageCircle, ShoppingBag, User, X, Phone, Truck } from "lucide-react";
 import { features, mainNav, site, waLink } from "@/lib/config";
 import { useStore } from "@/components/cart/store";
 import { ThemeToggle } from "@/components/theme";
+import { SearchBox } from "./search-box";
 import { cn } from "@/lib/utils";
 
 export function Header() {
   const path = usePathname();
-  const router = useRouter();
   const { count, compare, wishlist, ready } = useStore();
   const [open, setOpen] = useState(false);
-  const [q, setQ] = useState("");
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const f = () => setScrolled(window.scrollY > 8);
@@ -24,10 +23,6 @@ export function Header() {
   }, []);
   useEffect(() => setOpen(false), [path]);
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (q.trim()) router.push(`/shop?q=${encodeURIComponent(q.trim())}`);
-  };
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
   return (
@@ -79,17 +74,11 @@ export function Header() {
           <Link href="/" className="flex shrink-0 items-center" aria-label="Newcastle Electronics – home">
             <Logo priority />
           </Link>
-          <form onSubmit={submit} role="search" className="relative mx-auto hidden w-full max-w-xl md:block">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              type="search"
-              placeholder="Search ACs, sound systems, gas cookers, solar…"
-              aria-label="Search products"
-              className="h-10 w-full rounded-full border-0 bg-cloud pl-11 pr-4 text-base outline-none transition focus:bg-white focus:ring-2 focus:ring-electric/40 dark:bg-muted lg:text-sm"
-            />
-          </form>
+          <SearchBox
+            placeholder="Search ACs, sound systems, gas cookers, solar…"
+            className="mx-auto hidden w-full max-w-xl md:block"
+            inputClassName="h-10 w-full rounded-full border-0 bg-cloud pl-11 pr-4 text-base outline-none transition focus:bg-white focus:ring-2 focus:ring-electric/40 dark:bg-muted lg:text-sm"
+          />
           <nav className="ml-auto flex items-center gap-0.5 md:ml-0" aria-label="Account">
             <ThemeToggle />
             <Link
@@ -123,19 +112,12 @@ export function Header() {
             </Link>
           </nav>
         </div>
-        <form onSubmit={submit} role="search" className="container pb-3 md:hidden">
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              type="search"
-              placeholder="Search Newcastle products"
-              aria-label="Search products"
-              className="h-10 w-full rounded-full border-0 bg-cloud pl-11 pr-4 text-base outline-none focus:ring-2 focus:ring-electric/40 dark:bg-muted lg:text-sm"
-            />
-          </div>
-        </form>
+        <div className="container pb-3 md:hidden">
+          <SearchBox
+            placeholder="Search Newcastle products"
+            inputClassName="h-10 w-full rounded-full border-0 bg-cloud pl-11 pr-4 text-base outline-none focus:ring-2 focus:ring-electric/40 dark:bg-muted lg:text-sm"
+          />
+        </div>
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="container flex h-11 items-center justify-center gap-1 text-[13px]">
             {mainNav.map((n) => (

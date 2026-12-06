@@ -160,6 +160,38 @@ export async function getProductsByIds(ids: string[]): Promise<Product[]> {
   return (data ?? []).map(mapProduct);
 }
 
+/* ───────────── Search suggestions ───────────── */
+export type ProductSuggestion = { name: string; slug: string; image: string; category: string; price: number | null };
+
+/** Up to `limit` active products whose name contains every typed word (case-insensitive). Used by the header search box. */
+export async function suggestProducts(query: string, limit = 6): Promise<ProductSuggestion[]> {
+  const terms = query
+    .toLowerCase()
+    .replace(/[%_,()\\]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 5);
+  if (!terms.length) return [];
+  const toSuggestion = (p: Product): ProductSuggestion => ({
+    name: p.name.replace(/^Newcastle /, ""),
+    slug: p.slug,
+    image: p.images[0],
+    category: p.category,
+    price: p.priceOnRequest ? null : p.price,
+  });
+  if (!hasDb()) {
+    return seed.products
+      .filter((p) => terms.every((t) => `${p.name} ${p.sku}`.toLowerCase().includes(t)))
+      .slice(0, limit)
+      .map(toSuggestion);
+  }
+  let q = createPublicClient().from("product_listing").select("*").eq("status", "active");
+  for (const t of terms) q = q.ilike("name", `%${t}%`);
+  const { data, error } = await q.order("sold_count", { ascending: false }).limit(limit);
+  logDbError("product suggestions", error);
+  return (data ?? []).map(mapProduct).map(toSuggestion);
+}
+
 /* ───────────── Homepage hero grid ───────────── */
 /** Picks are stored as rows in `promotions` with this placement: link = product slug, sort_order = slot (0–3). */
 export const HERO_TILE_PLACEMENT = "home_hero_tile";

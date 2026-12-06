@@ -38,7 +38,7 @@ export function Hero() {
               href={waLink("sales")}
               target="_blank"
               rel="noopener noreferrer"
-              className={buttonVariants({ variant: "whatsapp", size: "lg" })}
+              className={buttonVariants({ variant: "whatsappOutline", size: "lg" })}
             >
               <MessageCircle />
               Chat on WhatsApp

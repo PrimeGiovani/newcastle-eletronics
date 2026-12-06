@@ -14,6 +14,8 @@ export const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-muted",
         whatsapp: "bg-[#25D366] text-white hover:brightness-95",
+        whatsappOutline:
+          "border-2 border-[#25D366] bg-transparent text-[#128C7E] hover:bg-[#25D366] hover:text-white dark:text-[#25D366] dark:hover:text-white",
         link: "text-electric underline-offset-4 hover:underline rounded-none",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
       },
