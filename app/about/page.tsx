@@ -1,12 +1,12 @@
 import Image from "next/image";
-import { Factory, Heart, ShieldCheck, Users } from "lucide-react";
+import { BadgeCheck, Heart, ShieldCheck, Users } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { site, waLink } from "@/lib/config";
 
 export const metadata = buildMetadata({
-  title: "About Newcastle Electronics – Designed & Manufactured by Newcastle",
+  title: "About Us – Reliable Appliances for Nigerian Homes, 30+ Years",
   description:
-    "Newcastle Electronics designs and manufactures inverter air conditioners, sound systems, kitchen appliances and solar solutions for Nigerian homes and businesses.",
+    "Newcastle Electronics is a reliable Nigerian appliance company: inverter air conditioners, sound systems and kitchen appliances made for Nigerian homes, with solar coming soon.",
   path: "/about",
 });
 
@@ -17,9 +17,9 @@ export default function AboutPage() {
         <p className="eyebrow">About Newcastle</p>
         <h1 className="mx-auto mt-3 max-w-4xl text-5xl font-semibold tracking-tightest sm:text-7xl">{site.tagline}.</h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-ink-muted dark:text-white/70 sm:text-xl">
-          For over 30 years, Newcastle Electronics has designed and manufactured every product we sell: inverter air conditioners, sound
-          systems, gas cookers, home appliances and, now, solar solutions. One brand, one standard, built for Nigerian homes and power
-          conditions.
+          For over 30 years, Newcastle Electronics has been a reliable Nigerian appliance company. Every product we sell carries the
+          Newcastle name: inverter air conditioners, sound systems, gas cookers, home appliances and, coming soon, solar solutions. One
+          brand, one standard, made for Nigerian homes and power conditions.
         </p>
         <div className="relative mx-auto mt-12 aspect-[3/2] max-w-5xl overflow-hidden rounded-[28px] bg-cloud shadow-soft">
           <Image
@@ -36,8 +36,8 @@ export default function AboutPage() {
         <div className="container grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {(
             [
-              [Factory, "30+ years of making it", "Three decades designing and manufacturing. We control quality from design to delivery."],
-              [ShieldCheck, "We stand behind it", "Manufacturer warranty serviced by our own technicians."],
+              [BadgeCheck, "30+ years of trust", "Three decades serving Nigerian homes. We check quality from selection to delivery."],
+              [ShieldCheck, "We stand behind it", "Newcastle warranty serviced by our own technicians."],
               [Users, "Customer-first", "Talk to real people by phone, email or WhatsApp."],
               [Heart, "Built for Nigeria", "Wide-voltage, generator- and solar-friendly engineering."],
             ] as const
@@ -122,7 +122,7 @@ export default function AboutPage() {
           <p className="mt-1 text-ink-muted dark:text-white/70">
             You can swap a product within 7 days of delivery or pickup. The product must be unused and in good condition – no scratches, no
             dents, and still fully functioning. We offer swaps (exchanges), not cash refunds. Faulty products are handled under the
-            Newcastle manufacturer warranty.
+            Newcastle warranty.
           </p>
         </div>
         <div>

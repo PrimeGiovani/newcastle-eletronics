@@ -23,6 +23,6 @@ Business rules (best sellers, sale items and %, featured items, default stock) a
 7. **"Gas cookers" in the sheet are listed as "Gas Hobs"** (the new arrivals), including the 2-burner table gas NCT 17.
 8. **Small appliances.** Blender, air fryer and charcoal stove are grouped under **Kitchen Appliances → Small Appliances**.
 9. **Sheet typos fixed:** CARBINET → Cabinet, ELECTERIC → Electric, SAFTYDEVICE → Safety Device, MULTIMIDEA → Multimedia, JTH-ESS-IOOOW → 1000W.
-10. **Descriptions, highlights and specs** are generated only from what the model name says. Nothing is invented (no BTU, wattage or warranty figures that weren't in the sheet). **Warranty** reads "Newcastle manufacturer warranty – contact us for terms" until you add real terms.
+10. **Descriptions, highlights and specs** are generated only from what the model name says. Nothing is invented (no BTU, wattage or warranty figures that weren't in the sheet). **Warranty** reads "Newcastle warranty – contact us for terms" until you add real terms.
 11. **Placeholder reviews and ratings were removed.** Real reviews come from customers on the website, **Admin → Reviews**, or `reviews.csv`.
 12. **NC 18CFIN/GT is Rose Gold** (the sheet says "GOLDEN"). It's set via `COLOUR_OVERRIDES` in the importer, and its web address is kept unchanged.

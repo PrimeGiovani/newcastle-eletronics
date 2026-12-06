@@ -13,7 +13,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   return {
     title: q ? `Search results for “${q}”` : "Shop Newcastle ACs, Sound Systems, Appliances & Solar",
     description:
-      "Shop Newcastle inverter air conditioners, sound systems, gas cookers, home appliances and solar products at factory-direct prices in Nigeria.",
+      "Shop Newcastle inverter air conditioners, sound systems, gas cookers, home appliances and solar products made for Nigerian homes, with delivery across Nigeria.",
     alternates: { canonical: "/shop" },
     robots: Object.keys(sp).length ? { index: false, follow: true } : undefined, // avoid indexing infinite filter combos
   };

@@ -160,6 +160,36 @@ export async function getProductsByIds(ids: string[]): Promise<Product[]> {
   return (data ?? []).map(mapProduct);
 }
 
+/* ───────────── Homepage hero grid ───────────── */
+/** Picks are stored as rows in `promotions` with this placement: link = product slug, sort_order = slot (0–3). */
+export const HERO_TILE_PLACEMENT = "home_hero_tile";
+export type HeroTile = { name: string; image: string; href: string };
+/** Shown for any slot with no pick (or a pick that is no longer active), and whenever Supabase isn't configured. */
+const HERO_FALLBACK: HeroTile[] = [
+  { name: "Newcastle gas hob", image: seed.ART("hob-5-glass")[0], href: "/category/gas-hobs" },
+  { name: "Newcastle split air conditioner", image: seed.ART("ac-split-white")[0], href: "/category/air-conditioners" },
+  { name: "Newcastle sound system", image: seed.ART("soundbar")[0], href: "/category/sound-system" },
+  { name: "Newcastle range hood", image: seed.ART("hood-90-black")[0], href: "/category/range-hoods" },
+];
+
+export async function getHeroTiles(): Promise<HeroTile[]> {
+  if (!hasDb()) return HERO_FALLBACK;
+  const sb = createPublicClient();
+  const { data: picks, error } = await sb.from("promotions").select("link, sort_order").eq("placement", HERO_TILE_PLACEMENT);
+  logDbError("hero tiles", error);
+  const slugBySlot = new Map((picks ?? []).map((r) => [Number(r.sort_order), String(r.link ?? "")]));
+  const slugs = [...slugBySlot.values()].filter(Boolean);
+  const { data: rows, error: pErr } = slugs.length
+    ? await sb.from("product_listing").select("*").in("slug", slugs).eq("status", "active")
+    : { data: [], error: null };
+  logDbError("hero tile products", pErr);
+  const bySlug = new Map((rows ?? []).map((r) => [r.slug as string, mapProduct(r)]));
+  return HERO_FALLBACK.map((fallback, i) => {
+    const p = bySlug.get(slugBySlot.get(i) ?? "");
+    return p?.images[0] ? { name: p.name, image: p.images[0], href: `/product/${p.slug}` } : fallback;
+  });
+}
+
 export async function getAllProductSlugs(): Promise<{ slug: string; updatedAt: string }[]> {
   if (!hasDb()) return seed.products.map((p) => ({ slug: p.slug, updatedAt: p.createdAt }));
   const { data } = await createPublicClient().from("products").select("slug, updated_at").eq("status", "active");

@@ -37,7 +37,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ ref: st
 ${+o.discount ? `<tr><td class="r">Discount (${e(o.coupon_code)})</td><td class="r">-${formatNaira(+o.discount)}</td></tr>` : ""}
 <tr><td class="r">Delivery</td><td class="r">${a.pickup ? "Free pickup" : o.shipping_to_be_arranged ? "To be arranged" : "Free"}</td></tr>
 <tr><td class="r"><b>Total paid (VAT inclusive)</b></td><td class="r"><b>${formatNaira(+o.total)}</b></td></tr></table>
-<p style="margin-top:32px;color:#666">Thank you for shopping with ${e(site.name)}. Goods sold are covered by the Newcastle manufacturer warranty. 7-day swap policy: unused items in good condition (no scratches or dents, fully functioning) may be swapped within 7 days.</p>
+<p style="margin-top:32px;color:#666">Thank you for shopping with ${e(site.name)}. Goods sold are covered by the Newcastle warranty. 7-day swap policy: unused items in good condition (no scratches or dents, fully functioning) may be swapped within 7 days.</p>
 <button onclick="window.print()" style="padding:10px 20px;border-radius:99px;border:0;background:#0A1F44;color:#fff;cursor:pointer">Print / Save as PDF</button>
 </body></html>`;
   return new Response(html, {

@@ -6,9 +6,9 @@ import { Breadcrumbs } from "@/components/page-breadcrumbs";
 import { site, waLink } from "@/lib/config";
 
 export const metadata = buildMetadata({
-  title: "Installation Services – Trusted Newcastle Installers",
+  title: "AC & Appliance Installation in Lagos and Nigeria",
   description:
-    "Newcastle works with trusted installers for air conditioners, gas hobs, range hoods, ovens and solar. Installation is a separate paid service – contact us after purchase to book.",
+    "Book trusted installers for Newcastle ACs, gas hobs, range hoods, ovens and solar in Lagos and across Nigeria. Installation is a separate paid service.",
   path: "/installation",
 });
 const services = [

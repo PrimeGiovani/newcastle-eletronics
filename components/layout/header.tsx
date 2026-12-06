@@ -33,13 +33,13 @@ export function Header() {
   return (
     <>
       <div className="bg-cloud text-[12px] text-ink-soft dark:bg-[#161617] dark:text-white/70">
-        <div className="container flex h-9 items-center justify-center gap-4 sm:justify-between">
+        <div className="container flex h-9 items-center justify-between gap-4">
           <p className="flex items-center gap-2">
             <Truck className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Designed & manufactured by Newcastle · </span>Delivery across Nigeria
+            <span className="hidden sm:inline">Trusted Nigerian brand · </span>Delivery across Nigeria
           </p>
-          <p className="hidden items-center gap-4 sm:flex">
-            <a href={site.phoneHref} className="flex items-center gap-1.5 hover:text-ink dark:hover:text-white">
+          <p className="flex items-center gap-4">
+            <a href={site.phoneHref} className="flex items-center gap-1.5 font-medium hover:text-ink dark:hover:text-white sm:font-normal">
               <Phone className="h-3.5 w-3.5" />
               Call {site.phoneLocal}
             </a>
@@ -47,7 +47,7 @@ export function Header() {
               href={waLink("sales")}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-ink dark:hover:text-white"
+              className="hidden items-center gap-1.5 hover:text-ink dark:hover:text-white sm:flex"
             >
               <MessageCircle className="h-3.5 w-3.5" />
               WhatsApp {site.whatsappLocal}

@@ -5,10 +5,8 @@ import { site } from "@/lib/config";
 export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [products, categories] = await Promise.all([getAllProductSlugs(), getCategories()]);
-  const now = new Date();
   const stat = (path: string, priority: number, changeFrequency: "daily" | "weekly" | "monthly" = "weekly") => ({
-    url: site.url + path,
-    lastModified: now,
+    url: site.url + path, // no lastModified: a date that changes on every build is ignored by Google
     changeFrequency,
     priority,
   });

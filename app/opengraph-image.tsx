@@ -21,6 +21,7 @@ export default function OG() {
         <div style={{ fontSize: 30, color: "#E8590C", fontWeight: 600 }}>NEWCASTLE ELECTRONICS</div>
         <div style={{ fontSize: 92, fontWeight: 600, letterSpacing: -3, marginTop: 16, lineHeight: 1.05 }}>Smart Living Made Easy.</div>
         <div style={{ fontSize: 34, marginTop: 24, color: "#6E6E73" }}>Air Conditioners · Sound System · Kitchen · Solar</div>
+        <div style={{ fontSize: 28, marginTop: 16, color: "#6E6E73" }}>Showroom in Iyana Iba, Ojo, Lagos</div>
       </div>
     ),
     size,

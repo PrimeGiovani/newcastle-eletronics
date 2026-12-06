@@ -47,8 +47,8 @@ export function Footer() {
         <div>
           <Logo size="lg" />
           <p className="mt-4 max-w-sm leading-relaxed">
-            {site.tagline}. For over 30 years, Newcastle has designed and manufactured air conditioners, sound systems, kitchen appliances
-            and, now, solar solutions.
+            {site.tagline}. For over 30 years, Newcastle has been a reliable Nigerian appliance company: air conditioners, sound systems and
+            kitchen appliances made for Nigerian homes, with solar coming soon.
           </p>
           <div className="mt-8 max-w-sm">
             <p className="font-semibold text-ink dark:text-white">Be first to know about new products and offers.</p>

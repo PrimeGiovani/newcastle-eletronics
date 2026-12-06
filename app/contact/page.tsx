@@ -5,9 +5,9 @@ import { LeadForm } from "@/components/forms/lead-forms";
 import { cn } from "@/lib/utils";
 
 export const metadata = buildMetadata({
-  title: "Contact Us – Sales, Quotes & Support",
+  title: "Contact & Showroom – Iyana Iba, Ojo, Lagos",
   description:
-    "Contact Newcastle Electronics: call +234 810 902 4035, WhatsApp +234 706 837 6168, email info@newcastleelectronics.com, or visit our showroom at 18 Oba Daudu St, Iyana Iba, Ojo, Lagos.",
+    "Call 0810 902 4035, WhatsApp 0706 837 6168 or visit Newcastle Electronics at 18 Oba Daudu St, Iyana Iba, Ojo, Lagos. Open Mon–Sat 8am–6pm.",
   path: "/contact",
 });
 
@@ -23,7 +23,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const map = encodeURIComponent(site.addressLine);
   return (
     <section className="container py-12">
-      <h1 className="text-5xl font-semibold tracking-tightest">Contact Newcastle.</h1>
+      <h1 className="text-5xl font-semibold tracking-tightest">Visit or contact our Lagos showroom.</h1>
       <p className="mt-2 text-lg text-muted-foreground">We reply within 2 business hours. {site.hours}.</p>
       <div className="mt-10 grid gap-10 lg:grid-cols-[360px_1fr]">
         <div className="space-y-3">

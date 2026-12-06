@@ -241,7 +241,7 @@ def parse(section, raw, price_raw):
         slug=SLUG_OVERRIDES.get(model_code) or slugify(full_name.replace("Newcastle ", "newcastle ")), sku=sku, name=full_name, categorySlug=sub, top=top,
         price=final_price or 0, compareAtPrice=compare, stock=DEFAULT_STOCK,
         shortDescription=short[0].upper() + short[1:], description=describe(sub, specs, short),
-        highlights=highlights[:5], specs={**specs, "Model": model_disp}, warranty="Newcastle manufacturer warranty – contact us for terms",
+        highlights=highlights[:5], specs={**specs, "Model": model_disp}, warranty="Newcastle warranty – contact us for terms",
         isFeatured=model_code in FEATURED_MODELS, isBestSeller=model_code in BEST_SELLER_MODELS,
         isNew=sub == "gas-hobs" and edition != "OLD", comingSoon=is_solar, priceOnRequest=is_solar or not price,
         installable=installable, art=art, sheetRow=raw, sheetPrice=price_raw,

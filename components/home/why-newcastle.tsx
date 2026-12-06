@@ -1,32 +1,27 @@
-import { CreditCard, Factory, Headphones, ShieldCheck, Truck, Zap } from "lucide-react";
+import { BadgeCheck, Headphones, Zap } from "lucide-react";
 import { SectionHeader } from "@/components/ui/misc";
+import { site } from "@/lib/config";
 
+/** Three reasons that are not already in the trust strip (years, delivery, swap and payments live there). */
 export function WhyNewcastle() {
   return (
-    <section className="section container">
+    <section className="section container pt-0 sm:pt-0">
       <SectionHeader
         center
         eyebrow="Why Newcastle"
-        title="We make it. We stand behind it."
-        subtitle="Every Newcastle product is designed and manufactured by us, so you get better quality control, fairer prices and real accountability."
+        title="Reliable by name. We stand behind it."
+        subtitle="One Newcastle standard on every product, so you get reliable appliances, fair prices and real accountability."
       />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-3">
         {(
           [
+            [BadgeCheck, "One trusted brand", "Every product carries the Newcastle name and warranty, backed by our own team."],
             [
-              Factory,
-              "30+ years of manufacturing",
-              "Over three decades designing and building electronics. One brand, one standard, from design to delivery.",
+              Zap,
+              "Built for Nigerian homes",
+              "Designed for Nigerian kitchens, homes and power conditions, including gas + electric hobs for power cuts.",
             ],
-            [CreditCard, "Factory-direct pricing", "No middlemen. Pay by card, transfer, USSD or QR via Paystack."],
-            [Zap, "Built for Nigerian homes", "Products designed for Nigerian kitchens, homes and power conditions."],
-            [
-              ShieldCheck,
-              "7-day swap policy",
-              "Swap unused products in good condition within 7 days. Backed by the Newcastle manufacturer warranty.",
-            ],
-            [Truck, "Free delivery over ₦2M", "Free delivery on orders of ₦2,000,000+, and free pickup at our Iyana Iba, Ojo showroom."],
-            [Headphones, "Real human support", "Call 0810 902 4035 or WhatsApp 0706 837 6168 to talk to our team directly."],
+            [Headphones, "Real human support", `Call ${site.phoneLocal} or WhatsApp ${site.whatsappLocal} to talk to our team directly.`],
           ] as const
         ).map(([I, t, d]) => (
           <div key={t} className="reveal rounded-[28px] bg-cloud p-8 dark:bg-muted">
@@ -36,33 +31,6 @@ export function WhyNewcastle() {
           </div>
         ))}
       </div>
-    </section>
-  );
-}
-
-export function BrandStats() {
-  return (
-    <section className="section container" aria-labelledby="brand-h">
-      <div className="reveal text-center">
-        <p className="eyebrow">One brand</p>
-        <h2 id="brand-h" className="mt-2 text-4xl font-semibold tracking-tightest sm:text-5xl">
-          Newcastle. Made for Nigerian homes.
-        </h2>
-      </div>
-      <dl className="mt-14 grid grid-cols-2 gap-y-10 text-center lg:grid-cols-4">
-        {[
-          ["30+", "Years in business"],
-          ["70+", "Newcastle products"],
-          ["₦2M+", "Orders ship free"],
-          ["7 days", "Swap policy"],
-        ].map(([v, l]) => (
-          <div key={l} className="reveal">
-            <dt className="sr-only">{l}</dt>
-            <dd className="text-5xl font-semibold tracking-tightest sm:text-6xl">{v}</dd>
-            <dd className="mt-2 text-muted-foreground">{l}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }

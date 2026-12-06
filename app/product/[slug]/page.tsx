@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BadgeCheck, RotateCcw, ShieldCheck, Wrench } from "lucide-react";
 import { getAllProductSlugs, getCategory, getFrequentlyBoughtTogether, getProductBySlug, getRelated, getReviews } from "@/lib/catalog";
-import { buildMetadata, productJsonLd } from "@/lib/seo";
+import { buildMetadata, clip, productJsonLd } from "@/lib/seo";
 import { discountPct, formatNaira } from "@/lib/utils";
 import { Breadcrumbs } from "@/components/page-breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
@@ -30,12 +30,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProductBySlug((await params).slug);
   if (!p) return { title: "Product not found" };
   return buildMetadata({
+    // Product names already start with "Newcastle", so the site-name suffix is left off
     title: `${p.name} – Price in Nigeria`,
-    description:
-      `Buy ${p.name} for ${formatNaira(p.price)}. ${p.shortDescription} ${p.warranty} warranty. Fast delivery across Nigeria.`.slice(
-        0,
-        158,
-      ),
+    absoluteTitle: true,
+    description: clip(
+      `Buy ${p.name} for ${formatNaira(p.price)}. ${p.shortDescription} ${p.warranty} warranty. Fast delivery across Nigeria.`,
+    ),
     path: `/product/${p.slug}`,
     images: p.images.slice(0, 1),
   });
