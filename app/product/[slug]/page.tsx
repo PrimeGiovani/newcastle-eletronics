@@ -74,7 +74,7 @@ export default async function ProductPage({ params }: Props) {
       />
 
       <section className="container grid gap-10 pb-6 pt-4 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-        <ProductGallery images={p.images} name={p.name} />
+        <ProductGallery images={p.images} videos={p.videos} name={p.name} />
         <div>
           <p className="text-sm font-semibold text-flame">
             {p.comingSoon ? "Coming soon" : p.isNew ? "New arrival" : p.isBestSeller ? "Best seller" : p.category}

@@ -9,7 +9,7 @@ const csp = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   `connect-src 'self' https://${supabaseHost} wss://${supabaseHost} https://api.paystack.co`,
-  "frame-src https://checkout.paystack.com https://www.google.com https://maps.google.com",
+  "frame-src https://checkout.paystack.com https://www.google.com https://maps.google.com https://www.youtube-nocookie.com https://www.youtube.com",
   "form-action 'self' https://checkout.paystack.com",
   "frame-ancestors 'self'",
   "base-uri 'self'",

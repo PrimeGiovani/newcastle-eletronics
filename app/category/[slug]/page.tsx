@@ -74,7 +74,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
             <p className="mt-4 max-w-lg text-lg text-ink-muted dark:text-white/70 sm:text-xl">{c.description}</p>
           </div>
           <div className="relative hidden aspect-[4/3] sm:block">
-            <Image src={c.image} alt="" fill priority sizes="40vw" className="object-cover" />
+            <Image src={c.image} alt="" fill priority sizes="40vw" className="object-contain p-6" />
           </div>
         </div>
         {chips.length > 0 && (

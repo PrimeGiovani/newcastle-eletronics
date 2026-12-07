@@ -28,11 +28,11 @@ export function CategoryTiles({ categories }: { categories: Awaited<ReturnType<t
               </span>
               <div className="relative mt-auto aspect-square w-full max-w-[160px] md:max-w-[420px]">
                 <Image
-                  src={ART(copy.art)[0]}
+                  src={c.image || ART(copy.art)[0]}
                   alt=""
                   fill
                   sizes="(min-width:768px) 40vw, 45vw"
-                  className="object-cover transition duration-700 ease-apple group-hover:scale-[1.04]"
+                  className="object-contain transition duration-700 ease-apple group-hover:scale-[1.04]"
                 />
               </div>
             </Link>

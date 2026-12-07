@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input, Label, Select, Textarea } from "@/components/ui/input";
 import { deleteProduct, deleteProductImage, saveProduct } from "../../_actions/products";
 import { PageTitle } from "../../ui";
+import { youTubeId, youTubeThumb } from "@/lib/video";
 
 export default async function EditProduct({
   params,
@@ -169,6 +170,14 @@ export default async function EditProduct({
             <Label htmlFor="images">Upload images (JPG/PNG/WebP, ≤5MB)</Label>
             <Input id="images" name="images" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" className="pt-2.5" />
             <p className="mt-2 text-xs text-muted-foreground">Use square images ≥1200px on a clean background for a premium look.</p>
+            <Label htmlFor="video" className="mt-5 block">
+              Add a YouTube video
+            </Label>
+            <Input id="video" name="video_url" type="url" placeholder="https://youtu.be/…" />
+            <p className="mt-2 text-xs text-muted-foreground">
+              Paste the video&apos;s Share link (normal videos or Shorts). It appears after the photos in the product gallery and plays
+              muted on a loop when shoppers swipe to it.
+            </p>
           </div>
           <Button type="submit" size="lg" className="w-full">
             {isNew ? "Create product" : "Save changes"}
@@ -182,7 +191,23 @@ export default async function EditProduct({
             <ul className="mt-4 flex flex-wrap gap-3">
               {images?.map((im) => (
                 <li key={im.id} className="relative">
-                  <Image src={im.url} alt="" width={112} height={112} className="h-28 w-28 rounded-2xl object-cover" />
+                  {youTubeId(im.url) ? (
+                    <a
+                      href={im.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      title="YouTube video"
+                      className="relative block h-28 w-28 overflow-hidden rounded-2xl"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element -- YouTube thumbnail */}
+                      <img src={youTubeThumb(youTubeId(im.url)!)} alt="" className="h-full w-full object-cover" />
+                      <span className="absolute bottom-1 left-1 rounded-full bg-black/70 px-2 text-[10px] font-semibold text-white">
+                        ▶ Video
+                      </span>
+                    </a>
+                  ) : (
+                    <Image src={im.url} alt="" width={112} height={112} className="h-28 w-28 rounded-2xl object-cover" />
+                  )}
                   <form action={deleteProductImage} className="absolute right-1 top-1">
                     <input type="hidden" name="imageId" value={im.id} />
                     <input type="hidden" name="productId" value={id} />

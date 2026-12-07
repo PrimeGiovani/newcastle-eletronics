@@ -1,3 +1,4 @@
+import { isVideoUrl } from "@/lib/video";
 import Image from "next/image";
 import Link from "next/link";
 import { Plus } from "lucide-react";
@@ -45,7 +46,15 @@ export default async function AdminProducts({ searchParams }: { searchParams: Pr
         {data?.map((p) => (
           <tr key={p.id} className="hover:bg-muted/40">
             <Td>
-              {p.images?.[0] && <Image src={p.images[0]} alt="" width={40} height={40} className="h-10 w-10 rounded-lg object-cover" />}
+              {p.images?.find((u: string) => !isVideoUrl(u)) && (
+                <Image
+                  src={p.images.find((u: string) => !isVideoUrl(u))}
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="h-10 w-10 rounded-lg object-cover"
+                />
+              )}
             </Td>
             <Td>
               <Link href={`/admin/products/${p.id}`} className="font-medium hover:text-electric">

@@ -5,6 +5,7 @@ import { isSupabaseConfigured } from "./supabase/env";
 import { createPublicClient } from "./supabase/server";
 import * as seed from "./seed-data";
 import type { Brand, Category, Product, ProductFilters, Review } from "./types";
+import { splitMedia } from "./video";
 
 /* ───────────── Mapping (DB row → domain) ───────────── */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -26,7 +27,7 @@ export const mapProduct = (r: Row): Product => ({
   rating: Number(r.rating_avg ?? 0),
   reviewCount: r.rating_count ?? 0,
   soldCount: r.sold_count ?? 0,
-  images: r.images ?? [],
+  ...splitMedia(r.images ?? []),
   shortDescription: r.short_description ?? "",
   description: r.description ?? "",
   highlights: r.highlights ?? [],
