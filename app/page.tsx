@@ -25,7 +25,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero />
+      <Hero images={Object.fromEntries(categories.map((c) => [c.slug, c.image]))} />
       <TrustBadges />
       <CategoryTiles categories={categories} />
       <Deals onSale={saleRes.items} />
