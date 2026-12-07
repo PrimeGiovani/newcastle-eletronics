@@ -1,6 +1,8 @@
 -- Real product photos and flyer features for products that have them (see lib/product-media.ts).
 -- Only touches the products listed below: their image links, highlights and specs. Safe to re-run.
 begin;
+-- Boom box model corrected from NC 2059 to NC 112 (data/product-list.csv)
+update products set sku = 'NC-112', slug = 'newcastle-boom-box-mp-player-nc-112', name = 'Newcastle Boom Box MP Player (NC 112)', specs = specs || '{"Model":"NC 112"}'::jsonb where sku = 'NC-2059';
 -- Newcastle 1HP Inverter Split AC – White (NC 09SCSINV/L)
 delete from product_images where product_id = (select id from products where sku = 'NC-09SCSINV-L');
 insert into product_images (product_id, url, alt, sort_order) select id, '/products/photos/nc-09scsinv-l.webp', 'Newcastle 1HP Inverter Split AC – White (NC 09SCSINV/L)', 0 from products where sku = 'NC-09SCSINV-L';
@@ -140,4 +142,8 @@ update products set highlights = array['Soundbar system with subwoofer and RGB l
 delete from product_images where product_id = (select id from products where sku = 'NC-2057');
 insert into product_images (product_id, url, alt, sort_order) select id, '/products/photos/nc-2057.webp', 'Newcastle Soundbar (NC 2057)', 0 from products where sku = 'NC-2057';
 update products set highlights = array['Soundbar system with subwoofer','500W output','Bluetooth, USB, FM radio','HDMI (ARC) and optical inputs','Remote control','Wired soundbar']::text[], specs = '{"Type":"Soundbar","Model":"NC 2057","Output":"500W","Inputs":"Bluetooth, USB, HDMI (ARC), optical","Voltage":"220–240V ~ 50Hz"}'::jsonb where sku = 'NC-2057';
+-- Newcastle Boom Box MP Player (NC 112)
+delete from product_images where product_id = (select id from products where sku = 'NC-112');
+insert into product_images (product_id, url, alt, sort_order) select id, '/products/photos/nc-112.webp', 'Newcastle Boom Box MP Player (NC 112)', 0 from products where sku = 'NC-112';
+update products set highlights = array['Boom Box MP Player']::text[], specs = '{"Type":"Boom Box MP Player","Model":"NC 112"}'::jsonb where sku = 'NC-112';
 commit;

@@ -307,6 +307,7 @@ export const productMedia: Record<string, ProductMedia> = {
     ],
     specs: { Output: "500W", Inputs: "Bluetooth, USB, HDMI (ARC), optical", Voltage: "220–240V ~ 50Hz" },
   }),
+  "NC-112": m("nc-112"),
   "NC-1515": m("nc-1515", {
     highlights: [
       "Pair of tower multimedia speakers with wireless microphone",

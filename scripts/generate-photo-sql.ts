@@ -8,6 +8,8 @@ const out = [
   "-- Real product photos and flyer features for products that have them (see lib/product-media.ts).",
   "-- Only touches the products listed below: their image links, highlights and specs. Safe to re-run.",
   "begin;",
+  "-- Boom box model corrected from NC 2059 to NC 112 (data/product-list.csv)",
+  "update products set sku = 'NC-112', slug = 'newcastle-boom-box-mp-player-nc-112', name = 'Newcastle Boom Box MP Player (NC 112)', specs = specs || '{\"Model\":\"NC 112\"}'::jsonb where sku = 'NC-2059';",
 ];
 for (const p of products) {
   const m = productMedia[p.sku];
