@@ -21,7 +21,9 @@ export function CategoryTiles({ categories }: { categories: Awaited<ReturnType<t
               href={copy.href}
               className="tile reveal group flex min-h-[230px] flex-col items-center px-3 pt-5 text-center md:min-h-[540px] md:px-6 md:pt-12"
             >
-              <h3 className="text-lg font-semibold leading-tight tracking-tight md:text-4xl md:tracking-tightest">{copy.title}</h3>
+              <h3 className="whitespace-nowrap text-[clamp(13px,4vw,18px)] font-semibold leading-tight tracking-tight md:text-4xl md:tracking-tightest">
+                {copy.title}
+              </h3>
               <p className="mt-2 hidden text-lg text-ink-muted dark:text-white/70 md:block">{copy.line}</p>
               <span className="link-arrow mt-1 text-[15px] md:mt-3 md:text-[17px]">
                 {copy.cta} <ChevronRight className="h-4 w-4" />
