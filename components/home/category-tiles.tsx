@@ -26,14 +26,18 @@ export function CategoryTiles({ categories }: { categories: Awaited<ReturnType<t
               <span className="link-arrow mt-1 text-[15px] md:mt-3 md:text-[17px]">
                 {copy.cta} <ChevronRight className="h-4 w-4" />
               </span>
-              <div className="relative mt-auto aspect-square w-full max-w-[160px] md:max-w-[420px]">
-                <Image
-                  src={c.image || ART(copy.art)[0]}
-                  alt=""
-                  fill
-                  sizes="(min-width:768px) 40vw, 45vw"
-                  className="object-contain transition duration-700 ease-apple group-hover:scale-[1.04]"
-                />
+              {/* Bottom-aligned so cards line up even when a title wraps */}
+              <div className="mt-auto w-full pt-5 md:pt-8">
+                {/* Rounded photo card (like the hero's quick categories). The zoom stays inside it, so it never covers the text above. */}
+                <div className="relative mx-auto mb-4 aspect-square w-full max-w-[150px] overflow-hidden rounded-[22px] bg-cloud shadow-card ring-1 ring-black/5 dark:ring-white/10 md:mb-10 md:max-w-[380px] md:rounded-[36px]">
+                  <Image
+                    src={c.image || ART(copy.art)[0]}
+                    alt=""
+                    fill
+                    sizes="(min-width:768px) 380px, 150px"
+                    className="object-contain transition duration-700 ease-apple group-hover:scale-[1.06]"
+                  />
+                </div>
               </div>
             </Link>
           );
