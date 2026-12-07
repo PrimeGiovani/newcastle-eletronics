@@ -6,7 +6,8 @@ import { site, waLink } from "@/lib/config";
 import { ART } from "@/lib/seed-data";
 import { CAT_COPY } from "./copy";
 
-export function Hero() {
+/** `images`: category picture by slug (Admin → Categories); the drawing is used when a category has none. */
+export function Hero({ images = {} }: { images?: Record<string, string> }) {
   return (
     <section className="overflow-hidden bg-cloud dark:bg-[#1D1D1F]">
       <div className="container pt-10 sm:pt-16 lg:pt-20">
@@ -62,11 +63,11 @@ export function Hero() {
                   >
                     <span className="relative h-14 w-14 overflow-hidden rounded-2xl bg-white shadow-card dark:bg-card sm:h-16 sm:w-16">
                       <Image
-                        src={ART(c.art)[0]}
+                        src={images[slug] || ART(c.art)[0]}
                         alt=""
                         fill
                         sizes="64px"
-                        className="object-cover transition duration-500 group-hover:scale-110"
+                        className="object-contain transition duration-500 group-hover:scale-110"
                       />
                     </span>
                     <span className="text-xs font-medium leading-tight">{c.title}</span>

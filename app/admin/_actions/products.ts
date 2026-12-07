@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { slugify } from "@/lib/utils";
 import { staff } from "./staff";
+import { youTubeId, youTubeWatchUrl } from "@/lib/video";
 
 /* ───────── Products ───────── */
 const productSchema = z.object({
@@ -99,6 +100,12 @@ export async function saveProduct(fd: FormData) {
     const url = sb.storage.from("product-images").getPublicUrl(path).data.publicUrl;
     await sb.from("product_images").insert({ product_id: data.id, url, alt: parsed.name, sort_order: order++ });
   }
+  // YouTube link → stored with the images as a canonical watch URL; the gallery shows it as a muted video slide
+  const videoId = youTubeId(s("video_url"));
+  if (videoId)
+    await sb
+      .from("product_images")
+      .insert({ product_id: data.id, url: youTubeWatchUrl(videoId), alt: `${parsed.name} video`, sort_order: order++ });
   revalidatePath("/", "layout");
   redirect(`/admin/products/${data.id}?saved=1`);
 }

@@ -26,6 +26,8 @@ export type Product = {
   reviewCount: number;
   soldCount: number;
   images: string[];
+  /** YouTube links shown as muted, looping slides after the photos */
+  videos: string[];
   shortDescription: string;
   description: string;
   highlights: string[];
