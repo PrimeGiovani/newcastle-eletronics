@@ -5,6 +5,7 @@
 import type { Brand, Category, Coupon, Product, Review } from "./types";
 import { sheetProducts } from "./products-data.ts";
 import { sheetReviews } from "./reviews-data.ts";
+import { productMedia } from "./product-media.ts";
 
 const u = (id: string, w = 1000) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
 export const IMG = {
@@ -47,13 +48,15 @@ export const brands: Brand[] = [{ id: "b1", name: BRAND, slug: "newcastle" }];
 
 /** Products come from Newcastle's product sheet (data/product-list.csv → scripts/import-product-list.py). */
 export const products: Product[] = sheetProducts.map((p, i): Product => {
+  const media = productMedia[p.sku];
   const cat = categories.find((c) => c.slug === p.categorySlug)!;
   return {
     id: `p${i + 1}`, slug: p.slug, sku: p.sku, name: p.name, brand: BRAND, brandSlug: "newcastle",
     category: cat.name, categorySlug: cat.slug, parentCategorySlug: cat.parentSlug,
     price: p.price, compareAtPrice: p.compareAtPrice, stock: p.comingSoon ? 0 : p.stock, lowStockThreshold: 3,
-    rating: 0, reviewCount: 0, soldCount: 0, images: ART(p.art),
-    shortDescription: p.shortDescription, description: p.description, highlights: p.highlights, specs: p.specs, warranty: p.warranty,
+    rating: 0, reviewCount: 0, soldCount: 0, images: media?.images ?? ART(p.art),
+    shortDescription: p.shortDescription, description: media?.description ?? p.description,
+    highlights: media?.highlights ?? p.highlights, specs: { ...p.specs, ...media?.specs }, warranty: p.warranty,
     isFeatured: p.isFeatured, isBestSeller: p.isBestSeller, isNew: p.isNew, flashDealEndsAt: null,
     comingSoon: p.comingSoon, priceOnRequest: p.priceOnRequest, installable: p.installable,
     createdAt: new Date(Date.UTC(2026, 10, 1) + i * 60_000).toISOString(),

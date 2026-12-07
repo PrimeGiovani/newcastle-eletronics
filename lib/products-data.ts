@@ -2098,9 +2098,9 @@ export const sheetProducts: SheetProduct[] = [
   "sheetPrice": "#110,000K"
  },
  {
-  "slug": "newcastle-boom-box-mp-player-nc-2059",
-  "sku": "NC-2059",
-  "name": "Newcastle Boom Box MP Player (NC 2059)",
+  "slug": "newcastle-boom-box-mp-player-nc-112",
+  "sku": "NC-112",
+  "name": "Newcastle Boom Box MP Player (NC 112)",
   "categorySlug": "boom-box",
   "top": "sound-system",
   "price": 120000,
@@ -2113,7 +2113,7 @@ export const sheetProducts: SheetProduct[] = [
   ],
   "specs": {
    "Type": "Boom Box MP Player",
-   "Model": "NC 2059"
+   "Model": "NC 112"
   },
   "warranty": "Newcastle warranty – contact us for terms",
   "isFeatured": false,
@@ -2123,7 +2123,7 @@ export const sheetProducts: SheetProduct[] = [
   "priceOnRequest": false,
   "installable": false,
   "art": "boombox",
-  "sheetRow": "BOOM BOX MP PLAYER - NC 2059",
+  "sheetRow": "BOOM BOX MP PLAYER - NC 112",
   "sheetPrice": "#120,000K"
  },
  {

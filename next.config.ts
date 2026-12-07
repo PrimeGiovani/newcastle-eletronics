@@ -51,6 +51,12 @@ const config: NextConfig = {
       { source: "/category/speakers", destination: "/category/boom-box", permanent: true },
       { source: "/category/hybrid-inverters", destination: "/category/inverters", permanent: true },
       { source: "/category/ess-systems", destination: "/category/all-in-one-ess", permanent: true },
+      // Boom box model corrected from NC 2059 to NC 112
+      {
+        source: "/product/newcastle-boom-box-mp-player-nc-2059",
+        destination: "/product/newcastle-boom-box-mp-player-nc-112",
+        permanent: true,
+      },
     ];
   },
   async headers() {
