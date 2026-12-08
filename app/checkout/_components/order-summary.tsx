@@ -54,7 +54,8 @@ export function OrderSummary({ cart, subtotal, coupon, ship, method, payment, to
       </dl>
       {method === "standard" && ship.arrangeLater && (
         <p className="mt-3 text-xs text-muted-foreground">
-          Shipping for orders under {formatNaira(FREE_SHIPPING_THRESHOLD)} is arranged with Newcastle after payment.
+          Free delivery in Lagos on orders of {formatNaira(FREE_SHIPPING_THRESHOLD)}+. Other deliveries are quoted and arranged with
+          Newcastle after payment.
         </p>
       )}
       <p className="mt-3 text-xs text-muted-foreground">Final prices and stock are verified on our server before payment.</p>

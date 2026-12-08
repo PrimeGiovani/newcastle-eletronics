@@ -57,6 +57,6 @@ test("review: rating 1-5 and minimum body length", () => {
 });
 
 test("shipping: free at or above the threshold, pickup always free", () => {
-  assert.equal(shippingQuote(2_000_000, "standard").fee, 0);
+  assert.equal(shippingQuote(1_000_000, "standard", "Lagos").fee, 0);
   assert.equal(shippingQuote(1_000, "pickup").fee, 0);
 });

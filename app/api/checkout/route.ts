@@ -53,7 +53,7 @@ export async function POST(req: Request) {
 
   // 2. Authoritative totals
   const coupon = await findCoupon(input.couponCode);
-  const t = computeTotals({ lines, method: input.deliveryMethod, coupon });
+  const t = computeTotals({ lines, method: input.deliveryMethod, coupon, state: input.shipping?.state });
   const user = await getUser();
   const sb = createAdminClient();
   const reference = orderRef();
