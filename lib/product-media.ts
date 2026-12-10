@@ -71,6 +71,16 @@ export const productMedia: Record<string, ProductMedia> = {
   // Photo only: the flyer in the folder is for an inverter model (NC18SCFINV/Q), so its features aren't used here
   "NC-24CF": m("nc-24cf"),
 
+  // Range hoods (photo only: the folder has plain product shots, no flyers).
+  // E010, E011 and 9-010 share one photo (the three files in the folder are identical).
+  "NC-E010": m("nc-e010"),
+  "NC-E011": m("nc-e011"),
+  "NC-9-010": m("nc-9-010"),
+  "NC-E015": m("nc-e015"),
+  "NC-E016": m("nc-e016"),
+  "NC-E017-T": m("nc-e017-t"),
+  "NC-E018-P": m("nc-e018-p"),
+
   // Gas hobs
   "NC-7506-NEW": m("nc-7506-new", {
     highlights: [...HOB_7506, "One hob with two flame strengths (5.2kW and 1.5kW)"],
