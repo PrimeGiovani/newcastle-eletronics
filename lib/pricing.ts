@@ -18,11 +18,17 @@ export const isPurchasable = (p: Pick<Product, "comingSoon" | "priceOnRequest" |
  * Authoritative server-side totals. Never trust client prices.
  * Installation is a separate paid service arranged with Newcastle after purchase – not charged here.
  */
-export function computeTotals(args: { lines: { product: Product; quantity: number }[]; method: DeliveryMethod; coupon: Coupon | null }) {
+export function computeTotals(args: {
+  lines: { product: Product; quantity: number }[];
+  method: DeliveryMethod;
+  coupon: Coupon | null;
+  /** Delivery state – free delivery applies in Lagos only */
+  state?: string | null;
+}) {
   const subtotal = args.lines.reduce((s, l) => s + l.product.price * l.quantity, 0);
   const { discount, error: couponError } = couponDiscount(args.coupon, subtotal);
   // Free-shipping threshold is checked on the goods value before any coupon discount
-  const ship = shippingQuote(subtotal, args.method);
+  const ship = shippingQuote(subtotal, args.method, args.state);
   const total = subtotal - discount + ship.fee;
   return {
     subtotal,

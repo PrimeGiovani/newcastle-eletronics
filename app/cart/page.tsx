@@ -143,7 +143,7 @@ export default function CartPage() {
               )}
               <div className="flex justify-between">
                 <dt>Delivery</dt>
-                <dd>{ship.free ? "FREE" : "Arranged after purchase"}</dd>
+                <dd>{ship.freeInLagos ? "FREE in Lagos" : "Arranged after purchase"}</dd>
               </div>
               <div className="flex justify-between">
                 <dt>Showroom pickup</dt>
@@ -156,13 +156,13 @@ export default function CartPage() {
             </dl>
             {s.subtotal < FREE_SHIPPING_THRESHOLD ? (
               <p className="rounded-xl bg-electric-50 p-3 text-xs text-ink-soft dark:bg-electric/10 dark:text-white/80">
-                Free delivery on orders of {formatNaira(FREE_SHIPPING_THRESHOLD)}+ (add {formatNaira(FREE_SHIPPING_THRESHOLD - s.subtotal)}{" "}
-                more). Under that, Newcastle will contact you after purchase to arrange shipping – or pick up free at our showroom in{" "}
-                {site.address.city}.
+                Free delivery in Lagos on orders of {formatNaira(FREE_SHIPPING_THRESHOLD)}+ (add{" "}
+                {formatNaira(FREE_SHIPPING_THRESHOLD - s.subtotal)} more). Otherwise Newcastle will contact you after purchase to quote and
+                arrange delivery – or pick up free at our showroom in {site.address.city}.
               </p>
             ) : (
               <p className="rounded-xl bg-emerald-50 p-3 text-xs text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
-                🎉 Your order qualifies for free delivery.
+                🎉 Your order qualifies for free delivery in Lagos.
               </p>
             )}
             <Link href="/checkout" className={buttonVariants({ variant: "accent", size: "lg", className: "w-full" })}>

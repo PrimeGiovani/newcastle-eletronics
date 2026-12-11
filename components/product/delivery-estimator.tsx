@@ -10,8 +10,8 @@ export function DeliveryInfo() {
       <p className="flex gap-3">
         <Truck className="h-5 w-5 shrink-0 text-electric" />
         <span>
-          <b>Free delivery</b> on orders of {formatNaira(FREE_SHIPPING_THRESHOLD)} and above. For smaller orders, Newcastle will contact you
-          after purchase to arrange shipping.
+          <b>Free delivery in Lagos</b> on orders of {formatNaira(FREE_SHIPPING_THRESHOLD)} and above. For other orders, Newcastle will
+          contact you after purchase to quote and arrange delivery.
         </span>
       </p>
       <p className="flex gap-3">
