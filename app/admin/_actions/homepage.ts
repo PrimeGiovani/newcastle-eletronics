@@ -63,6 +63,26 @@ export async function saveSectionPicks(fd: FormData) {
   done();
 }
 
+/** Order of On sale / New arrivals / Best sellers on the homepage. */
+export async function saveSectionOrder(fd: FormData) {
+  const { sb } = await staff();
+  const order = HOME_PICK_SECTIONS.map((k, i) => ({ k, pos: Number(fd.get(`order_${k}`) || i + 1) }))
+    .sort((a, b) => a.pos - b.pos)
+    .map((x) => x.k);
+  const { error } = await sb.from("promotions").delete().eq("placement", PLACEMENT.sectionOrder);
+  fail("section order", error);
+  const { error: e } = await sb.from("promotions").insert(
+    order.map((k, i) => ({
+      title: `Homepage: product section ${i + 1} (Admin → Homepage)`,
+      placement: PLACEMENT.sectionOrder,
+      link: k,
+      sort_order: i,
+    })),
+  );
+  fail("section order", e);
+  done();
+}
+
 /** Which categories show as Shop by category tiles, and in what order. */
 export async function saveCategoryTiles(fd: FormData) {
   const { sb } = await staff();

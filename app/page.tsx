@@ -23,6 +23,13 @@ async function pickedOr(slugs: string[], automatic: () => Promise<Product[]>) {
   return picked.length ? picked : automatic();
 }
 
+/** Products ticked "New" in Admin → Products, topped up with the most recently added products, up to 8. */
+async function automaticNewArrivals() {
+  const [ticked, latest] = await Promise.all([searchProducts({ isNew: true, perPage: 8 }), searchProducts({ sort: "newest", perPage: 8 })]);
+  const seen = new Set<string>();
+  return [...ticked.items, ...latest.items].filter((p) => !seen.has(p.id) && seen.add(p.id)).slice(0, 8);
+}
+
 export default async function HomePage() {
   const settings = await getHomepageSettings();
   const show = (k: "categories" | "deals" | "new" | "best") => !settings.hidden.has(k);
@@ -30,7 +37,7 @@ export default async function HomePage() {
   const [categories, best, newArrivals, onSale, topReviews] = await Promise.all([
     getTopCategories(),
     show("best") ? pickedOr(settings.picks.best, () => getBestSellers(3)) : none(),
-    show("new") ? pickedOr(settings.picks.new, async () => (await searchProducts({ isNew: true, perPage: 4 })).items) : none(),
+    show("new") ? pickedOr(settings.picks.new, automaticNewArrivals) : none(),
     show("deals") ? pickedOr(settings.picks.deals, async () => (await searchProducts({ deals: true, perPage: 8 })).items) : none(),
     getTopReviews(3),
   ]);
@@ -46,9 +53,15 @@ export default async function HomePage() {
       <Hero images={Object.fromEntries(categories.map((c) => [c.slug, homeImage(settings, `hero:${c.slug}` as HomeImageKey, c.image)]))} />
       <TrustBadges />
       {show("categories") && <CategoryTiles categories={tiles} />}
-      {show("deals") && <Deals onSale={onSale} />}
-      {show("new") && <NewArrivals newArrivals={newArrivals} bannerImage={settings.images["banner:gas-electric"]?.url} />}
-      {show("best") && <BestSellers best={best} spotlight={spotlight} />}
+      {settings.productOrder.map((k) =>
+        !show(k) ? null : k === "deals" ? (
+          <Deals key={k} onSale={onSale} />
+        ) : k === "new" ? (
+          <NewArrivals key={k} newArrivals={newArrivals} bannerImage={settings.images["banner:gas-electric"]?.url} />
+        ) : (
+          <BestSellers key={k} best={best} spotlight={spotlight} />
+        ),
+      )}
       <CustomerReviews topReviews={topReviews} />
       <Showroom />
       <WhyNewcastle />

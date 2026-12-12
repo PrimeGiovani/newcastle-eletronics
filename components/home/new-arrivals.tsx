@@ -14,17 +14,19 @@ export function NewArrivals({
   newArrivals: Awaited<ReturnType<typeof searchProducts>>["items"];
   bannerImage?: string;
 }) {
+  if (newArrivals.length === 0) return null;
   return (
     <section className="section container">
-      <SectionHeader
-        center
-        eyebrow="New arrivals"
-        title="Newcastle Gas Hobs."
-        subtitle="2- to 5-burner hobs in flip-up glass and stainless steel, including gas + electric models with timers and flame-safety devices."
-      />
+      <SectionHeader center eyebrow="New arrivals" title="Just arrived at Newcastle." subtitle="The latest models in our showroom." />
+      <ProductRail products={newArrivals} />
+      <div className="mt-8 text-center">
+        <Link href="/shop?sort=newest" className="link-arrow">
+          See all new arrivals <ChevronRight className="h-4 w-4" />
+        </Link>
+      </div>
       <Link
         href="/shop?category=gas-hobs&q=electric"
-        className="reveal group relative grid items-center overflow-hidden rounded-[28px] bg-ink text-white md:grid-cols-2"
+        className="reveal group relative mt-12 grid items-center overflow-hidden rounded-[28px] bg-ink text-white md:grid-cols-2"
       >
         <div className="px-6 pt-10 text-center md:px-14 md:py-14 md:text-left">
           <p className="text-sm font-semibold text-flame">New</p>
@@ -44,14 +46,6 @@ export function NewArrivals({
           />
         </div>
       </Link>
-      <div className="mt-10">
-        <ProductRail products={newArrivals} />
-      </div>
-      <div className="mt-8 text-center">
-        <Link href="/category/gas-hobs" className="link-arrow">
-          See all gas hobs <ChevronRight className="h-4 w-4" />
-        </Link>
-      </div>
     </section>
   );
 }

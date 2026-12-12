@@ -4,6 +4,7 @@ import { Input, Label, Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/misc";
 import { CAT_COPY } from "@/components/home/copy";
 import {
+  DEFAULT_PRODUCT_SECTION_ORDER,
   HOME_IMAGE_SLOTS,
   HOME_PICK_MAX,
   HOME_SECTION_LABELS,
@@ -15,7 +16,7 @@ import {
 import { ART, IMG } from "@/lib/seed-data";
 import { isVideoUrl } from "@/lib/video";
 import { setCategoryImage } from "../_actions/catalog";
-import { saveCategoryTiles, saveSectionPicks, setHomeImage, setSectionVisible } from "../_actions/homepage";
+import { saveCategoryTiles, saveSectionOrder, saveSectionPicks, setHomeImage, setSectionVisible } from "../_actions/homepage";
 import { PageTitle } from "../ui";
 
 type Option = { slug: string; name: string; category: string; photo: string | null };
@@ -45,6 +46,8 @@ export default async function HomepageAdmin() {
   const hidden = new Set(r.filter((x) => x.placement === PLACEMENT.hidden).map((x) => x.link as HomeSection));
   const picks = (k: HomePickSection) => r.filter((x) => x.placement === `${PLACEMENT.pickPrefix}${k}`).map((x) => String(x.link));
   const image = (k: HomeImageKey) => r.find((x) => x.placement === PLACEMENT.image && x.link === k);
+  const saved = r.filter((x) => x.placement === PLACEMENT.sectionOrder).map((x) => x.link as HomePickSection);
+  const productOrder = saved.length ? [...new Set([...saved, ...DEFAULT_PRODUCT_SECTION_ORDER])] : DEFAULT_PRODUCT_SECTION_ORDER;
   const tiles = r.filter((x) => x.placement === PLACEMENT.categoryTile).map((x) => String(x.link));
   const top = (cats ?? []).filter((c) => CAT_COPY[c.slug]);
 
@@ -271,23 +274,43 @@ export default async function HomepageAdmin() {
         </div>
       </Section>
 
-      <Section id="deals" title={HOME_SECTION_LABELS.deals} section="deals">
-        <Picks section="deals" note="Automatic shows products with a sale price (compare-at price above the price)." />
-      </Section>
-
-      <Section id="new" title={HOME_SECTION_LABELS.new} section="new">
-        <div className="mt-4 max-w-md">
-          <ImageSlot k="banner:gas-electric" hint="The big dark banner at the top of New arrivals." />
+      <form action={saveSectionOrder} className="mb-8 rounded-3xl border p-6">
+        <h2 className="font-semibold">Order of the product sections</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Which comes first on the homepage after Shop by category: 1 = first.</p>
+        <div className="mt-3 flex flex-wrap gap-3">
+          {productOrder.map((k, i) => (
+            <div key={k} className="flex items-center gap-2 rounded-xl bg-muted/40 p-3">
+              <Label htmlFor={`order-${k}`}>{HOME_SECTION_LABELS[k]}</Label>
+              <Input id={`order-${k}`} name={`order_${k}`} type="number" min={1} max={3} defaultValue={i + 1} className="h-9 w-16" />
+            </div>
+          ))}
         </div>
-        <Picks section="new" note="Automatic shows products ticked “New” in Products." />
-      </Section>
+        <Button size="sm" className="mt-3">
+          Save order
+        </Button>
+      </form>
 
-      <Section id="best" title={HOME_SECTION_LABELS.best} section="best">
-        <Picks
-          section="best"
-          note="Product 1 is the big spotlight with its photo; the others show as cards beside it. Automatic shows products ticked “Best seller”."
-        />
-      </Section>
+      {productOrder.map((k) =>
+        k === "deals" ? (
+          <Section key={k} id="deals" title={HOME_SECTION_LABELS.deals} section="deals">
+            <Picks section="deals" note="Automatic shows products with a sale price (compare-at price above the price)." />
+          </Section>
+        ) : k === "new" ? (
+          <Section key={k} id="new" title={HOME_SECTION_LABELS.new} section="new">
+            <Picks section="new" note="Automatic shows products ticked “New” in Products first, then the most recently added products." />
+            <div className="mt-4 max-w-md">
+              <ImageSlot k="banner:gas-electric" hint="The big dark banner under the New arrivals products." />
+            </div>
+          </Section>
+        ) : (
+          <Section key={k} id="best" title={HOME_SECTION_LABELS.best} section="best">
+            <Picks
+              section="best"
+              note="Product 1 is the big spotlight with its photo; the others show as cards beside it. Automatic shows products ticked “Best seller”."
+            />
+          </Section>
+        ),
+      )}
 
       <Section id="banners" title="Banners lower down the page">
         <div className="mt-4 grid gap-3 md:grid-cols-2">
