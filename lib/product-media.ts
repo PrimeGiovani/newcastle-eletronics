@@ -51,7 +51,12 @@ const HOB_4_GLASS = [
   "1.5V battery automatic ignition",
   "Black metal knobs",
 ];
-const HOB_4_SPECS = { Power: "3.3 + 1.75 + 1.75 + 1.0 kW", "Pan supports": "Heavy-duty cast iron", Ignition: "1.5V battery, automatic", "Product size": "600 × 510mm" };
+const HOB_4_SPECS = {
+  Power: "3.3 + 1.75 + 1.75 + 1.0 kW",
+  "Pan supports": "Heavy-duty cast iron",
+  Ignition: "1.5V battery, automatic",
+  "Product size": "600 × 510mm",
+};
 const HOB_7506 = [
   "3-burner flip-top built-in gas hob",
   "8mm thick black tempered glass",
@@ -62,7 +67,13 @@ const HOB_7506 = [
   "Automatic battery ignition",
   "Black metal knobs with flame concentrator rings",
 ];
-const HOB_7506_SPECS = { Glass: "8mm black tempered glass", "Safety device": "Automatic gas cut-off", "Main burner": "5.2kW, 10-cavity", Ignition: "Automatic (battery)", "Product size": "750 × 430mm" };
+const HOB_7506_SPECS = {
+  Glass: "8mm black tempered glass",
+  "Safety device": "Automatic gas cut-off",
+  "Main burner": "5.2kW, 10-cavity",
+  Ignition: "Automatic (battery)",
+  "Product size": "750 × 430mm",
+};
 const HOB_5_FLIP = [
   "4 gas burners plus 1 electric hot plate",
   "8mm thick black tempered glass",
@@ -73,7 +84,12 @@ const HOB_5_FLIP = [
   "220V AC ignition with BS plug",
   "Black metal knobs with flame concentrator rings",
 ];
-const HOB_5_FLIP_SPECS = { Glass: "8mm black tempered glass", "Safety device": "Automatic gas cut-off", "Hot plate": "Touch control, timer, child lock", Ignition: "220V AC, BS plug" };
+const HOB_5_FLIP_SPECS = {
+  Glass: "8mm black tempered glass",
+  "Safety device": "Automatic gas cut-off",
+  "Hot plate": "Touch control, timer, child lock",
+  Ignition: "220V AC, BS plug",
+};
 
 /* ── 70L built-in ovens (NC 6017, NC 6020) ── */
 const OVEN_70L = [
@@ -118,7 +134,12 @@ export const productMedia: Record<string, ProductMedia> = {
       "Automatic ignition",
       "Easy to use, heats up fast and saves energy",
     ],
-    specs: { Base: "690mm grey-painted frame", Burners: "90mm heads, gold-coloured steel caps", Ignition: "Automatic", "Product size": "700 × 350mm" },
+    specs: {
+      Base: "690mm grey-painted frame",
+      Burners: "90mm heads, gold-coloured steel caps",
+      Ignition: "Automatic",
+      "Product size": "700 × 350mm",
+    },
   }),
   "NC-7506-NEW": m("nc-7506-new-v2", { highlights: HOB_7506, specs: HOB_7506_SPECS }),
   "NC-7506-PREV": m("nc-7506-prev-v2", { highlights: HOB_7506, specs: HOB_7506_SPECS }),
@@ -152,7 +173,13 @@ export const productMedia: Record<string, ProductMedia> = {
       "220V AC automatic ignition with BS plug",
       "Black metal knobs",
     ],
-    specs: { "Factory model": "NC692GE", "Gas burners": "3.3 + 1.75 + 1.0 kW", "Hot plate": "1.2kW ceramic", Ignition: "220V AC automatic, BS plug", "Product size": "600 × 510mm" },
+    specs: {
+      "Factory model": "NC692GE",
+      "Gas burners": "3.3 + 1.75 + 1.0 kW",
+      "Hot plate": "1.2kW ceramic",
+      Ignition: "220V AC automatic, BS plug",
+      "Product size": "600 × 510mm",
+    },
   }),
   "NC-963SB": m("nc-963sb-v2", {
     highlights: [
@@ -183,7 +210,13 @@ export const productMedia: Record<string, ProductMedia> = {
       "220V AC automatic ignition with BS plug",
       "Black metal knobs",
     ],
-    specs: { "Factory model": "NRC863", "Gas burners": "2.75 + 1.75 + 1.75 + 1.0 kW", "Hot plate": "1.2kW ceramic", Ignition: "220V AC automatic, BS plug", "Product size": "860 × 510mm" },
+    specs: {
+      "Factory model": "NRC863",
+      "Gas burners": "2.75 + 1.75 + 1.75 + 1.0 kW",
+      "Hot plate": "1.2kW ceramic",
+      Ignition: "220V AC automatic, BS plug",
+      "Product size": "860 × 510mm",
+    },
   }),
 
   // Range hoods with descriptions
@@ -202,7 +235,13 @@ export const productMedia: Record<string, ProductMedia> = {
         "Copper motor, noise under 59dB",
         "Suction power 1000m³/h, BS plug",
       ],
-      specs: { Suction: "1000 m³/h", Noise: "Under 59 dB", Filters: "3 × 2-layer baffle (black)", Controls: "Colour touch screen + hand sensor", "Product size": "900 × 460 × 510mm" },
+      specs: {
+        Suction: "1000 m³/h",
+        Noise: "Under 59 dB",
+        Filters: "3 × 2-layer baffle (black)",
+        Controls: "Colour touch screen + hand sensor",
+        "Product size": "900 × 460 × 510mm",
+      },
     },
     ["nc-e19scmp2-2"],
   ),
@@ -277,7 +316,15 @@ export const productMedia: Record<string, ProductMedia> = {
       "Black panel and frame, grey coated cavity",
       "Push button and white knobs, BS plug",
     ],
-    specs: { "Factory model": "NCM2020", Capacity: "21L", Output: "750W", Voltage: "230V / 50Hz", Timer: "35 minutes, mechanical", Turntable: "285mm glass", "Product size": "595 × 337 × 385mm" },
+    specs: {
+      "Factory model": "NCM2020",
+      Capacity: "21L",
+      Output: "750W",
+      Voltage: "230V / 50Hz",
+      Timer: "35 minutes, mechanical",
+      Turntable: "285mm glass",
+      "Product size": "595 × 337 × 385mm",
+    },
   }),
   "NC-20MX89": m("nc-20mx89-v2", {
     highlights: [
@@ -290,11 +337,20 @@ export const productMedia: Record<string, ProductMedia> = {
       "Black housing, grey cavity, glass door with chrome knob",
       "BS plug",
     ],
-    specs: { Capacity: "20 litres", Power: "700W output, 1150W input, 230V ~ 50Hz", Timer: "30 minutes, mechanical", Turntable: "245mm glass", "Power levels": "6", "Product size": "440 × 280 × 260mm" },
+    specs: {
+      Capacity: "20 litres",
+      Power: "700W output, 1150W input, 230V ~ 50Hz",
+      Timer: "30 minutes, mechanical",
+      Turntable: "245mm glass",
+      "Power levels": "6",
+      "Product size": "440 × 280 × 260mm",
+    },
   }),
 
   // Small appliances
-  "NC-1589": m("nc-1589-v2", { highlights: ["Two-in-one with 2 cups", "Fast start", "Strong power", "6 blades", "Easy to clean"] }, ["nc-1589-2"]),
+  "NC-1589": m("nc-1589-v2", { highlights: ["Two-in-one with 2 cups", "Fast start", "Strong power", "6 blades", "Easy to clean"] }, [
+    "nc-1589-2",
+  ]),
   "NC-G31": m("nc-g31", {
     highlights: [
       "Extra-large 8.5L capacity",
