@@ -31,7 +31,6 @@ export const HOME_IMAGE_SLOTS = {
   "hero:air-conditioners": "Hero icon: Air Conditioners",
   "hero:solar-solutions": "Hero icon: Solar Solutions",
   "hero:sound-system": "Hero icon: Sound System",
-  "banner:gas-electric": "Gas + electric banner (New arrivals)",
   "banner:installers": "Installers banner (Trusted installers, on request)",
   "banner:solar": "Solar banner (Newcastle Solar)",
 } as const;
