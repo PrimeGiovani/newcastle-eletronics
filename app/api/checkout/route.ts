@@ -174,8 +174,17 @@ export async function POST(req: Request) {
     });
     return NextResponse.json({ reference, authorizationUrl: trx.authorization_url });
   } catch (e) {
+    const reason = (e as Error)?.message?.slice(0, 200) ?? "unknown error";
     console.error("paystack init", e);
-    await sb.from("orders").update({ status: "cancelled", admin_notes: "Paystack initialisation failed" }).eq("id", order.id);
-    return NextResponse.json({ error: "Payment gateway unavailable. Please try again." }, { status: 502 });
+    // Paystack's reason is saved on the order so staff can see it in Admin → Orders without opening Vercel logs
+    await sb
+      .from("orders")
+      .update({ status: "cancelled", admin_notes: `Paystack initialisation failed: ${reason}` })
+      .eq("id", order.id);
+    // 503, not 502: Cloudflare in front of the site replaces 502 responses with its own HTML error page
+    return NextResponse.json(
+      { error: "Online payment is temporarily unavailable. Please try again shortly, choose Pay at our showroom, or order on WhatsApp." },
+      { status: 503 },
+    );
   }
 }
