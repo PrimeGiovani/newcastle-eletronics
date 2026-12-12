@@ -117,7 +117,11 @@ export default function CheckoutPage() {
           items: cart.map((l) => ({ productId: l.id, quantity: l.quantity })),
         }),
       });
-      const j = await res.json();
+      // A proxy/CDN error page (HTML) must not surface as "Unexpected token '<'" – show a clear message instead
+      const j = await res.json().catch(() => ({
+        error:
+          "We couldn't start the payment just now. Please try again in a few minutes, choose Pay at our showroom, or order on WhatsApp.",
+      }));
       if (!res.ok) throw new Error(j.error ?? "Could not start payment");
       sessionStorage.removeItem("nce:coupon");
       window.location.href = j.inStore ? j.redirect : j.authorizationUrl; // Paystack hosted checkout (card, transfer, USSD, QR, mobile money)
