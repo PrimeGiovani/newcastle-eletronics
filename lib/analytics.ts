@@ -76,8 +76,18 @@ export function initTracking() {
   window.fbq("init", META_PIXEL_ID);
 }
 
-const ga = (...args: unknown[]) => enabled() && window.gtag?.(...args);
-const fb = (...args: unknown[]) => enabled() && window.fbq?.(...args);
+// Each call sets up the queues itself: on a full page load (e.g. the order confirmation after Paystack) page-level events fire
+// before the Tracking component has read the consent choice, and would otherwise be dropped.
+const ga = (...args: unknown[]) => {
+  if (!enabled()) return;
+  initTracking();
+  window.gtag?.(...args);
+};
+const fb = (...args: unknown[]) => {
+  if (!enabled()) return;
+  initTracking();
+  window.fbq?.(...args);
+};
 
 const gaItems = (items: TrackItem[]) =>
   items.map((i) => ({ item_id: i.id, item_name: i.name, item_brand: i.brand, price: i.price, quantity: i.quantity ?? 1 }));

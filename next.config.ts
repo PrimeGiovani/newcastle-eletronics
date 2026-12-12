@@ -4,13 +4,14 @@ const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.
 
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://js.paystack.co https://www.googletagmanager.com https://connect.facebook.net",
+  "script-src 'self' 'unsafe-inline' https://js.paystack.co https://www.googletagmanager.com https://connect.facebook.net https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self' https://${supabaseHost} wss://${supabaseHost} https://api.paystack.co https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com https://connect.facebook.net`,
-  "frame-src https://checkout.paystack.com https://www.google.com https://maps.google.com https://www.youtube-nocookie.com https://www.youtube.com",
-  "form-action 'self' https://checkout.paystack.com",
+  `connect-src 'self' https://${supabaseHost} wss://${supabaseHost} https://api.paystack.co https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com https://connect.facebook.net https://cloudflareinsights.com`,
+  "frame-src https://checkout.paystack.com https://www.facebook.com https://www.google.com https://maps.google.com https://www.youtube-nocookie.com https://www.youtube.com",
+  // Meta Pixel posts events to facebook.com/tr through a hidden form and iframe
+  "form-action 'self' https://checkout.paystack.com https://www.facebook.com",
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "object-src 'none'",
