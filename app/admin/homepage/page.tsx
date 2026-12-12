@@ -56,7 +56,7 @@ export default async function HomepageAdmin() {
     "hero:air-conditioners": top.find((c) => c.slug === "air-conditioners")?.image_url || ART("ac-split-white")[0],
     "hero:solar-solutions": top.find((c) => c.slug === "solar-solutions")?.image_url || ART("ess")[0],
     "hero:sound-system": top.find((c) => c.slug === "sound-system")?.image_url || ART("soundbar")[0],
-    "banner:gas-electric": ART("hob-5-glass-e1")[1],
+    "banner:gas-electric": "/products/photos/banner-nc-9001g.webp",
     "banner:installers": IMG.install,
     "banner:solar": IMG.solar2,
   };
