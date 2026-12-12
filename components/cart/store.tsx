@@ -66,6 +66,29 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }
     setReady(true);
   }, []);
+  // Drop anything that was archived (or deleted) since it was saved on this device. Runs once after loading.
+  const [pruned, setPruned] = useState(false);
+  useEffect(() => {
+    if (!ready || pruned) return;
+    setPruned(true);
+    const ids = [...new Set([...cart, ...saved, ...wishlist, ...compare].map((p) => p.id))].slice(0, 50);
+    if (!ids.length) return;
+    fetch(`/api/products?ids=${ids.join(",")}`)
+      .then((r) => (r.ok ? (r.json() as Promise<{ items: { id: string }[] }>) : null))
+      .then((res) => {
+        if (!res) return;
+        const asked = new Set(ids);
+        const live = new Set(res.items.map((p) => p.id));
+        const keep = <T extends { id: string }>(list: T[]) => list.filter((p) => !asked.has(p.id) || live.has(p.id));
+        setCart(keep);
+        setSaved(keep);
+        setWishlist(keep);
+        setCompare(keep);
+      })
+      .catch(() => {
+        /* offline: try again on the next visit */
+      });
+  }, [ready, pruned, cart, saved, wishlist, compare]);
   // try/catch: storage can be full or blocked (e.g. older Safari private mode) – never crash the page
   useEffect(() => {
     if (ready) {

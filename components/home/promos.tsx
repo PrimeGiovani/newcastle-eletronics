@@ -8,23 +8,24 @@ import { IMG } from "@/lib/seed-data";
 import { cn } from "@/lib/utils";
 
 /** Installation and Solar as two half-width cards on desktop, stacked on phones. */
-export function ServicesPromos() {
+/** `images`: pictures set in Admin → Homepage (the defaults are used when not set). */
+export function ServicesPromos({ images = {} }: { images?: { installers?: string; solar?: string } }) {
   return (
     <section className="section container pt-0 sm:pt-0">
       <div className="grid gap-5 lg:grid-cols-2">
-        <InstallationPromo />
-        <SolarBanner />
+        <InstallationPromo image={images.installers} />
+        <SolarBanner image={images.solar} />
       </div>
     </section>
   );
 }
 
-export function InstallationPromo() {
+export function InstallationPromo({ image }: { image?: string }) {
   return (
     <div className="tile reveal flex flex-col">
       <div className="relative aspect-[16/9]">
         <Image
-          src={IMG.install}
+          src={image || IMG.install}
           alt="Newcastle technician installing equipment"
           fill
           sizes="(min-width:1024px) 50vw, 100vw"
@@ -65,10 +66,10 @@ export function InstallationPromo() {
   );
 }
 
-export function SolarBanner() {
+export function SolarBanner({ image }: { image?: string }) {
   return (
     <div className="reveal relative overflow-hidden rounded-[28px] bg-ink text-white">
-      <Image src={IMG.solar2} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover opacity-40" />
+      <Image src={image || IMG.solar2} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover opacity-40" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/10" />
       <div className="relative flex h-full min-h-[380px] flex-col items-center justify-end p-8 text-center sm:p-10">
         <Sun className="h-9 w-9 text-flame" strokeWidth={1.5} />
