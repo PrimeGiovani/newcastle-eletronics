@@ -57,7 +57,7 @@ export default async function HomePage() {
         !show(k) ? null : k === "deals" ? (
           <Deals key={k} onSale={onSale} />
         ) : k === "new" ? (
-          <NewArrivals key={k} newArrivals={newArrivals} bannerImage={settings.images["banner:gas-electric"]?.url} />
+          <NewArrivals key={k} newArrivals={newArrivals} />
         ) : (
           <BestSellers key={k} best={best} spotlight={spotlight} />
         ),

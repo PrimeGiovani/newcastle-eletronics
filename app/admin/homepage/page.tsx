@@ -56,7 +56,6 @@ export default async function HomepageAdmin() {
     "hero:air-conditioners": top.find((c) => c.slug === "air-conditioners")?.image_url || ART("ac-split-white")[0],
     "hero:solar-solutions": top.find((c) => c.slug === "solar-solutions")?.image_url || ART("ess")[0],
     "hero:sound-system": top.find((c) => c.slug === "sound-system")?.image_url || ART("soundbar")[0],
-    "banner:gas-electric": ART("hob-5-glass-e1")[1],
     "banner:installers": IMG.install,
     "banner:solar": IMG.solar2,
   };
@@ -298,9 +297,6 @@ export default async function HomepageAdmin() {
         ) : k === "new" ? (
           <Section key={k} id="new" title={HOME_SECTION_LABELS.new} section="new">
             <Picks section="new" note="Automatic shows products ticked “New” in Products first, then the most recently added products." />
-            <div className="mt-4 max-w-md">
-              <ImageSlot k="banner:gas-electric" hint="The big dark banner under the New arrivals products." />
-            </div>
           </Section>
         ) : (
           <Section key={k} id="best" title={HOME_SECTION_LABELS.best} section="best">
