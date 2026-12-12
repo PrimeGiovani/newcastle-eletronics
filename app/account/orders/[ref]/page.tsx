@@ -99,7 +99,10 @@ export default async function OrderDetail({ params }: { params: Promise<{ ref: s
             </>
           )}
           {o.shipping_to_be_arranged && (
-            <p className="mt-3 text-muted-foreground">Newcastle will contact you to arrange delivery for this order.</p>
+            <p className="mt-3 text-muted-foreground">
+              Newcastle will send you a delivery quote on WhatsApp within 2 business hours of your order. You can accept it, switch to free
+              pickup, or cancel for a full refund.
+            </p>
           )}
         </div>
         <dl className="space-y-1.5 rounded-[28px] bg-white p-5 text-sm shadow-card dark:bg-card">

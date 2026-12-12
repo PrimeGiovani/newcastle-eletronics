@@ -2,7 +2,7 @@ import "server-only";
 import type { SolarProduct } from "@/lib/solar";
 import { cache } from "react";
 import { isSupabaseConfigured } from "./supabase/env";
-import { createPublicClient } from "./supabase/server";
+import { createAdminClient, createPublicClient } from "./supabase/server";
 import * as seed from "./seed-data";
 import type { Brand, Category, Product, ProductFilters, Review } from "./types";
 import { isVideoUrl, splitMedia } from "./video";
@@ -172,6 +172,27 @@ export const getProductBySlug = cache(async (slug: string): Promise<Product | nu
   if (!hasDb()) return seed.products.find((p) => p.slug === slug) ?? null;
   const { data } = await createPublicClient().from("product_listing").select("*").eq("slug", slug).eq("status", "active").maybeSingle();
   return data ? mapProduct(data) : null;
+});
+
+/**
+ * Category of a product that exists but is hidden (archived or draft), so old links, ads and WhatsApp shares to it can be
+ * sent to its category instead of an error page. Uses the service role because hidden products are not visible to the public;
+ * only the category slug leaves this function. `null` when the product doesn't exist or the database can't be read.
+ */
+export const getHiddenProductCategory = cache(async (slug: string): Promise<string | null> => {
+  if (!hasDb()) return null;
+  try {
+    const { data, error } = await createAdminClient()
+      .from("product_listing")
+      .select("status, category_slug, parent_category_slug")
+      .eq("slug", slug)
+      .neq("status", "active")
+      .maybeSingle();
+    logDbError("hidden product category", error);
+    return data ? (data.category_slug ?? data.parent_category_slug ?? null) : null;
+  } catch {
+    return null; // service role not configured – fall back to the normal not-found page
+  }
 });
 
 /** Active products with these ids (archived and draft products are left out). `null` when the database could not be read. */

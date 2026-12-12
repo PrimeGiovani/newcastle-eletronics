@@ -8,7 +8,7 @@ export const revalidate = 300;
 export const metadata = buildMetadata({
   title: "Newcastle Deals & Flash Sales",
   description:
-    "Today's best deals on Newcastle air conditioners, sound systems, refrigerators and kitchen appliances. Limited-time flash sales across Nigeria.",
+    "Today's best deals on Newcastle air conditioners, sound systems and kitchen appliances. Limited-time flash sales across Nigeria.",
   path: "/deals",
 });
 
@@ -23,8 +23,10 @@ export default async function DealsPage() {
           <p className="eyebrow">Deals</p>
           <h1 className="mt-2 text-5xl font-semibold tracking-tightest sm:text-6xl">15% off selected models.</h1>
           <p className="mt-4 max-w-xl text-lg text-ink-muted dark:text-white/70 sm:text-xl">
-            Standing air conditioners NC 24CF and NC 18CFIN (black & rose gold), home theatre NC 1818, gas hob NC 9001G and range hood NC
-            E017[B]. While stocks last.
+            {/* Built from the products actually on sale, so hidden or archived products are never promised here */}
+            {items.length > 0
+              ? `${items.length} Newcastle ${items.length === 1 ? "product is" : "products are"} on sale now, while stocks last.`
+              : "No deals running right now – check back soon."}
           </p>
           {ends && (
             <div className="mt-8">

@@ -183,7 +183,7 @@ export function Header() {
               ["Track order", "/track"],
               ["Compare", "/compare"],
               ["Wishlist", "/wishlist"],
-              ["Book installation", "/installation"],
+              ["Find an installer", "/installation"],
             ].map(([l, h]) => (
               <li key={h}>
                 <Link href={h} className="block rounded-xl px-4 py-3 text-muted-foreground hover:bg-muted">

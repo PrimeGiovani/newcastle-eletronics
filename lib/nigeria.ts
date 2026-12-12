@@ -142,6 +142,9 @@ export const LGAS: Record<string, string[]> = {
 
 /** Orders at or above this subtotal get free delivery – inside FREE_DELIVERY_STATES only. */
 export const FREE_SHIPPING_THRESHOLD = 1_000_000;
+/** What happens when delivery isn't free (CEO decision 12 Dec 2026: no fixed fees – Nigerian shipping is too unpredictable). */
+export const DELIVERY_QUOTE_PROMISE =
+  "Newcastle will send you a delivery quote on WhatsApp within 2 business hours of your order. You can accept it, switch to free showroom pickup, or cancel for a full refund.";
 /** States where the free-delivery threshold applies. Everywhere else delivery is quoted and arranged by Newcastle. */
 export const FREE_DELIVERY_STATES = ["Lagos"] as const;
 export const isFreeDeliveryState = (state?: string | null) => !!state && (FREE_DELIVERY_STATES as readonly string[]).includes(state);
@@ -151,7 +154,7 @@ export type DeliveryMethod = "standard" | "pickup";
 export const DELIVERY_METHODS: Record<DeliveryMethod, { label: string; note: string }> = {
   standard: {
     label: "Delivery to my address",
-    note: "Free in Lagos on orders of ₦1,000,000 and above. Otherwise Newcastle will contact you to quote and arrange delivery.",
+    note: "Free in Lagos on orders of ₦1,000,000 and above. Otherwise you get a WhatsApp delivery quote within 2 business hours.",
   },
   pickup: { label: "Pick up at our showroom", note: "Free – 18 Oba Daudu St, Iyana Iba, Ojo, Lagos. We'll call when your order is ready." },
 };
@@ -160,7 +163,7 @@ export const DELIVERY_METHODS: Record<DeliveryMethod, { label: string; note: str
  * Shipping rules (set by Newcastle):
  *  • Pickup – always free.
  *  • Delivery in Lagos, subtotal ≥ ₦1M – free.
- *  • Any other delivery – not charged online; Newcastle contacts the customer to quote and arrange it.
+ *  • Any other delivery – not charged online; Newcastle sends a WhatsApp quote within 2 business hours (DELIVERY_QUOTE_PROMISE).
  * `state` is the delivery state; leave it out while it isn't known yet (then `freeInLagos` says whether Lagos would be free).
  */
 export function shippingQuote(subtotal: number, method: DeliveryMethod = "standard", state?: string | null) {

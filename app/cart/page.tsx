@@ -157,8 +157,8 @@ export default function CartPage() {
             {s.subtotal < FREE_SHIPPING_THRESHOLD ? (
               <p className="rounded-xl bg-electric-50 p-3 text-xs text-ink-soft dark:bg-electric/10 dark:text-white/80">
                 Free delivery in Lagos on orders of {formatNaira(FREE_SHIPPING_THRESHOLD)}+ (add{" "}
-                {formatNaira(FREE_SHIPPING_THRESHOLD - s.subtotal)} more). Otherwise Newcastle will contact you after purchase to quote and
-                arrange delivery – or pick up free at our showroom in {site.address.city}.
+                {formatNaira(FREE_SHIPPING_THRESHOLD - s.subtotal)} more). Otherwise we&apos;ll send you a WhatsApp delivery quote within 2
+                business hours of your order – or pick up free at our showroom in {site.address.city}.
               </p>
             ) : (
               <p className="rounded-xl bg-emerald-50 p-3 text-xs text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">

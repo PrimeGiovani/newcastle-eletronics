@@ -106,15 +106,16 @@ export default function AboutPage() {
         <div>
           <h3 className="text-lg font-semibold">Delivery</h3>
           <p className="mt-1 text-ink-muted dark:text-white/70">
-            Free delivery in Lagos on orders of ₦1,000,000 and above. For all other orders, Newcastle will contact you after purchase to
-            quote and arrange delivery. You can also pick up your order free of charge at our showroom: {site.addressLine}.
+            Free delivery in Lagos on orders of ₦1,000,000 and above. For all other orders, Newcastle sends you a delivery quote on WhatsApp
+            within 2 business hours of your order – accept it, switch to free pickup, or cancel for a full refund. You can also pick up your
+            order free of charge at our showroom: {site.addressLine}.
           </p>
         </div>
         <div>
           <h3 className="text-lg font-semibold">Installation</h3>
           <p className="mt-1 text-ink-muted dark:text-white/70">
-            Newcastle works with trusted installers. Installation is a separate paid service, arranged after purchase – contact us to
-            enquire about installation for your product.
+            Installation is not included in the price, and you are free to use your own installer. If you would like one, ask us and we will
+            recommend a trusted installer – you agree the price and pay them directly.
           </p>
         </div>
         <div>

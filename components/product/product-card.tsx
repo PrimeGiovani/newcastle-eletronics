@@ -26,7 +26,7 @@ export function ProductCard({ p, priority = false }: { p: Product; priority?: bo
               Coming soon
             </span>
           )}
-          {p.isNew && <span className="text-xs font-semibold text-flame">New</span>}
+          {p.isNew && <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-flame backdrop-blur">New</span>}
           {p.isBestSeller && (
             <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-ink backdrop-blur">Best seller</span>
           )}

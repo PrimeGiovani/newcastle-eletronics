@@ -16,7 +16,7 @@ export const isPurchasable = (p: Pick<Product, "comingSoon" | "priceOnRequest" |
 
 /**
  * Authoritative server-side totals. Never trust client prices.
- * Installation is a separate paid service arranged with Newcastle after purchase – not charged here.
+ * Installation is not sold – customers use their own installer or one Newcastle recommends, paid directly.
  */
 export function computeTotals(args: {
   lines: { product: Product; quantity: number }[];

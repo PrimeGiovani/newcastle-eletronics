@@ -64,7 +64,7 @@ export function PaymentStep({ customer, addr, method, setMethod, payment, setPay
               ? "Free showroom pickup – we'll call when it's ready"
               : ship.free
                 ? "Free delivery"
-                : "To be arranged – Newcastle will contact you after payment"}
+                : "WhatsApp quote within 2 business hours"}
           </dd>
         </div>
       </dl>
@@ -156,7 +156,7 @@ export function PaymentStep({ customer, addr, method, setMethod, payment, setPay
         <Link href="/about#policies" className="underline">
           7-day swap policy
         </Link>
-        . Need installation? Contact us after purchase – our trusted installers charge separately.
+        . Installation isn't included – ask us if you'd like a recommended installer (you pay them directly).
       </p>
     </div>
   );

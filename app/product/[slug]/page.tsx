@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { BadgeCheck, RotateCcw, ShieldCheck, Wrench } from "lucide-react";
-import { getAllProductSlugs, getCategory, getFrequentlyBoughtTogether, getProductBySlug, getRelated, getReviews } from "@/lib/catalog";
+import {
+  getAllProductSlugs,
+  getCategory,
+  getFrequentlyBoughtTogether,
+  getHiddenProductCategory,
+  getProductBySlug,
+  getRelated,
+  getReviews,
+} from "@/lib/catalog";
 import { buildMetadata, clip, productJsonLd } from "@/lib/seo";
 import { productMedia } from "@/lib/product-media";
 import { discountPct, formatNaira } from "@/lib/utils";
@@ -42,8 +50,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProductPage({ params }: Props) {
-  const p = await getProductBySlug((await params).slug);
-  if (!p) notFound();
+  const { slug } = await params;
+  const p = await getProductBySlug(slug);
+  if (!p) {
+    // Archived products: send old links to their category rather than an error page (temporary – a product can be re-activated)
+    const category = await getHiddenProductCategory(slug);
+    if (category) redirect(`/category/${category}`);
+    notFound();
+  }
   const [reviews, related, fbt, cat] = await Promise.all([
     getReviews(p.id),
     getRelated(p, 4),
@@ -167,9 +181,10 @@ export default async function ProductPage({ params }: Props) {
                 <li className="flex gap-3">
                   <Wrench className="h-5 w-5 shrink-0 text-electric" />
                   <span>
-                    <b>Installation by trusted Newcastle installers</b> – separate charge, arranged after purchase.{" "}
+                    <b>Installation not included</b> – use your own installer, or ask us to recommend a trusted one (you agree the price and
+                    pay them directly).{" "}
                     <a href="/installation" className="text-electric hover:underline">
-                      Contact us to book
+                      Ask for a recommendation
                     </a>
                   </span>
                 </li>
