@@ -8,7 +8,7 @@ const options: { intent: WaIntent; label: string; desc: string; Icon: typeof Mes
   { intent: "sales", label: "Chat with Sales", desc: "Product advice & availability", Icon: ShoppingBag },
   { intent: "product", label: "Product Inquiry", desc: "Ask about this page's product", Icon: Package },
   { intent: "quote", label: "Request a Quotation", desc: "Bulk, hotel & project pricing", Icon: FileText },
-  { intent: "support", label: "Customer Support", desc: "Orders, delivery & warranty", Icon: Headphones },
+  { intent: "support", label: "Customer Support", desc: "Orders, delivery & swaps", Icon: Headphones },
 ];
 
 export function WhatsAppWidget() {

@@ -103,7 +103,6 @@ export default function ComparePage() {
                 label="Availability"
                 vals={items.map((p) => (p.comingSoon ? "Coming soon" : p.stock ? `In stock (${p.stock})` : "Out of stock"))}
               />
-              <Row label="Warranty" vals={items.map((p) => p.warranty)} />
               {specKeys.map((k) => (
                 <Row key={k} label={k} vals={items.map((p) => p.specs[k] ?? "—")} />
               ))}

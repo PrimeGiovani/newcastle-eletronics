@@ -15,7 +15,7 @@ export function WhyNewcastle() {
       <div className="grid gap-5 md:grid-cols-3">
         {(
           [
-            [BadgeCheck, "One trusted brand", "Every product carries the Newcastle name and warranty, backed by our own team."],
+            [BadgeCheck, "One trusted brand", "Every product carries the Newcastle name, backed by our own team and a 7-day swap policy."],
             [
               Zap,
               "Built for Nigerian homes",
