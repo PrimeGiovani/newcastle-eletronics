@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Facebook, Instagram, Mail, MapPin, MessageCircle, Phone, Twitter } from "lucide-react";
 import { features, site, waLink } from "@/lib/config";
 import { NewsletterForm } from "@/components/forms/lead-forms";
+import { CookieSettingsButton } from "@/components/analytics/tracking";
 
 const cols = [
   {
@@ -108,7 +109,8 @@ export function Footer() {
         <div className="flex flex-col gap-3 border-t border-black/10 py-6 text-xs dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
           <p>
             Copyright © {new Date().getFullYear()} Newcastle Electronics Ltd. All rights reserved. Prices in Naira (₦), VAT inclusive.
-            Payments secured by Paystack.
+            Payments secured by Paystack.{" "}
+            <CookieSettingsButton className="underline-offset-2 hover:text-ink hover:underline dark:hover:text-white" />
           </p>
           <div className="flex gap-4">
             <a href={site.social.instagram} aria-label="Instagram" className="hover:text-ink dark:hover:text-white">

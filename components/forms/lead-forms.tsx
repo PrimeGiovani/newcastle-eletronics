@@ -6,6 +6,7 @@ import { Field, Input, Select, Textarea } from "@/components/ui/input";
 import { STATES, PHONE_HINT, PHONE_PATTERN } from "@/lib/nigeria";
 import { waLink } from "@/lib/config";
 import { cn } from "@/lib/utils";
+import { trackLead } from "@/lib/analytics";
 
 type LeadType = "quote" | "contact" | "installation" | "solar_consultation" | "support";
 
@@ -25,8 +26,8 @@ const COPY: Record<LeadType, { cta: string; success: string; messageLabel: strin
   },
   contact: { cta: "Send Message", success: "Thanks! Your message has been received.", messageLabel: "How can we help?" },
   installation: {
-    cta: "Book Installation",
-    success: "Installation request received. We'll confirm your slot.",
+    cta: "Ask for a recommended installer",
+    success: "Request received. We'll send you a recommended installer's details.",
     messageLabel: "Address & access notes",
     productLabel: "Appliance to install (e.g. 1.5HP split AC)",
   },
@@ -68,6 +69,7 @@ export function LeadForm({
     const fd = Object.fromEntries(new FormData(e.currentTarget));
     try {
       await submitLead({ ...fd, type, meta });
+      trackLead(type);
       setState("done");
     } catch (err) {
       setError((err as Error).message);

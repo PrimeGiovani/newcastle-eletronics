@@ -1,5 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { trackAddToCart } from "@/lib/analytics";
 
 /** Minimal product snapshot kept client-side. Prices are re-validated on the server at checkout. */
 export type CartProduct = {
@@ -118,6 +119,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           ? c.map((l) => (l.id === p.id ? { ...l, ...p, quantity: clamp(l.quantity + qty, p.stock) } : l))
           : [...c, { ...p, quantity: clamp(qty, p.stock) }];
       });
+      trackAddToCart({ id: p.id, name: p.name, price: p.price, brand: p.brand, quantity: qty });
       notify(`Added to cart: ${p.name}`);
     },
     [notify],

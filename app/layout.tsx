@@ -9,6 +9,7 @@ import { StoreProvider, Toast } from "@/components/cart/store";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { WhatsAppWidget } from "@/components/layout/whatsapp-widget";
+import { Tracking } from "@/components/analytics/tracking";
 
 // Inter with optical tweaks is the closest open alternative to SF Pro
 const sans = Inter({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
             <WhatsAppWidget />
             <Toast />
+            <Tracking />
           </StoreProvider>
         </ThemeProvider>
       </body>
