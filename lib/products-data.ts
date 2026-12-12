@@ -1593,22 +1593,53 @@ export const sheetProducts: SheetProduct[] = [
   "sheetPrice": "#98,000K"
  },
  {
+  "slug": "newcastle-90cm-slim-range-hood-black-nc-pt4sx",
+  "sku": "NC-PT4SX",
+  "name": "Newcastle 90cm Slim Range Hood – Black (NC PT4SX)",
+  "categorySlug": "range-hoods",
+  "top": "kitchen-appliances",
+  "price": 0,
+  "compareAtPrice": null,
+  "stock": 10,
+  "shortDescription": "90cm range hood in black.",
+  "description": "A 90cm range hood in black to keep cooking smoke and smells out of your kitchen.",
+  "highlights": [
+   "90cm width",
+   "Black finish"
+  ],
+  "specs": {
+   "Width": "90cm",
+   "Colour": "Black",
+   "Model": "NC PT4SX"
+  },
+  "warranty": "Newcastle warranty – contact us for terms",
+  "isFeatured": false,
+  "isBestSeller": false,
+  "isNew": false,
+  "comingSoon": true,
+  "priceOnRequest": true,
+  "installable": true,
+  "art": "hood-90-black",
+  "sheetRow": "90CM SLIM RANGEHOOD BLACK - NC PT4SX",
+  "sheetPrice": ""
+ },
+ {
   "slug": "newcastle-21l-countertop-microwave-nc-20mx89",
   "sku": "NC-20MX89",
-  "name": "Newcastle 21L Countertop Microwave (NC 20MX89)",
+  "name": "Newcastle 20L Countertop Microwave (NC 20MX89)",
   "categorySlug": "microwaves",
   "top": "kitchen-appliances",
   "price": 65000,
   "compareAtPrice": null,
   "stock": 10,
-  "shortDescription": "21-litre countertop (surface) microwave.",
-  "description": "A 21-litre countertop microwave for reheating, defrosting and everyday cooking.",
+  "shortDescription": "20-litre countertop (surface) microwave.",
+  "description": "A 20-litre countertop microwave for reheating, defrosting and everyday cooking.",
   "highlights": [
-   "21-litre capacity",
+   "20-litre capacity",
    "Countertop (surface)"
   ],
   "specs": {
-   "Capacity": "21 litres",
+   "Capacity": "20 litres",
    "Type": "Countertop (surface)",
    "Model": "NC 20MX89"
   },

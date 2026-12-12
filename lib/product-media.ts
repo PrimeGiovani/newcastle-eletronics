@@ -41,7 +41,7 @@ const STANDING = [
   "R32 refrigerant",
 ];
 
-/* ── Gas hobs ── */
+/* ── Gas hobs (from the product description files) ── */
 const HOB_4_GLASS = [
   "4-burner built-in gas hob",
   "Black tempered glass panel",
@@ -51,13 +51,55 @@ const HOB_4_GLASS = [
   "1.5V battery automatic ignition",
   "Black metal knobs",
 ];
+const HOB_4_SPECS = {
+  Power: "3.3 + 1.75 + 1.75 + 1.0 kW",
+  "Pan supports": "Heavy-duty cast iron",
+  Ignition: "1.5V battery, automatic",
+  "Product size": "600 × 510mm",
+};
 const HOB_7506 = [
-  "3-burner built-in gas hob",
-  "8mm black tempered glass",
+  "3-burner flip-top built-in gas hob",
+  "8mm thick black tempered glass",
+  "Automatic gas cut-off safety device",
+  "One hob with two flame strengths",
+  "Flip-top burners that are easy to clean",
+  "5.2kW high power with 10-cavity strong flame",
+  "Automatic battery ignition",
+  "Black metal knobs with flame concentrator rings",
+];
+const HOB_7506_SPECS = {
+  Glass: "8mm black tempered glass",
+  "Safety device": "Automatic gas cut-off",
+  "Main burner": "5.2kW, 10-cavity",
+  Ignition: "Automatic (battery)",
+  "Product size": "750 × 430mm",
+};
+const HOB_5_FLIP = [
+  "4 gas burners plus 1 electric hot plate",
+  "8mm thick black tempered glass",
   "Automatic gas cut-off safety device",
   "Flip-top burners that are easy to clean",
-  "5.2kW high-power, 10-cavity main burner",
+  "5.2kW high power with 10-cavity strong flame",
+  "Electric hot plate with touch control, timer and child lock",
+  "220V AC ignition with BS plug",
+  "Black metal knobs with flame concentrator rings",
 ];
+const HOB_5_FLIP_SPECS = {
+  Glass: "8mm black tempered glass",
+  "Safety device": "Automatic gas cut-off",
+  "Hot plate": "Touch control, timer, child lock",
+  Ignition: "220V AC, BS plug",
+};
+
+/* ── 70L built-in ovens (NC 6017, NC 6020) ── */
+const OVEN_70L = [
+  "Thermostat, oven lamp and cooling fan",
+  "Top element 1800W inner / 1000W outer, bottom element 900W",
+  "Double glass door with removable inner glass",
+  "Stainless steel handle",
+  "Comes with one grid and one tray",
+];
+const OVEN_70L_SPECS = { Capacity: "70L", Size: "60 × 60cm", Voltage: "220–240V, 50/60Hz, BS plug", "Product size": "595 × 547 × 595mm" };
 
 export const productMedia: Record<string, ProductMedia> = {
   // Air conditioners
@@ -81,62 +123,65 @@ export const productMedia: Record<string, ProductMedia> = {
   "NC-E017-T": m("nc-e017-t"),
   "NC-E018-P": m("nc-e018-p"),
 
-  // Gas hobs
-  "NC-7506-NEW": m("nc-7506-new", {
-    highlights: [...HOB_7506, "One hob with two flame strengths (5.2kW and 1.5kW)"],
-    specs: { Glass: "8mm black tempered glass", "Safety device": "Automatic gas cut-off", "Main burner": "5.2kW, 10-cavity" },
+  // Gas hobs: photos and descriptions from "01 Newcastle - Velmont 2026" (product description.docx in each folder)
+  "NCT-17": m("nct-17", {
+    highlights: [
+      "2-burner table gas hob",
+      "Black tempered glass panel",
+      "90mm burner heads with gold-coloured steel caps",
+      "Black 5-pronged pan supports",
+      "Stainless steel drip tray",
+      "Automatic ignition",
+      "Easy to use, heats up fast and saves energy",
+    ],
+    specs: {
+      Base: "690mm grey-painted frame",
+      Burners: "90mm heads, gold-coloured steel caps",
+      Ignition: "Automatic",
+      "Product size": "700 × 350mm",
+    },
   }),
-  "NC-7506-PREV": m("nc-7506-prev", {
-    highlights: [...HOB_7506, "One hob with two flame strengths"],
-    specs: { Glass: "8mm black tempered glass", "Safety device": "Automatic gas cut-off", "Main burner": "5.2kW, 10-cavity" },
-  }),
-  "NC-760G": m("nc-760g", {
+  "NC-7506-NEW": m("nc-7506-new-v2", { highlights: HOB_7506, specs: HOB_7506_SPECS }),
+  "NC-7506-PREV": m("nc-7506-prev-v2", { highlights: HOB_7506, specs: HOB_7506_SPECS }),
+  "NC-760G": m("nc-760g-v2", {
     highlights: [
       "3-burner built-in gas hob",
-      "Black tempered glass",
+      "Black tempered glass panel",
       "Enamel pan supports",
-      "Easy to use and heats up fast",
-      "1.5V DC battery ignition",
-      "Classic, energy-saving design for stir-frying",
-    ],
-    specs: { "Pan supports": "Enamel", Ignition: "1.5V DC battery" },
-  }),
-  "NC-591G": m("nc-591g", {
-    highlights: HOB_4_GLASS.map((h) => (h.startsWith("1.5V") ? "Automatic battery ignition" : h)),
-    specs: { Power: "3.3 + 1.75 + 1.75 + 1.0 kW", "Pan supports": "Heavy-duty cast iron", Burners: "Chinese Sabaf" },
-  }),
-  "NC-590G-NEW": m("nc-590g", {
-    highlights: HOB_4_GLASS,
-    specs: { Power: "3.3 + 1.75 + 1.75 + 1.0 kW", "Pan supports": "Heavy-duty cast iron", Ignition: "1.5V battery, automatic" },
-  }),
-  "NC-590G-PREV": m("nc-590g", {
-    highlights: HOB_4_GLASS,
-    specs: { Power: "3.3 + 1.75 + 1.75 + 1.0 kW", "Pan supports": "Heavy-duty cast iron", Ignition: "1.5V battery, automatic" },
-  }),
-  "NC-590B": m("nc-590b", {
-    highlights: [
-      "4-burner built-in gas hob",
-      "Black shine painted panel",
-      "Heavy-duty cast iron pan supports",
-      "Chinese Sabaf burners",
-      "Burner power: 3.3 + 1.75 + 1.75 + 1.0 kW",
+      "Burner power: 2 × 3.3kW and 1 × 1.75kW",
       "1.5V battery automatic ignition",
       "Black metal knobs",
+      "Easy to use, heats up fast and saves energy",
     ],
-    specs: { Power: "3.3 + 1.75 + 1.75 + 1.0 kW", "Pan supports": "Heavy-duty cast iron", Ignition: "1.5V battery, automatic" },
+    specs: { Power: "3.3 + 3.3 + 1.75 kW", "Pan supports": "Enamel", Ignition: "1.5V battery, automatic", "Product size": "760 × 450mm" },
   }),
-  "NC-592GE": m("nc-592ge", {
+  "NC-591G": m("nc-591g-v2", { highlights: HOB_4_GLASS, specs: HOB_4_SPECS }, ["nc-591g-2"]),
+  "NC-590G-NEW": m("nc-590g-new", { highlights: HOB_4_GLASS, specs: HOB_4_SPECS }, ["nc-590g-new-2"]),
+  // No new photo or description for the previous edition: keeps its flyer photo
+  "NC-590G-PREV": m("nc-590g", { highlights: HOB_4_GLASS, specs: HOB_4_SPECS }),
+  "NC-590B": m("nc-590b-v2", {
+    highlights: HOB_4_GLASS.map((h) => (h === "Black tempered glass panel" ? "Black shine painted panel" : h)),
+    specs: HOB_4_SPECS,
+  }),
+  "NC-592GE": m("nc-592ge-v2", {
     highlights: [
-      "3 gas burners plus 1 infrared hot plate",
-      "Black tempered glass",
-      "Cast iron pan supports",
-      "Cook with gas or electricity on one hob",
-      "Gas burners: 3.3 + 1.75 + 1.0 kW; infrared cooker: 1.2kW",
+      "3 gas burners plus 1 electric hot plate",
+      "Black tempered glass panel",
+      "Heavy-duty cast iron pan supports",
+      "Chinese Sabaf burners",
+      "Gas burners: 3.3 + 1.75 + 1.0 kW; ceramic hot plate: 1.2kW",
       "220V AC automatic ignition with BS plug",
+      "Black metal knobs",
     ],
-    specs: { "Gas burners": "3.3 + 1.75 + 1.0 kW", "Hot plate": "1.2kW infrared", Ignition: "220V AC automatic, BS plug" },
+    specs: {
+      "Factory model": "NC692GE",
+      "Gas burners": "3.3 + 1.75 + 1.0 kW",
+      "Hot plate": "1.2kW ceramic",
+      Ignition: "220V AC automatic, BS plug",
+      "Product size": "600 × 510mm",
+    },
   }),
-  "NC-963SB": m("nc-963sb", {
+  "NC-963SB": m("nc-963sb-v2", {
     highlights: [
       "5-burner built-in gas hob",
       "Black stainless steel panel",
@@ -147,36 +192,89 @@ export const productMedia: Record<string, ProductMedia> = {
       "Automatic battery ignition",
       "Black metal knobs",
     ],
-    specs: { Power: "3.3 + 2.75 + 1.75 + 1.75 + 1.0 kW", "Pan supports": "Heavy-duty cast iron" },
+    specs: { Power: "3.3 + 2.75 + 1.75 + 1.75 + 1.0 kW", "Pan supports": "Heavy-duty cast iron", "Product size": "870 × 510mm" },
   }),
-  "NC-9001G": m("nc-9001g", {
+  "NC-9001G": m(
+    "nc-9001g-v2",
+    { highlights: ["Big 900 × 600mm size", ...HOB_5_FLIP], specs: { ...HOB_5_FLIP_SPECS, "Product size": "900 × 600mm" } },
+    ["nc-9001g-2"],
+  ),
+  "NC-9012G": m("nc-9012g", { highlights: HOB_5_FLIP, specs: { ...HOB_5_FLIP_SPECS, "Product size": "900 × 510mm" } }, ["nc-9012g-2"]),
+  "NC-863": m("nc-863-v2", {
     highlights: [
       "4 gas burners plus 1 electric hot plate",
-      "8mm black tempered glass",
-      "Automatic gas cut-off safety device",
-      "Flip-top burners that are easy to clean",
-      "5.2kW high-power, 10-cavity main burner",
-      "Electric hot plate with touch control, timer and child lock",
-    ],
-    specs: { Glass: "8mm black tempered glass", "Safety device": "Automatic gas cut-off", "Hot plate": "Touch control, timer, child lock" },
-  }),
-  "NC-863": m("nc-863", {
-    highlights: [
-      "4 gas burners plus 1 ceramic hot plate",
-      "Thick black tempered glass panel",
-      "Cook with gas or electricity on one hob",
+      "Black tempered glass panel",
       "Heavy-duty cast iron pan supports",
       "Chinese Sabaf burners",
-      "Gas burners: 2.75 + 1.75 + 1.75 + 1.0 kW; ceramic cooker: 1.2kW",
-      "Automatic ignition with BS plug",
+      "Gas burners: 2.75 + 1.75 + 1.75 + 1.0 kW; ceramic hot plate: 1.2kW",
+      "220V AC automatic ignition with BS plug",
       "Black metal knobs",
     ],
-    specs: { "Gas burners": "2.75 + 1.75 + 1.75 + 1.0 kW", "Hot plate": "1.2kW ceramic", Ignition: "Automatic, BS plug" },
+    specs: {
+      "Factory model": "NRC863",
+      "Gas burners": "2.75 + 1.75 + 1.75 + 1.0 kW",
+      "Hot plate": "1.2kW ceramic",
+      Ignition: "220V AC automatic, BS plug",
+      "Product size": "860 × 510mm",
+    },
   }),
+
+  // Range hoods with descriptions
+  "NC-E19SCMP2": m(
+    "nc-e19scmp2",
+    {
+      highlights: [
+        "T-shape range hood",
+        "Heat auto-clean technology",
+        "Front black glass panel",
+        "Colour touch screen and hand-sensor switch",
+        "Energy-saving LED lights",
+        "3 black 2-layer baffle filters",
+        "Multi-dimensional extraction system",
+        "Matt black vent and oil collector",
+        "Copper motor, noise under 59dB",
+        "Suction power 1000m³/h, BS plug",
+      ],
+      specs: {
+        Suction: "1000 m³/h",
+        Noise: "Under 59 dB",
+        Filters: "3 × 2-layer baffle (black)",
+        Controls: "Colour touch screen + hand sensor",
+        "Product size": "900 × 460 × 510mm",
+      },
+    },
+    ["nc-e19scmp2-2"],
+  ),
+  // Coming soon; second photo is its remote control (comes with the hood)
+  "NC-PT4SX": m(
+    "nc-pt4sx",
+    {
+      highlights: [
+        "90cm slim range hood",
+        "0.5mm black powder-coated steel body with glass baffle",
+        "3-speed touch control with hand sensor and remote control",
+        "Double 100W copper motors",
+        "3-layer aluminium filters plus activated carbon",
+        "2 × 1.5W LED lights",
+        "Airflow 1000m³/h",
+        "Includes 1.5m × 120mm aluminium foil exhaust duct",
+      ],
+      specs: {
+        Airflow: "1000 m³/h",
+        Motor: "2 × 100W copper",
+        Controls: "3-speed touch, hand sensor, remote control",
+        Filters: "3-layer aluminium + activated carbon",
+        Lighting: "2 × 1.5W LED",
+        Voltage: "230V ~ 50Hz",
+        "Product size": "895 × 130 × 495mm",
+      },
+    },
+    ["nc-pt4sx-2"],
+  ),
 
   // Ovens and microwaves
   "NC-B060GE": m(
-    "nc-b060ge",
+    "nc-b060ge-v2",
     {
       highlights: [
         "75L built-in oven",
@@ -184,61 +282,88 @@ export const productMedia: Record<string, ProductMedia> = {
         "Simple one-knob menu setting",
         "Wireless temperature probe",
       ],
-      specs: { Capacity: "75L" },
+      specs: { "Factory model": "NRC75BE", Capacity: "75L", "Product size": "600 × 595mm" },
     },
-    ["nc-b060ge-2"],
+    ["nc-b060ge-2-v2"],
   ),
-  "NC-6017": m("nc-6017", {
+  "NC-6017": m("nc-6017-v2", {
     highlights: [
-      "70L built-in electric oven",
-      "Automatic cooking programmes for bread, cakes and meat",
-      "Simple one-knob menu setting",
-      "Wireless temperature probe",
+      "70L, 60 × 60cm built-in electric oven",
+      "Black tempered glass panel",
+      "Mechanical controls with 2-hour timer",
+      ...OVEN_70L,
     ],
-    specs: { Capacity: "70L" },
+    specs: { ...OVEN_70L_SPECS, Controls: "Mechanical, 2-hour timer, 3 metal knobs" },
   }),
-  "NC-6020": m("nc-6020", {
+  "NC-6020": m("nc-6020-v2", {
     highlights: [
-      "70L built-in electric oven",
-      "Touch control system",
-      "Top and bottom heating in different combinations",
-      "Rotisserie for chicken, kebabs and small to medium roasts",
-      "Rear convection fan for even baking",
+      "70L, 60 × 60cm built-in electric oven",
+      "Full touch control with 8 functions",
+      "Convection fan and rotisserie",
+      "Black tempered glass panel",
+      ...OVEN_70L,
     ],
-    specs: { Capacity: "70L", Controls: "Touch" },
+    specs: { ...OVEN_70L_SPECS, Controls: "Full touch, 8 functions" },
   }),
-  "NC-2020": m("nc-2020", {
+  "NC-2020": m("nc-2020-v2", {
     highlights: [
-      "21L mechanical solo built-in microwave",
-      "Fits in a cabinet with its outer frame",
-      "35-minute manual timer",
-      "Chrome mechanical control knobs",
-      "Defrost and reheat functions",
-    ],
-    specs: { Capacity: "21L", Timer: "35 minutes, manual" },
-  }),
-  "NC-20MX89": m("nc-20mx89", {
-    highlights: [
-      "700W countertop microwave",
+      "21L mechanical built-in microwave",
+      "750W microwave output",
+      "35-minute mechanical timer",
       "6 microwave power levels",
+      "285mm glass turntable",
+      "Cooking-end signal and defrost setting",
+      "Black panel and frame, grey coated cavity",
+      "Push button and white knobs, BS plug",
+    ],
+    specs: {
+      "Factory model": "NCM2020",
+      Capacity: "21L",
+      Output: "750W",
+      Voltage: "230V / 50Hz",
+      Timer: "35 minutes, mechanical",
+      Turntable: "285mm glass",
+      "Product size": "595 × 337 × 385mm",
+    },
+  }),
+  "NC-20MX89": m("nc-20mx89-v2", {
+    highlights: [
+      "20-litre microwave oven",
       "30-minute mechanical timer",
+      "6 microwave power levels",
+      "700W output (1150W input), 230V ~ 50Hz",
       "245mm glass turntable",
-      "Defrost setting and cooking-end signal",
-      "Black housing, grey cavity, glass door with chrome knobs",
+      "Cooking-end signal and defrost setting",
+      "Black housing, grey cavity, glass door with chrome knob",
       "BS plug",
     ],
-    specs: { Power: "700W, 230V ~ 50Hz", Timer: "30 minutes, mechanical", Turntable: "245mm glass", "Power levels": "6" },
+    specs: {
+      Capacity: "20 litres",
+      Power: "700W output, 1150W input, 230V ~ 50Hz",
+      Timer: "30 minutes, mechanical",
+      Turntable: "245mm glass",
+      "Power levels": "6",
+      "Product size": "440 × 280 × 260mm",
+    },
   }),
 
   // Small appliances
-  "NC-1589": m("nc-1589", {
-    highlights: ["Two-in-one with 2 cups", "Fast start", "Strong power", "6 blades", "Easy to clean"],
+  "NC-1589": m("nc-1589-v2", { highlights: ["Two-in-one with 2 cups", "Fast start", "Strong power", "6 blades", "Easy to clean"] }, [
+    "nc-1589-2",
+  ]),
+  "NC-G31": m("nc-g31", {
+    highlights: [
+      "Extra-large 8.5L capacity",
+      "2400W",
+      "360° rapid air technology",
+      "Adjustable time and temperature",
+      "LCD touch control",
+      "Fry with little or no oil for crispy food with less fat",
+    ],
+    specs: { Capacity: "8.5L", Power: "2400W", Controls: "LCD touch", "Product size": "310 × 240 × 250mm" },
   }),
-  // Features only: the flyer has text printed across the fryer, so it keeps its illustration until a clean photo arrives
-  "NC-G31": {
-    highlights: ["Extra-large 8.5L capacity", "2400W", "LCD touch control", "Fry with little or no oil for crispy food with less fat"],
-    specs: { Capacity: "8.5L", Power: "2400W", Controls: "LCD touch" },
-  },
+  // Photo only: no description in the folder
+  "NC-68CK": m("nc-68ck"),
 
   // Sound
   "NC-2036": m("nc-2036", {

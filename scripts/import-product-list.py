@@ -22,11 +22,16 @@ BEST_SELLER_MODELS = {"NC 2041", "NC 5001[NEW]", "NC E010"}
 FEATURED_MODELS = {"NC 12SCSINV/BL", "NC 18CFIN/GT", "NC 24CF", "NC 5001[NEW]", "NC 9001G", "NC E017[T]", "NC 2041", "NC 1818"}
 # Gas hobs are the new arrivals (previous "[OLD]" editions excluded)
 # Solar: coming soon + price on request (prices are stored but hidden)
+# Other products that are announced but not in stock yet
+COMING_SOON_MODELS = {"NC PT4SX"}
 PRICE_OVERRIDES = {"NC E018[P]": 160000}  # sheet lists "#160,000K/#150,000K" – confirm the correct price
 # Sheet says "GOLDEN" but the actual finish is rose gold (confirmed by Newcastle)
 COLOUR_OVERRIDES = {"NC 18CFIN/GT": "Rose Gold"}
 # Keep web addresses stable when a product name changes (avoids broken links / duplicate rows in Supabase)
-SLUG_OVERRIDES = {"NC 18CFIN/GT": "newcastle-2-tons-inverter-round-standing-ac-gold-nc-18cfin-gt"}
+SLUG_OVERRIDES = {"NC 18CFIN/GT": "newcastle-2-tons-inverter-round-standing-ac-gold-nc-18cfin-gt",
+                  "NC 20MX89": "newcastle-21l-countertop-microwave-nc-20mx89"}  # now 20L (Newcastle, Dec 2026)
+# Microwave capacity is 21L unless listed here
+MICROWAVE_LITRES = {"NC 20MX89": 20}
 # ──────────────────────────────────────────────────────────────────
 
 SECTION_MAP = {  # sheet section → (top category, subcategory slug)
@@ -100,7 +105,7 @@ def describe(sub, sp, short):
         return f"A {g('Width')} range hood in {g('Colour').lower()} to keep cooking smoke and smells out of your kitchen." + (f" Features: {f.lower()}." if f else "")
     if sub == "microwaves":
         kind = "built-in" if "Built-in" in g("Type") else "countertop"
-        return f"A 21-litre {kind} microwave for reheating, defrosting and everyday cooking."
+        return f"A {g("Capacity").split()[0]}-litre {kind} microwave for reheating, defrosting and everyday cooking."
     if sub == "ovens":
         return f"A built-in cabinet oven ({g('Fuel').lower()})" + (" with soft-touch controls" if g("Controls") else "") + ", designed to fit neatly into your kitchen units."
     if sub == "small-appliances":
@@ -186,12 +191,14 @@ def parse(section, raw, price_raw):
         art = f"hood-{width}-{colour.lower()}"
         short_feats = [{"Filter": "Filter", "Hand-wave sensor": "Hand-Wave", "Plasma purification": "Plasma"}[f] for f in feats if f != "Soft-touch controls"]
         name = f"Newcastle {width}cm {' & '.join(short_feats) + ' ' if short_feats else ''}Range Hood{' (Soft Touch)' if 'Soft-touch controls' in feats else ''} – {colour}"
+        if "SLIM" in up: name = name.replace("Range Hood", "Slim Range Hood")
         short = f"{width}cm range hood in {colour.lower()}{(' with ' + ', '.join(f.lower() for f in feats)) if feats else ''}."
     elif sub == "microwaves":
         installable = "CABINET" in d.upper()
-        cabinet = "CABINET" in d.upper(); specs = {"Capacity": "21 litres", "Type": "Built-in (cabinet)" if cabinet else "Countertop (surface)"}
-        highlights = ["21-litre capacity", specs["Type"]]; art = "microwave-builtin" if cabinet else "microwave-surface"
-        name = f"Newcastle 21L {'Built-in' if cabinet else 'Countertop'} Microwave"; short = f"21-litre {specs['Type'].lower()} microwave."
+        litres = next((v for k, v in MICROWAVE_LITRES.items() if k.replace(" ", "") in up.replace(" ", "")), 21)
+        cabinet = "CABINET" in d.upper(); specs = {"Capacity": f"{litres} litres", "Type": "Built-in (cabinet)" if cabinet else "Countertop (surface)"}
+        highlights = [f"{litres}-litre capacity", specs["Type"]]; art = "microwave-builtin" if cabinet else "microwave-surface"
+        name = f"Newcastle {litres}L {'Built-in' if cabinet else 'Countertop'} Microwave"; short = f"{litres}-litre {specs['Type'].lower()} microwave."
     elif sub == "ovens":
         installable = True
         fuel = "Electric & gas" if "GAS" in up else "Electric"; specs = {"Type": "Built-in (cabinet) oven", "Fuel": fuel, **({"Controls": "Soft touch"} if "SOFT TOUCH" in up else {})}
@@ -243,7 +250,7 @@ def parse(section, raw, price_raw):
         shortDescription=short[0].upper() + short[1:], description=describe(sub, specs, short),
         highlights=highlights[:5], specs={**specs, "Model": model_disp}, warranty="Newcastle warranty – contact us for terms",
         isFeatured=model_code in FEATURED_MODELS, isBestSeller=model_code in BEST_SELLER_MODELS,
-        isNew=sub == "gas-hobs" and edition != "OLD", comingSoon=is_solar, priceOnRequest=is_solar or not price,
+        isNew=sub == "gas-hobs" and edition != "OLD", comingSoon=is_solar or model_code in COMING_SOON_MODELS, priceOnRequest=is_solar or not price,
         installable=installable, art=art, sheetRow=raw, sheetPrice=price_raw,
     )
 
