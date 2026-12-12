@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { SectionHeader } from "@/components/ui/misc";
 import type { searchProducts } from "@/lib/catalog";
-import { ART } from "@/lib/seed-data";
 import { ProductRail } from "./product-rail";
 
 export function NewArrivals({ newArrivals }: { newArrivals: Awaited<ReturnType<typeof searchProducts>>["items"] }) {
@@ -27,13 +26,13 @@ export function NewArrivals({ newArrivals }: { newArrivals: Awaited<ReturnType<t
             Shop gas + electric hobs <ChevronRight className="h-4 w-4" />
           </span>
         </div>
-        <div className="relative mx-auto aspect-[4/3] w-full max-w-[420px] md:aspect-square">
+        <div className="relative mx-auto aspect-[4/3] w-full max-w-[460px] bg-[radial-gradient(closest-side,rgba(255,255,255,0.22),transparent)] md:aspect-square">
           <Image
-            src={ART("hob-5-glass-e1")[1]}
-            alt="Newcastle gas and electric hob"
+            src="/products/photos/banner-nc-9001g.webp"
+            alt="Newcastle NC 9001G 5-burner gas and electric hob"
             fill
             sizes="(min-width:768px) 40vw, 90vw"
-            className="object-cover transition duration-700 ease-apple group-hover:scale-[1.04]"
+            className="object-contain transition duration-700 ease-apple group-hover:scale-[1.04]"
           />
         </div>
       </Link>
