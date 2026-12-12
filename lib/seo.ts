@@ -10,6 +10,9 @@ export function clip(text: string, max = 158): string {
   return cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,.;:–-]+$/, "") + "…";
 }
 
+/** Route of the generated site-wide link-preview image (app/opengraph-image.tsx) */
+export const DEFAULT_SHARE_IMAGE = "/opengraph-image";
+
 export function buildMetadata({
   title,
   description,
@@ -24,6 +27,8 @@ export function buildMetadata({
   /** Skip the " | Newcastle Electronics" suffix (for titles that already name the brand) */
   absoluteTitle?: boolean;
 }): Metadata {
+  // Pages without their own picture share the site-wide link-preview image (app/opengraph-image.tsx), so WhatsApp/Facebook shares always show one
+  const shareImages = images?.length ? images : [DEFAULT_SHARE_IMAGE];
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
@@ -35,9 +40,9 @@ export function buildMetadata({
       siteName: site.name,
       locale: "en_NG",
       type: "website",
-      images: images?.map((url) => ({ url })),
+      images: shareImages.map((url) => ({ url })),
     },
-    twitter: { card: "summary_large_image", title, description, images },
+    twitter: { card: "summary_large_image", title, description, images: shareImages },
   };
 }
 

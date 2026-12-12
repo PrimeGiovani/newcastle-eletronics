@@ -33,14 +33,14 @@ export function InstallationPromo({ image }: { image?: string }) {
         />
       </div>
       <div className="flex flex-1 flex-col p-8 sm:p-10">
-        <p className="eyebrow">Installation services</p>
+        <p className="eyebrow">Installation</p>
         <h2 className="mt-2 text-3xl font-semibold tracking-tightest sm:text-4xl">Trusted installers, on request.</h2>
         <p className="mt-3 text-ink-muted dark:text-white/70">
-          For air conditioners, gas hobs, range hoods and ovens. Installation is a separate service with its own charge; contact us after
-          purchase to arrange it.
+          For air conditioners, gas hobs, range hoods and ovens. Installation isn&apos;t included – ask us and we&apos;ll recommend a
+          trusted installer near you.
         </p>
         <ul className="mt-5 space-y-2 text-[15px]">
-          {["Installers vetted by Newcastle", "Charge confirmed before any work starts"].map((t) => (
+          {["Installers recommended by Newcastle", "You agree the price and pay them directly"].map((t) => (
             <li key={t} className="flex gap-3">
               <Wrench className="h-5 w-5 shrink-0 text-electric" strokeWidth={1.5} />
               {t}

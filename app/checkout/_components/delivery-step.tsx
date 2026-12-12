@@ -58,8 +58,8 @@ export function DeliveryStep({ onSubmit: next, method, setMethod, subtotal, ship
             {ship.freeInLagos
               ? "Delivery is free in Lagos for this order. "
               : `Free delivery applies in Lagos on orders of ${formatNaira(FREE_SHIPPING_THRESHOLD)} and above (add ${formatNaira(FREE_SHIPPING_THRESHOLD - subtotal)} more). `}
-            Outside that, delivery isn't included: after payment, Newcastle will contact you on {customer.phone || "your phone"} to quote
-            and arrange it. Or choose free pickup.
+            Otherwise delivery isn&apos;t included in this price: we&apos;ll send a delivery quote to {customer.phone || "your phone"} on
+            WhatsApp within 2 business hours of your order. You can accept it, switch to free pickup, or cancel for a full refund.
           </span>
         </p>
       )}

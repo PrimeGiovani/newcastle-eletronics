@@ -6,9 +6,9 @@ import { Breadcrumbs } from "@/components/page-breadcrumbs";
 import { site, waLink } from "@/lib/config";
 
 export const metadata = buildMetadata({
-  title: "AC & Appliance Installation in Lagos and Nigeria",
+  title: "Recommended Installers for ACs & Appliances in Nigeria",
   description:
-    "Book trusted installers for Newcastle ACs, gas hobs, range hoods, ovens and solar in Lagos and across Nigeria. Installation is a separate paid service.",
+    "Need an installer for your Newcastle AC, gas hob, range hood or oven? Ask us for a recommended, trusted installer in Lagos and across Nigeria.",
   path: "/installation",
 });
 const services = [
@@ -21,11 +21,11 @@ const services = [
 const faqs = [
   {
     q: "Is installation included in the product price?",
-    a: "No. Installation is a separate service carried out by trusted installers who work with Newcastle, charged separately after purchase.",
+    a: "No. You can use your own installer. If you'd like one, Newcastle can recommend a trusted installer – you agree the price with them and pay them directly.",
   },
   {
-    q: "How do I book installation?",
-    a: `Contact Newcastle after your purchase – WhatsApp ${site.whatsappLocal}, call ${site.phoneLocal}, or use the form on this page. We'll connect you with an installer and confirm the charge before any work starts.`,
+    q: "How do I get a recommended installer?",
+    a: `Contact Newcastle after your purchase – WhatsApp ${site.whatsappLocal}, call ${site.phoneLocal}, or use the form on this page. We'll put you in touch with a trusted installer near you, and you arrange the job and price with them.`,
   },
 ];
 
@@ -36,10 +36,10 @@ export default function InstallationPage() {
       <Breadcrumbs items={[{ name: "Installation", path: "/installation" }]} />
       <section className="container grid gap-10 pb-10 lg:grid-cols-2">
         <div>
-          <h1 className="text-4xl font-semibold tracking-tightest sm:text-5xl">Installation by trusted installers.</h1>
+          <h1 className="text-4xl font-semibold tracking-tightest sm:text-5xl">Need an installer? We can recommend one.</h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Newcastle works with trusted installers. Installation is a separate service with its own charge, arranged after you buy. Contact
-            us to enquire and book.
+            Installation isn&apos;t included with your purchase, and you&apos;re free to use your own installer. If you&apos;d like help,
+            Newcastle can recommend a trusted installer – you agree the price and pay them directly.
           </p>
           <ul className="mt-8 divide-y rounded-[28px] bg-cloud dark:bg-muted">
             {services.map((s) => (
@@ -77,9 +77,9 @@ export default function InstallationPage() {
           </div>
         </div>
         <div className="h-fit rounded-[28px] bg-white p-6 shadow-card dark:bg-card sm:p-8">
-          <h2 className="mb-2 text-2xl font-semibold">Enquire about installation</h2>
+          <h2 className="mb-2 text-2xl font-semibold">Ask for a recommended installer</h2>
           <p className="mb-6 text-sm text-muted-foreground">
-            Tell us what you bought and where. We'll get back to you with the installer's charge and availability.
+            Tell us what you bought and where, and we&apos;ll recommend a trusted installer near you.
           </p>
           <LeadForm type="installation" showDate />
         </div>

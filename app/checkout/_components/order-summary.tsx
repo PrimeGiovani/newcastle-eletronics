@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { useStore } from "@/components/cart/store";
-import { FREE_SHIPPING_THRESHOLD, shippingLabel, type DeliveryMethod, type shippingQuote } from "@/lib/nigeria";
+import { DELIVERY_QUOTE_PROMISE, FREE_SHIPPING_THRESHOLD, shippingLabel, type DeliveryMethod, type shippingQuote } from "@/lib/nigeria";
 import { formatNaira } from "@/lib/utils";
 import type { AppliedCoupon } from "./types";
 
@@ -54,8 +54,7 @@ export function OrderSummary({ cart, subtotal, coupon, ship, method, payment, to
       </dl>
       {method === "standard" && ship.arrangeLater && (
         <p className="mt-3 text-xs text-muted-foreground">
-          Free delivery in Lagos on orders of {formatNaira(FREE_SHIPPING_THRESHOLD)}+. Other deliveries are quoted and arranged with
-          Newcastle after payment.
+          Free delivery in Lagos on orders of {formatNaira(FREE_SHIPPING_THRESHOLD)}+. {DELIVERY_QUOTE_PROMISE}
         </p>
       )}
       <p className="mt-3 text-xs text-muted-foreground">Final prices and stock are verified on our server before payment.</p>
