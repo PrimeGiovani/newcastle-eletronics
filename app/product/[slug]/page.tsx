@@ -34,9 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Product names already start with "Newcastle", so the site-name suffix is left off
     title: `${p.name} – Price in Nigeria`,
     absoluteTitle: true,
-    description: clip(
-      `Buy ${p.name} for ${formatNaira(p.price)}. ${p.shortDescription} ${p.warranty} warranty. Fast delivery across Nigeria.`,
-    ),
+    description: clip(`Buy ${p.name} for ${formatNaira(p.price)}. ${p.shortDescription} 7-day swap policy. Fast delivery across Nigeria.`),
     path: `/product/${p.slug}`,
     // Wide 1200×630 photo for WhatsApp/Facebook link previews when we have one
     images: [productMedia[p.sku]?.og ?? p.images[0]],
@@ -150,7 +148,10 @@ export default async function ProductPage({ params }: Props) {
               <li className="flex gap-3">
                 <ShieldCheck className="h-5 w-5 shrink-0 text-electric" />
                 <span>
-                  <b>Newcastle warranty:</b> {p.warranty}
+                  <b>Faulty item?</b> Your statutory rights under the FCCPA 2018 (section 132) apply.{" "}
+                  <a href="/about#policies" className="text-electric hover:underline">
+                    Our policies
+                  </a>
                 </span>
               </li>
               <li className="flex gap-3">
@@ -214,7 +215,7 @@ export default async function ProductPage({ params }: Props) {
           <h2 className="font-display text-2xl font-semibold">Technical specifications</h2>
           <table className="mt-4 w-full overflow-hidden rounded-2xl bg-cloud text-sm dark:bg-muted">
             <tbody>
-              {Object.entries({ Brand: p.brand, Model: p.sku, ...p.specs, Warranty: p.warranty }).map(([k, v]) => (
+              {Object.entries({ Brand: p.brand, Model: p.sku, ...p.specs }).map(([k, v]) => (
                 <tr key={k} className="even:bg-white/60 dark:even:bg-white/5">
                   <th scope="row" className="w-2/5 px-4 py-3 text-left font-medium text-muted-foreground">
                     {k}

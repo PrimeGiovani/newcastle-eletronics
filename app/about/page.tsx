@@ -37,7 +37,7 @@ export default function AboutPage() {
           {(
             [
               [BadgeCheck, "30+ years of trust", "Three decades serving Nigerian homes. We check quality from selection to delivery."],
-              [ShieldCheck, "We stand behind it", "Newcastle warranty serviced by our own technicians."],
+              [ShieldCheck, "We stand behind it", "7-day swap policy, plus your full rights under Nigerian consumer law."],
               [Users, "Customer-first", "Talk to real people by phone, email or WhatsApp."],
               [Heart, "Built for Nigeria", "Wide-voltage, generator- and solar-friendly engineering."],
             ] as const
@@ -121,8 +121,9 @@ export default function AboutPage() {
           <h3 className="text-lg font-semibold">7-day swap policy</h3>
           <p className="mt-1 text-ink-muted dark:text-white/70">
             You can swap a product within 7 days of delivery or pickup. The product must be unused and in good condition – no scratches, no
-            dents, and still fully functioning. We offer swaps (exchanges), not cash refunds. Faulty products are handled under the
-            Newcastle warranty.
+            dents, and still fully functioning. Swaps are exchanges, not cash refunds. If a product is faulty, your statutory rights under
+            the Federal Competition and Consumer Protection Act 2018 (FCCPA), including the implied warranty of quality in section 132,
+            apply in addition to this policy and are not affected by it – contact us and we will help.
           </p>
         </div>
         <div>

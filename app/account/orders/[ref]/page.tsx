@@ -131,6 +131,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ ref: s
           </label>
           <p className="text-sm text-muted-foreground">
             Swaps only – no cash refunds. The product must be unused and in good condition: no scratches, no dents, and fully functioning.
+            Faulty item? Your statutory rights under the FCCPA 2018 still apply – contact us.
           </p>
           <textarea
             id="reason"
