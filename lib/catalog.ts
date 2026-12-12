@@ -5,7 +5,7 @@ import { isSupabaseConfigured } from "./supabase/env";
 import { createPublicClient } from "./supabase/server";
 import * as seed from "./seed-data";
 import type { Brand, Category, Product, ProductFilters, Review } from "./types";
-import { splitMedia } from "./video";
+import { isVideoUrl, splitMedia } from "./video";
 
 /* ───────────── Mapping (DB row → domain) ───────────── */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -64,9 +64,28 @@ const logDbError = (where: string, error: { code?: string; message: string } | n
 /* ───────────── Categories & brands ───────────── */
 export const getCategories = cache(async (): Promise<Category[]> => {
   if (!hasDb()) return seed.categories;
-  const { data, error } = await createPublicClient().from("category_tree").select("*").order("sort_order");
+  const sb = createPublicClient();
+  const [{ data, error }, { data: live, error: liveErr }] = await Promise.all([
+    sb.from("category_tree").select("*").order("sort_order"),
+    sb
+      .from("product_listing")
+      .select("images, category_slug, parent_category_slug")
+      .eq("status", "active")
+      .order("sold_count", { ascending: false }),
+  ]);
   logDbError("categories", error);
-  return (data ?? []).map(mapCategory);
+  logDbError("category photos", liveErr);
+  const cats = (data ?? []).map(mapCategory);
+  if (liveErr) return cats;
+  // A category picture that is the photo of an archived product is swapped for the photo of an active product in that category.
+  const livePhotos = new Set((live ?? []).flatMap((r) => (r.images as string[]) ?? []));
+  const isProductPhoto = (url: string) => url.startsWith("/products/") && !url.endsWith(".svg");
+  const firstLivePhoto = (slug: string) =>
+    (live ?? [])
+      .filter((r) => r.category_slug === slug || r.parent_category_slug === slug)
+      .flatMap((r) => (r.images as string[]) ?? [])
+      .find((u) => isProductPhoto(u) && !isVideoUrl(u)) ?? "";
+  return cats.map((c) => (c.image && isProductPhoto(c.image) && !livePhotos.has(c.image) ? { ...c, image: firstLivePhoto(c.slug) } : c));
 });
 export const getTopCategories = async () => (await getCategories()).filter((c) => !c.parentSlug);
 export const getCategory = async (slug: string) => (await getCategories()).find((c) => c.slug === slug) ?? null;
@@ -155,12 +174,15 @@ export const getProductBySlug = cache(async (slug: string): Promise<Product | nu
   return data ? mapProduct(data) : null;
 });
 
-export async function getProductsByIds(ids: string[]): Promise<Product[]> {
+/** Active products with these ids (archived and draft products are left out). `null` when the database could not be read. */
+export async function findProductsByIds(ids: string[]): Promise<Product[] | null> {
   if (!ids.length) return [];
   if (!hasDb()) return seed.products.filter((p) => ids.includes(p.id));
-  const { data } = await createPublicClient().from("product_listing").select("*").in("id", ids);
-  return (data ?? []).map(mapProduct);
+  const { data, error } = await createPublicClient().from("product_listing").select("*").in("id", ids).eq("status", "active");
+  logDbError("products by id", error);
+  return error ? null : (data ?? []).map(mapProduct);
 }
+export const getProductsByIds = async (ids: string[]) => (await findProductsByIds(ids)) ?? [];
 
 /* ───────────── Search suggestions ───────────── */
 export type ProductSuggestion = { name: string; slug: string; image: string; category: string; price: number | null };
@@ -192,36 +214,6 @@ export async function suggestProducts(query: string, limit = 6): Promise<Product
   const { data, error } = await q.order("sold_count", { ascending: false }).limit(limit);
   logDbError("product suggestions", error);
   return (data ?? []).map(mapProduct).map(toSuggestion);
-}
-
-/* ───────────── Homepage hero grid ───────────── */
-/** Picks are stored as rows in `promotions` with this placement: link = product slug, sort_order = slot (0–3). */
-export const HERO_TILE_PLACEMENT = "home_hero_tile";
-export type HeroTile = { name: string; image: string; href: string };
-/** Shown for any slot with no pick (or a pick that is no longer active), and whenever Supabase isn't configured. */
-const HERO_FALLBACK: HeroTile[] = [
-  { name: "Newcastle gas hob", image: seed.ART("hob-5-glass")[0], href: "/category/gas-hobs" },
-  { name: "Newcastle split air conditioner", image: seed.ART("ac-split-white")[0], href: "/category/air-conditioners" },
-  { name: "Newcastle sound system", image: seed.ART("soundbar")[0], href: "/category/sound-system" },
-  { name: "Newcastle range hood", image: seed.ART("hood-90-black")[0], href: "/category/range-hoods" },
-];
-
-export async function getHeroTiles(): Promise<HeroTile[]> {
-  if (!hasDb()) return HERO_FALLBACK;
-  const sb = createPublicClient();
-  const { data: picks, error } = await sb.from("promotions").select("link, sort_order").eq("placement", HERO_TILE_PLACEMENT);
-  logDbError("hero tiles", error);
-  const slugBySlot = new Map((picks ?? []).map((r) => [Number(r.sort_order), String(r.link ?? "")]));
-  const slugs = [...slugBySlot.values()].filter(Boolean);
-  const { data: rows, error: pErr } = slugs.length
-    ? await sb.from("product_listing").select("*").in("slug", slugs).eq("status", "active")
-    : { data: [], error: null };
-  logDbError("hero tile products", pErr);
-  const bySlug = new Map((rows ?? []).map((r) => [r.slug as string, mapProduct(r)]));
-  return HERO_FALLBACK.map((fallback, i) => {
-    const p = bySlug.get(slugBySlot.get(i) ?? "");
-    return p?.images[0] ? { name: p.name, image: p.images[0], href: `/product/${p.slug}` } : fallback;
-  });
 }
 
 export async function getAllProductSlugs(): Promise<{ slug: string; updatedAt: string }[]> {
@@ -295,8 +287,10 @@ export async function getTopReviews(n = 3): Promise<(Review & { productName: str
   }
   const { data } = await createPublicClient()
     .from("reviews")
-    .select("id, product_id, author_name, rating, title, body, photos, verified_purchase, created_at, products(name, slug)")
+    // !inner + status filter: reviews of archived products are not shown
+    .select("id, product_id, author_name, rating, title, body, photos, verified_purchase, created_at, products!inner(name, slug, status)")
     .eq("status", "approved")
+    .eq("products.status", "active")
     .gte("rating", 4)
     .order("created_at", { ascending: false })
     .limit(n);

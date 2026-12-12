@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { BarChart3, Boxes, FolderTree, Megaphone, Package, ShoppingCart, Star, Users, LifeBuoy, Store } from "lucide-react";
+import { BarChart3, Boxes, FolderTree, House, Megaphone, Package, ShoppingCart, Star, Users, LifeBuoy, Store } from "lucide-react";
 import { requireRole } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
@@ -16,6 +16,7 @@ const nav = [
   ["Customers", "/admin/customers", Users],
   ["Reviews", "/admin/reviews", Star],
   ["Support", "/admin/tickets", LifeBuoy],
+  ["Homepage", "/admin/homepage", House],
   ["Marketing", "/admin/marketing", Megaphone],
 ] as const;
 

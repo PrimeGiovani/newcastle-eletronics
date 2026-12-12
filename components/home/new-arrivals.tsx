@@ -6,7 +6,14 @@ import type { searchProducts } from "@/lib/catalog";
 import { ART } from "@/lib/seed-data";
 import { ProductRail } from "./product-rail";
 
-export function NewArrivals({ newArrivals }: { newArrivals: Awaited<ReturnType<typeof searchProducts>>["items"] }) {
+/** `bannerImage`: Gas + electric banner picture set in Admin → Homepage (the default is used when not set). */
+export function NewArrivals({
+  newArrivals,
+  bannerImage,
+}: {
+  newArrivals: Awaited<ReturnType<typeof searchProducts>>["items"];
+  bannerImage?: string;
+}) {
   return (
     <section className="section container">
       <SectionHeader
@@ -29,7 +36,7 @@ export function NewArrivals({ newArrivals }: { newArrivals: Awaited<ReturnType<t
         </div>
         <div className="relative mx-auto aspect-[4/3] w-full max-w-[420px] md:aspect-square">
           <Image
-            src={ART("hob-5-glass-e1")[1]}
+            src={bannerImage || ART("hob-5-glass-e1")[1]}
             alt="Newcastle gas and electric hob"
             fill
             sizes="(min-width:768px) 40vw, 90vw"
