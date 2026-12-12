@@ -12,6 +12,7 @@ import { OrderSummary } from "./_components/order-summary";
 import { PaymentStep } from "./_components/payment-step";
 import { StepIndicator } from "./_components/step-indicator";
 import { emptyAddr, type Addr, type AppliedCoupon, type Customer } from "./_components/types";
+import { TrackBeginCheckout } from "@/components/analytics/track-events";
 
 export default function CheckoutPage() {
   const { cart, subtotal, ready } = useStore();
@@ -140,6 +141,10 @@ export default function CheckoutPage() {
   return (
     <section className="container py-8">
       <h1 className="sr-only">Checkout</h1>
+      <TrackBeginCheckout
+        ready={ready}
+        items={cart.map((l) => ({ id: l.id, name: l.name, price: l.price, brand: l.brand, quantity: l.quantity }))}
+      />
       <StepIndicator step={step} method={method} go={go} />
 
       <div className="grid gap-10 lg:grid-cols-[1fr_400px]">

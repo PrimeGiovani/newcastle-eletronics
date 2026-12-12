@@ -5,6 +5,8 @@ import { confirmPayment } from "@/lib/orders";
 import { createAdminClient } from "@/lib/supabase/server";
 import { buttonVariants } from "@/components/ui/button";
 import { ClearCart } from "./clear-cart";
+import { TrackPurchase } from "@/components/analytics/track-events";
+import type { TrackItem } from "@/lib/analytics";
 import { site, waLink } from "@/lib/config";
 import { formatNaira } from "@/lib/utils";
 
@@ -99,11 +101,33 @@ export default async function SuccessPage({
       reason = "verification_error";
     }
   }
+  // Paid order details for the analytics "purchase" event (amount and items, no personal data)
+  let purchase: { value: number; items: TrackItem[] } | null = null;
+  if (ok && ref && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    const { data } = await createAdminClient()
+      .from("orders")
+      .select("total, order_items(product_id, sku, name, unit_price, quantity)")
+      .eq("reference", ref)
+      .maybeSingle();
+    if (data)
+      purchase = {
+        value: Number(data.total),
+        items: (data.order_items ?? []).map(
+          (i: { product_id: string | null; sku: string; name: string; unit_price: number; quantity: number }) => ({
+            id: i.product_id ?? i.sku,
+            name: i.name,
+            price: Number(i.unit_price),
+            quantity: i.quantity,
+          }),
+        ),
+      };
+  }
   return (
     <section className="container max-w-2xl py-16 text-center">
       {ok ? (
         <>
           <ClearCart />
+          {purchase && <TrackPurchase reference={ref} value={purchase.value} items={purchase.items} />}
           <CheckCircle2 className="mx-auto h-16 w-16 text-emerald-500" />
           <h1 className="mt-5 text-3xl font-semibold tracking-tightest">Thank you! Your order is confirmed.</h1>
           <p className="mt-3 text-muted-foreground">

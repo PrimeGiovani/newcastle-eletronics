@@ -4,11 +4,11 @@ const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.
 
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://js.paystack.co",
+  "script-src 'self' 'unsafe-inline' https://js.paystack.co https://www.googletagmanager.com https://connect.facebook.net",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self' https://${supabaseHost} wss://${supabaseHost} https://api.paystack.co`,
+  `connect-src 'self' https://${supabaseHost} wss://${supabaseHost} https://api.paystack.co https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com https://connect.facebook.net`,
   "frame-src https://checkout.paystack.com https://www.google.com https://maps.google.com https://www.youtube-nocookie.com https://www.youtube.com",
   "form-action 'self' https://checkout.paystack.com",
   "frame-ancestors 'self'",

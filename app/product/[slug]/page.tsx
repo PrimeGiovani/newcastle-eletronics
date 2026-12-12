@@ -27,6 +27,7 @@ import { BundleAdd } from "@/components/product/bundle-add";
 import { toCartProduct } from "@/components/product/to-cart-product";
 import { Badge } from "@/components/ui/misc";
 import { Countdown } from "@/components/product/countdown";
+import { TrackViewItem } from "@/components/analytics/track-events";
 
 type Props = { params: Promise<{ slug: string }> };
 export const revalidate = 600;
@@ -86,6 +87,7 @@ export default async function ProductPage({ params }: Props) {
       />
 
       <section className="container grid gap-10 pb-6 pt-4 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+        <TrackViewItem item={{ id: p.id, name: p.name, price: p.price, brand: p.brand }} />
         <ProductGallery images={p.images} videos={p.videos} name={p.name} />
         <div>
           <p className="text-sm font-semibold text-flame">

@@ -69,6 +69,17 @@ export default function PrivacyPage() {
         sell your personal data.
       </p>
 
+      <h2 id="cookies" className={h}>
+        Cookies, analytics and advertising
+      </h2>
+      <p className={p}>
+        With your permission, we use Google Analytics and the Meta (Facebook) Pixel. They set cookies that tell us which pages and products
+        are viewed, what is added to the cart and when an order is completed, so we can improve the store and measure our adverts. They do
+        not receive your name, address, phone number or payment details. Nothing is loaded until you choose &quot;Accept&quot; on the cookie
+        notice, and you can change your choice at any time with &quot;Cookie settings&quot; at the bottom of every page. Essential storage
+        that keeps your cart and sign-in working is always used.
+      </p>
+
       <h2 className={h}>How long we keep it</h2>
       <p className={p}>
         {features.customerAccounts ? "Account data is kept while your account is active. " : ""}Order and payment records are kept for as
