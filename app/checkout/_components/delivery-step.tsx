@@ -55,9 +55,11 @@ export function DeliveryStep({ onSubmit: next, method, setMethod, subtotal, ship
         <p className="flex gap-3 rounded-2xl bg-electric-50 p-4 text-sm dark:bg-electric/10">
           <Info className="h-5 w-5 shrink-0 text-electric" />
           <span>
-            Your order is under {formatNaira(FREE_SHIPPING_THRESHOLD)}, so shipping isn't included. After payment, Newcastle will contact
-            you on {customer.phone || "your phone"} to arrange delivery and confirm any shipping cost. Spend{" "}
-            {formatNaira(FREE_SHIPPING_THRESHOLD - subtotal)} more for free delivery, or choose free pickup.
+            {ship.freeInLagos
+              ? "Delivery is free in Lagos for this order. "
+              : `Free delivery applies in Lagos on orders of ${formatNaira(FREE_SHIPPING_THRESHOLD)} and above (add ${formatNaira(FREE_SHIPPING_THRESHOLD - subtotal)} more). `}
+            Outside that, delivery isn't included: after payment, Newcastle will contact you on {customer.phone || "your phone"} to quote
+            and arrange it. Or choose free pickup.
           </span>
         </p>
       )}

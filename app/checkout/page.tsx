@@ -61,7 +61,8 @@ export default function CheckoutPage() {
     });
   }, [subtotal, coupon?.code]);
 
-  const ship = shippingQuote(subtotal, method);
+  // The delivery state is only chosen on the address step (it defaults to Lagos), so don't promise free delivery before then
+  const ship = shippingQuote(subtotal, method, step >= 2 ? addr.state : undefined);
   const total = subtotal - (coupon?.discount ?? 0) + ship.fee;
   const lgas = LGAS[addr.state];
 

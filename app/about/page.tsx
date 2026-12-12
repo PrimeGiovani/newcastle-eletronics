@@ -106,8 +106,8 @@ export default function AboutPage() {
         <div>
           <h3 className="text-lg font-semibold">Delivery</h3>
           <p className="mt-1 text-ink-muted dark:text-white/70">
-            Free delivery anywhere in Nigeria on orders of ₦2,000,000 and above. For orders under ₦2,000,000, Newcastle will contact you
-            after purchase to arrange shipping. You can also pick up your order free of charge at our showroom: {site.addressLine}.
+            Free delivery in Lagos on orders of ₦1,000,000 and above. For all other orders, Newcastle will contact you after purchase to
+            quote and arrange delivery. You can also pick up your order free of charge at our showroom: {site.addressLine}.
           </p>
         </div>
         <div>

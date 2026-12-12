@@ -91,7 +91,7 @@ export function TrustBadges() {
         {(
           [
             [BadgeCheck, "30+ years in business", "A trusted Nigerian brand"],
-            [Truck, `Delivery in ${site.deliveryPromise}`, "Free over ₦2M · free pickup in Ojo"],
+            [Truck, `Delivery in ${site.deliveryPromise}`, "Free in Lagos over ₦1M · free pickup in Ojo"],
             [ShieldCheck, "7-day swap policy", "Unused items in good condition"],
             [CreditCard, "Secure payments", "Card · Transfer · USSD"],
           ] as const
