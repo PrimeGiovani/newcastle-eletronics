@@ -113,15 +113,21 @@ export function Footer() {
             <CookieSettingsButton className="underline-offset-2 hover:text-ink hover:underline dark:hover:text-white" />
           </p>
           <div className="flex gap-4">
-            <a href={site.social.instagram} aria-label="Instagram" className="hover:text-ink dark:hover:text-white">
-              <Instagram className="h-4 w-4" />
-            </a>
-            <a href={site.social.facebook} aria-label="Facebook" className="hover:text-ink dark:hover:text-white">
-              <Facebook className="h-4 w-4" />
-            </a>
-            <a href={site.social.x} aria-label="X (Twitter)" className="hover:text-ink dark:hover:text-white">
-              <Twitter className="h-4 w-4" />
-            </a>
+            {site.social.instagram && (
+              <a href={site.social.instagram} aria-label="Instagram" className="hover:text-ink dark:hover:text-white">
+                <Instagram className="h-4 w-4" />
+              </a>
+            )}
+            {site.social.facebook && (
+              <a href={site.social.facebook} aria-label="Facebook" className="hover:text-ink dark:hover:text-white">
+                <Facebook className="h-4 w-4" />
+              </a>
+            )}
+            {site.social.x && (
+              <a href={site.social.x} aria-label="X (Twitter)" className="hover:text-ink dark:hover:text-white">
+                <Twitter className="h-4 w-4" />
+              </a>
+            )}
           </div>
         </div>
       </div>
