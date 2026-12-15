@@ -8,7 +8,7 @@ export function Showroom() {
   const rows = [
     [MapPin, "Address", site.addressLine],
     [Clock, "Opening hours", "Monday to Saturday, 8am to 6pm"],
-    [Truck, "Delivery", `${site.deliveryPromise}. Free in Lagos on orders over ₦1M.`],
+    [Truck, "Delivery", `Free anywhere in Nigeria on orders over ₦1M. Lagos: ${site.deliveryPromise} after your WhatsApp delivery quote.`],
     [Store, "Pickup", "Free pickup from the showroom."],
   ] as const;
   return (

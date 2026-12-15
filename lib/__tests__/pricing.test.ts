@@ -34,7 +34,7 @@ test("solar is coming soon, price on request, not purchasable", () => {
 test("percent coupon is capped by max discount", () => {
   assert.deepEqual(couponDiscount(coupons[0], 2_000_000), { discount: 50_000 });
 });
-test("delivery under ₦1M is arranged later; ₦1M+ is free in Lagos only; pickup always free", () => {
+test("delivery under ₦1M is arranged later; ₦1M+ is free in every state; pickup always free", () => {
   const small = computeTotals({ lines: [{ product: soundbar, quantity: 1 }], method: "standard", coupon: null });
   assert.equal(small.shippingFee, 0);
   assert.equal(small.shippingToBeArranged, true);
@@ -43,8 +43,8 @@ test("delivery under ₦1M is arranged later; ₦1M+ is free in Lagos only; pick
   assert.equal(big.freeShipping, true);
   assert.equal(big.shippingToBeArranged, false);
   const bigOutside = computeTotals({ lines: [{ product: ac3t, quantity: 3 }], method: "standard", coupon: null, state: "Rivers" });
-  assert.equal(bigOutside.freeShipping, false);
-  assert.equal(bigOutside.shippingToBeArranged, true);
+  assert.equal(bigOutside.freeShipping, true);
+  assert.equal(bigOutside.shippingToBeArranged, false);
   const pickup = computeTotals({ lines: [{ product: soundbar, quantity: 1 }], method: "pickup", coupon: null });
   assert.equal(pickup.shippingToBeArranged, false);
   assert.equal(pickup.shippingFee, 0);

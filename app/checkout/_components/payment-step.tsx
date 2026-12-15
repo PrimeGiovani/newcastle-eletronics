@@ -63,8 +63,8 @@ export function PaymentStep({ customer, addr, method, setMethod, payment, setPay
             {method === "pickup"
               ? "Free showroom pickup – we'll call when it's ready"
               : ship.free
-                ? "Free delivery"
-                : "WhatsApp quote within 2 business hours"}
+                ? "Free delivery – confirmed on WhatsApp within 2 business hours (Lagos: 1–2 business days after)"
+                : "WhatsApp quote within 2 business hours (Lagos: delivered 1–2 business days after the quote)"}
           </dd>
         </div>
       </dl>

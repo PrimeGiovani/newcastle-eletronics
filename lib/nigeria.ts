@@ -140,21 +140,26 @@ export const LGAS: Record<string, string[]> = {
   ],
 };
 
-/** Orders at or above this subtotal get free delivery – inside FREE_DELIVERY_STATES only. */
+/** Orders at or above this subtotal get free delivery anywhere in Nigeria. */
 export const FREE_SHIPPING_THRESHOLD = 1_000_000;
-/** What happens when delivery isn't free (CEO decision 12 Dec 2026: no fixed fees – Nigerian shipping is too unpredictable). */
+/**
+ * Delivery promises (set by Newcastle, 15 Dec 2026):
+ *  • Free delivery anywhere in Nigeria on orders of ₦1M+.
+ *  • Under ₦1M there are no fixed fees (Nigerian shipping is too unpredictable): Newcastle sends a WhatsApp quote within 2 business hours.
+ *  • Lagos only: delivered 1–2 business days after the delivery quote is given. Outside Lagos the time comes with the quote.
+ */
 export const DELIVERY_QUOTE_PROMISE =
   "Newcastle will send you a delivery quote on WhatsApp within 2 business hours of your order. You can accept it, switch to free showroom pickup, or cancel for a full refund.";
-/** States where the free-delivery threshold applies. Everywhere else delivery is quoted and arranged by Newcastle. */
-export const FREE_DELIVERY_STATES = ["Lagos"] as const;
-export const isFreeDeliveryState = (state?: string | null) => !!state && (FREE_DELIVERY_STATES as readonly string[]).includes(state);
+export const LAGOS_DELIVERY_TIME = "1–2 business days";
+export const DELIVERY_TIME_NOTE = `In Lagos, delivery takes ${LAGOS_DELIVERY_TIME} after your delivery quote is given. Outside Lagos, we confirm the delivery time with your quote.`;
+export const FREE_DELIVERY_TIME_NOTE = `We'll confirm your delivery on WhatsApp within 2 business hours of your order. In Lagos, it arrives ${LAGOS_DELIVERY_TIME} after that. Outside Lagos, we confirm the delivery time on WhatsApp.`;
 
 /** "standard" = delivery to the customer's address; "pickup" = collect from the Newcastle showroom. */
 export type DeliveryMethod = "standard" | "pickup";
 export const DELIVERY_METHODS: Record<DeliveryMethod, { label: string; note: string }> = {
   standard: {
     label: "Delivery to my address",
-    note: "Free in Lagos on orders of ₦1,000,000 and above. Otherwise you get a WhatsApp delivery quote within 2 business hours.",
+    note: `Free anywhere in Nigeria on orders of ₦1,000,000 and above. Otherwise you get a WhatsApp delivery quote within 2 business hours. Lagos: ${LAGOS_DELIVERY_TIME} after the quote.`,
   },
   pickup: { label: "Pick up at our showroom", note: "Free – 18 Oba Daudu St, Iyana Iba, Ojo, Lagos. We'll call when your order is ready." },
 };
@@ -162,19 +167,17 @@ export const DELIVERY_METHODS: Record<DeliveryMethod, { label: string; note: str
 /**
  * Shipping rules (set by Newcastle):
  *  • Pickup – always free.
- *  • Delivery in Lagos, subtotal ≥ ₦1M – free.
+ *  • Delivery anywhere in Nigeria, subtotal ≥ ₦1M – free.
  *  • Any other delivery – not charged online; Newcastle sends a WhatsApp quote within 2 business hours (DELIVERY_QUOTE_PROMISE).
- * `state` is the delivery state; leave it out while it isn't known yet (then `freeInLagos` says whether Lagos would be free).
  */
-export function shippingQuote(subtotal: number, method: DeliveryMethod = "standard", state?: string | null) {
-  if (method === "pickup") return { fee: 0, free: true, arrangeLater: false, freeInLagos: false };
-  const freeInLagos = subtotal >= FREE_SHIPPING_THRESHOLD;
-  const free = freeInLagos && isFreeDeliveryState(state);
-  return { fee: 0, free, arrangeLater: !free, freeInLagos: freeInLagos && !state };
+export function shippingQuote(subtotal: number, method: DeliveryMethod = "standard") {
+  if (method === "pickup") return { fee: 0, free: true, arrangeLater: false };
+  const free = subtotal >= FREE_SHIPPING_THRESHOLD;
+  return { fee: 0, free, arrangeLater: !free };
 }
 
 export const shippingLabel = (q: ReturnType<typeof shippingQuote>, method: DeliveryMethod) =>
-  method === "pickup" ? "Free pickup" : q.free ? "FREE" : q.freeInLagos ? "Free in Lagos" : "To be arranged";
+  method === "pickup" ? "Free pickup" : q.free ? "FREE" : "To be arranged";
 
 /**
  * International phone numbers → E.164 ("+<country code><number>").

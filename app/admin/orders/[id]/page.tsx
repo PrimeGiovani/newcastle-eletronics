@@ -113,7 +113,8 @@ export default async function AdminOrder({
               {o.shipping_to_be_arranged && (
                 <p className="mt-3 rounded-xl bg-amber-50 p-3 font-medium text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
                   Shipping to be arranged: send the customer a delivery quote on WhatsApp within 2 business hours of the order. If they
-                  decline, offer free pickup or cancel and refund in full.
+                  decline, offer free pickup or cancel and refund in full. Lagos orders must be delivered within 1–2 business days of the
+                  quote.
                 </p>
               )}
             </div>

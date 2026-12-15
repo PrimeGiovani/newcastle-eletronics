@@ -106,9 +106,10 @@ export default function AboutPage() {
         <div>
           <h3 className="text-lg font-semibold">Delivery</h3>
           <p className="mt-1 text-ink-muted dark:text-white/70">
-            Free delivery in Lagos on orders of ₦1,000,000 and above. For all other orders, Newcastle sends you a delivery quote on WhatsApp
-            within 2 business hours of your order – accept it, switch to free pickup, or cancel for a full refund. You can also pick up your
-            order free of charge at our showroom: {site.addressLine}.
+            Free delivery anywhere in Nigeria on orders of ₦1,000,000 and above. For all other orders, Newcastle sends you a delivery quote
+            on WhatsApp within 2 business hours of your order – accept it, switch to free pickup, or cancel for a full refund. In Lagos,
+            delivery takes 1–2 business days after your delivery quote is given; outside Lagos, we confirm the delivery time with your
+            quote. You can also pick up your order free of charge at our showroom: {site.addressLine}.
           </p>
         </div>
         <div>

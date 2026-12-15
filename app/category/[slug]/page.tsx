@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!c) return {};
   return buildMetadata({
     title: `${c.name} – Best Prices in Nigeria`,
-    description: `Buy ${c.name.toLowerCase()} online in Nigeria. ${c.description} Made for Nigerian homes. Free delivery in Lagos on orders over ₦1M, free showroom pickup.`,
+    description: `Buy ${c.name.toLowerCase()} online in Nigeria. ${c.description} Made for Nigerian homes. Free delivery across Nigeria on orders over ₦1M, free showroom pickup.`,
     path: `/category/${c.slug}`,
     images: [c.image],
   });

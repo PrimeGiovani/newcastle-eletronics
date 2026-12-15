@@ -30,7 +30,7 @@ export const site = {
   /** One-line display form used across the site */
   addressLine: "18 Oba Daudu St, Iyana Iba, Ojo, Lagos, Nigeria",
   hours: "Mon–Sat 8am – 6pm",
-  /** Delivery time promised on the homepage and header */
+  /** Delivery time promised on the homepage – Lagos only, counted from when the WhatsApp delivery quote is given */
   deliveryPromise: "1–2 business days",
   /** Structured opening hours for search engines – keep in step with `hours` above */
   openingHours: [{ days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "08:00", closes: "18:00" }],
