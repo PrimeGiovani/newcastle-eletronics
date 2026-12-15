@@ -42,10 +42,15 @@ export const site = {
   mapUrl: "",
   /** Where the showroom serves customers (delivery is nationwide) */
   areaServed: ["Lagos", "Nigeria"],
+  /**
+   * Official social accounts only – leave a network empty ("") until Newcastle has an account there; empty ones are hidden
+   * in the footer and left out of search-engine data. (Checked 15 Dec 2026: no Instagram account yet; @newcastleng on X belongs
+   * to an unrelated brand.)
+   */
   social: {
-    instagram: "https://instagram.com/newcastleelectronics",
-    facebook: "https://facebook.com/newcastleelectronics",
-    x: "https://x.com/newcastleng",
+    facebook: "https://www.facebook.com/profile.php?id=61597480772253",
+    instagram: "",
+    x: "",
   },
 };
 

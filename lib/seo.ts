@@ -70,7 +70,7 @@ export const organizationJsonLd = () => ({
       areaServed: "NG",
     },
   ],
-  sameAs: Object.values(site.social),
+  sameAs: Object.values(site.social).filter(Boolean),
 });
 
 /** The Ojo, Lagos showroom – the local business that appears in map results */
@@ -104,7 +104,7 @@ export const storeJsonLd = () => ({
   areaServed: site.areaServed.map((name) => ({ "@type": name === "Nigeria" ? "Country" : "State", name })),
   ...(site.geo && { geo: { "@type": "GeoCoordinates", latitude: site.geo.latitude, longitude: site.geo.longitude } }),
   ...(site.mapUrl && { hasMap: site.mapUrl }),
-  sameAs: Object.values(site.social),
+  sameAs: Object.values(site.social).filter(Boolean),
 });
 
 export const websiteJsonLd = () => ({
