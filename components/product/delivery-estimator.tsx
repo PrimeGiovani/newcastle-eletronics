@@ -10,8 +10,8 @@ export function DeliveryInfo() {
       <p className="flex gap-3">
         <Truck className="h-5 w-5 shrink-0 text-electric" />
         <span>
-          <b>Free delivery in Lagos</b> on orders of {formatNaira(FREE_SHIPPING_THRESHOLD)} and above. For other orders, you get a WhatsApp
-          delivery quote within 2 business hours of ordering.
+          <b>Free delivery anywhere in Nigeria</b> on orders of {formatNaira(FREE_SHIPPING_THRESHOLD)} and above. For other orders, you get
+          a WhatsApp delivery quote within 2 business hours of ordering. <b>Lagos:</b> delivered in 1–2 business days after the quote.
         </span>
       </p>
       <p className="flex gap-3">

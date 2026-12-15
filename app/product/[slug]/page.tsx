@@ -43,7 +43,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Product names already start with "Newcastle", so the site-name suffix is left off
     title: `${p.name} – Price in Nigeria`,
     absoluteTitle: true,
-    description: clip(`Buy ${p.name} for ${formatNaira(p.price)}. ${p.shortDescription} 7-day swap policy. Fast delivery across Nigeria.`),
+    description: clip(
+      `Buy ${p.name} for ${formatNaira(p.price)}. ${p.shortDescription} 7-day swap policy. Free delivery across Nigeria over ₦1M.`,
+    ),
     path: `/product/${p.slug}`,
     // Wide 1200×630 photo for WhatsApp/Facebook link previews when we have one
     images: [productMedia[p.sku]?.og ?? p.images[0]],

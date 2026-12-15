@@ -2,7 +2,15 @@ import type { Dispatch, SetStateAction } from "react";
 import { Info, Store, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, Textarea } from "@/components/ui/input";
-import { DELIVERY_METHODS, FREE_SHIPPING_THRESHOLD, shippingLabel, shippingQuote, type DeliveryMethod } from "@/lib/nigeria";
+import {
+  DELIVERY_METHODS,
+  DELIVERY_TIME_NOTE,
+  FREE_DELIVERY_TIME_NOTE,
+  FREE_SHIPPING_THRESHOLD,
+  shippingLabel,
+  shippingQuote,
+  type DeliveryMethod,
+} from "@/lib/nigeria";
 import { cn, formatNaira } from "@/lib/utils";
 import type { Customer } from "./types";
 
@@ -51,16 +59,19 @@ export function DeliveryStep({ onSubmit: next, method, setMethod, subtotal, ship
           );
         })}
       </fieldset>
-      {method === "standard" && ship.arrangeLater && (
+      {method === "standard" && (
         <p className="flex gap-3 rounded-2xl bg-electric-50 p-4 text-sm dark:bg-electric/10">
           <Info className="h-5 w-5 shrink-0 text-electric" />
-          <span>
-            {ship.freeInLagos
-              ? "Delivery is free in Lagos for this order. "
-              : `Free delivery applies in Lagos on orders of ${formatNaira(FREE_SHIPPING_THRESHOLD)} and above (add ${formatNaira(FREE_SHIPPING_THRESHOLD - subtotal)} more). `}
-            Otherwise delivery isn&apos;t included in this price: we&apos;ll send a delivery quote to {customer.phone || "your phone"} on
-            WhatsApp within 2 business hours of your order. You can accept it, switch to free pickup, or cancel for a full refund.
-          </span>
+          {ship.arrangeLater ? (
+            <span>
+              Free delivery anywhere in Nigeria on orders of {formatNaira(FREE_SHIPPING_THRESHOLD)} and above (add{" "}
+              {formatNaira(FREE_SHIPPING_THRESHOLD - subtotal)} more). Otherwise delivery isn&apos;t included in this price: we&apos;ll send
+              a delivery quote to {customer.phone || "your phone"} on WhatsApp within 2 business hours of your order. You can accept it,
+              switch to free pickup, or cancel for a full refund. {DELIVERY_TIME_NOTE}
+            </span>
+          ) : (
+            <span>Delivery is free for this order, anywhere in Nigeria. {FREE_DELIVERY_TIME_NOTE}</span>
+          )}
         </p>
       )}
       <Field label="Order notes (optional)">

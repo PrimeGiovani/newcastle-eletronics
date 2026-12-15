@@ -29,7 +29,7 @@ export function Hero({ images = {} }: { images?: Record<string, string> }) {
           </h1>
           <p className="mx-auto mt-4 max-w-xl animate-fade-up text-lg text-ink-muted [animation-delay:160ms] dark:text-white/70 sm:mt-5 sm:text-xl sm:leading-snug">
             Air conditioners, gas hobs and sound systems from a brand Nigerian homes have trusted for over 30 years. Visit our showroom in
-            Iyana Iba, Ojo, Lagos, or get delivery in {site.deliveryPromise}.
+            Iyana Iba, Ojo, Lagos, or get it delivered anywhere in Nigeria, free on orders over ₦1M.
           </p>
           <div className="mt-7 flex animate-fade-up flex-col justify-center gap-3 [animation-delay:240ms] sm:flex-row">
             <Link href="/shop" className={buttonVariants({ variant: "electric", size: "lg" })}>
@@ -91,7 +91,7 @@ export function TrustBadges() {
         {(
           [
             [BadgeCheck, "30+ years in business", "A trusted Nigerian brand"],
-            [Truck, `Delivery in ${site.deliveryPromise}`, "Free in Lagos over ₦1M · free pickup in Ojo"],
+            [Truck, "Free delivery over ₦1M", `Anywhere in Nigeria · Lagos in ${site.deliveryPromise}`],
             [ShieldCheck, "7-day swap policy", "Unused items in good condition"],
             [CreditCard, "Secure payments", "Card · Transfer · USSD"],
           ] as const

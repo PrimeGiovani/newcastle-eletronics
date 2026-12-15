@@ -44,7 +44,7 @@ components/
 lib/
   catalog.ts     Data access. Uses Supabase when configured, otherwise the seed catalogue.
   pricing.ts     Server-authoritative totals, coupons, purchasability rules (unit tested)
-  nigeria.ts     36 states + FCT, LGAs, shipping rules (free ≥ ₦1M in Lagos only, otherwise quoted and arranged; free pickup), phone normalisation (unit tested)
+  nigeria.ts     36 states + FCT, LGAs, shipping rules (free ≥ ₦1M anywhere in Nigeria, otherwise quoted on WhatsApp; Lagos delivery 1–2 business days after the quote; free pickup), phone normalisation (unit tested)
   solar.ts       Solar sizing maths (unit tested)
   paystack.ts    Initialise / verify / webhook signature (HMAC-SHA512, timing-safe)
   orders.ts      confirmPayment(): idempotent fulfilment + receipt email

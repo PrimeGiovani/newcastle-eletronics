@@ -28,14 +28,13 @@ test("phone pattern is valid with the v flag browsers use", () => {
   for (const ok of ["+44 7700 900123", "0803 123 4567", "+1 (202) 555-0123", "+234.803.123.4567"]) assert.ok(re.test(ok), ok);
   assert.ok(!re.test("abc"));
 });
-test("free delivery is ₦1,000,000+ in Lagos only", () => {
+test("free delivery is ₦1,000,000+ anywhere in Nigeria", () => {
   assert.equal(FREE_SHIPPING_THRESHOLD, 1_000_000);
-  assert.equal(shippingQuote(999_999, "standard", "Lagos").arrangeLater, true);
-  assert.equal(shippingQuote(1_000_000, "standard", "Lagos").free, true);
-  assert.equal(shippingQuote(1_000_000, "standard", "Abuja (FCT)").free, false);
-  assert.equal(shippingQuote(1_000_000, "standard", "Ogun").arrangeLater, true);
-  assert.equal(shippingQuote(1_000_000).free, false);
-  assert.equal(shippingQuote(1_000_000).freeInLagos, true);
+  assert.equal(shippingQuote(999_999).arrangeLater, true);
+  assert.equal(shippingQuote(999_999).free, false);
+  assert.equal(shippingQuote(1_000_000).free, true);
+  assert.equal(shippingQuote(1_000_000).arrangeLater, false);
+  assert.equal(shippingQuote(1, "pickup").free, true);
 });
 
 const SOLAR: SolarProduct[] = [

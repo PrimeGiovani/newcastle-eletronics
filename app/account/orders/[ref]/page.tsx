@@ -101,7 +101,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ ref: s
           {o.shipping_to_be_arranged && (
             <p className="mt-3 text-muted-foreground">
               Newcastle will send you a delivery quote on WhatsApp within 2 business hours of your order. You can accept it, switch to free
-              pickup, or cancel for a full refund.
+              pickup, or cancel for a full refund. In Lagos, delivery takes 1–2 business days after the quote.
             </p>
           )}
         </div>
