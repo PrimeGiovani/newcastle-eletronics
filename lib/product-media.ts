@@ -219,6 +219,32 @@ export const productMedia: Record<string, ProductMedia> = {
     },
   }),
 
+  // Gas hobs restored Dec 2026: photos and size / heat load from the manufacturer's catalogue, matched by the Lagos team
+  "NC-406G": m("nc-406g", {
+    specs: { Power: "3.8 + 2.8 + 1.8 + 1.8 kW", "Product size": "600 × 520mm", "Cut-out size": "560 × 480mm" },
+  }),
+  "NC-5001-NEW": m("nc-5001-new", {
+    specs: { Power: "3.8 + 2.8 + 2.8 + 1.8 + 1.8 kW", "Product size": "880 × 520mm", "Cut-out size": "830 × 470mm" },
+  }),
+  "NC-5002GS": m("nc-5002gs", {
+    specs: { Power: "3.8 + 2.8 + 2.8 + 1.8 + 1.8 kW", "Product size": "880 × 520mm", "Cut-out size": "830 × 470mm" },
+  }),
+  "NC-7606GE": m("nc-7606ge", {
+    specs: { "Gas burners": "4.5 + 4.5 kW", "Hot plate": "1.2kW electric", "Product size": "780 × 510mm", "Cut-out size": "730 × 470mm" },
+  }),
+  "NC-860": m("nc-860", {
+    specs: { Power: "3.3 + 3.0 + 1.75 + 1.75 + 1.0 kW", "Product size": "860 × 510mm", "Cut-out size": "830 × 470mm" },
+  }),
+  "NC-905G": m("nc-905g", {
+    specs: { Power: "3.3 + 3.0 + 1.75 + 1.75 + 1.0 kW", "Product size": "880 × 520mm", "Cut-out size": "830 × 470mm" },
+  }),
+  "NC-9001GE": m("nc-9001ge", {
+    specs: { "Gas burners": "4 × 3.8 kW", "Hot plate": "1.2kW electric", "Product size": "880 × 520mm", "Cut-out size": "830 × 470mm" },
+  }),
+  "NC-9001GED": m("nc-9001ge", {
+    specs: { "Gas burners": "4 × 3.8 kW", "Hot plate": "1.2kW electric", "Product size": "880 × 520mm", "Cut-out size": "830 × 470mm" },
+  }),
+
   // Range hoods with descriptions
   "NC-E19SCMP2": m(
     "nc-e19scmp2",
