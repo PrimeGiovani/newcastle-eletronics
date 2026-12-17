@@ -24,9 +24,13 @@ FEATURED_MODELS = {"NC 12SCSINV/BL", "NC 18CFIN/GT", "NC 24CF", "NC 5001[NEW]", 
 # Solar: coming soon + price on request (prices are stored but hidden)
 # Other products that are announced but not in stock yet
 COMING_SOON_MODELS = {"NC PT4SX"}
-# All prices raised 15% on 2026-12-17 (Giovanni), rounded to the nearest ₦1,000 – matches supabase/migrations/0014_raise_prices_15pct.sql
-PRICE_INCREASE_PERCENT = 15
-def raise_price(p): return (p * (100 + PRICE_INCREASE_PERCENT) + 50_000) // 100_000 * 1000 if p else p  # half rounds up, like Postgres round()
+# Price rise of 2026-12-17 (Giovanni), rounded to the nearest ₦1,000 – matches supabase/migrations/0014_raise_prices.sql
+# Gas hobs & range hoods +18%, small appliances & all sound system +20%, everything else +15%
+def price_increase_percent(top, sub):
+    if sub in ("gas-hobs", "range-hoods"): return 18
+    if sub == "small-appliances" or top == "sound-system": return 20
+    return 15
+def raise_price(p, pct): return (p * (100 + pct) + 50_000) // 100_000 * 1000 if p else p  # half rounds up, like Postgres round()
 PRICE_OVERRIDES = {"NC E018[P]": 160000}  # sheet lists "#160,000K/#150,000K" – confirm the correct price
 # Sheet says "GOLDEN" but the actual finish is rose gold (confirmed by Newcastle)
 COLOUR_OVERRIDES = {"NC 18CFIN/GT": "Rose Gold"}
@@ -249,7 +253,7 @@ def parse(section, raw, price_raw):
     final_price = round(price * (100 - SALE_PERCENT) / 100) if on_sale and price else price
     return dict(
         slug=SLUG_OVERRIDES.get(model_code) or slugify(full_name.replace("Newcastle ", "newcastle ")), sku=sku, name=full_name, categorySlug=sub, top=top,
-        price=raise_price(final_price) or 0, compareAtPrice=raise_price(compare), stock=DEFAULT_STOCK,
+        price=raise_price(final_price, price_increase_percent(top, sub)) or 0, compareAtPrice=raise_price(compare, price_increase_percent(top, sub)), stock=DEFAULT_STOCK,
         shortDescription=short[0].upper() + short[1:], description=describe(sub, specs, short),
         highlights=highlights[:5], specs={**specs, "Model": model_disp}, warranty="Newcastle warranty – contact us for terms",
         isFeatured=model_code in FEATURED_MODELS, isBestSeller=model_code in BEST_SELLER_MODELS,

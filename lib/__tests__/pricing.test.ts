@@ -5,7 +5,7 @@ import { products, coupons } from "../seed-data.ts";
 
 const bySku = (sku: string) => products.find((p) => p.sku === sku)!;
 const ac3t = bySku("NC-24CF"); // on sale: ₦978,000 → ₦831,000 (after the 15% price rise, Dec 2026)
-const soundbar = bySku("NC-2041"); // ₦110,000
+const soundbar = bySku("NC-2041"); // ₦115,000 (+20%)
 
 test("sale items are 15% off the original price", () => {
   assert.equal(ac3t.compareAtPrice, 978_000);
@@ -40,7 +40,7 @@ test("delivery under ₦1M is arranged later; ₦1M+ is free in every state; pic
   const small = computeTotals({ lines: [{ product: soundbar, quantity: 1 }], method: "standard", coupon: null });
   assert.equal(small.shippingFee, 0);
   assert.equal(small.shippingToBeArranged, true);
-  assert.equal(small.total, 110_000);
+  assert.equal(small.total, 115_000);
   const big = computeTotals({ lines: [{ product: ac3t, quantity: 3 }], method: "standard", coupon: null, state: "Lagos" }); // ₦2,493,000
   assert.equal(big.freeShipping, true);
   assert.equal(big.shippingToBeArranged, false);
