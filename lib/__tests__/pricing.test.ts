@@ -4,15 +4,17 @@ import { computeTotals, couponDiscount, isPurchasable } from "../pricing.ts";
 import { products, coupons } from "../seed-data.ts";
 
 const bySku = (sku: string) => products.find((p) => p.sku === sku)!;
-const ac3t = bySku("NC-24CF"); // on sale: ₦850,000 → ₦722,500
-const soundbar = bySku("NC-2041"); // ₦96,000
+const ac3t = bySku("NC-24CF"); // on sale: ₦978,000 → ₦831,000 (after the 15% price rise, Dec 2026)
+const soundbar = bySku("NC-2041"); // ₦110,000
 
 test("sale items are 15% off the original price", () => {
-  assert.equal(ac3t.compareAtPrice, 850_000);
-  assert.equal(ac3t.price, 722_500);
+  assert.equal(ac3t.compareAtPrice, 978_000);
+  assert.equal(ac3t.price, 831_000);
   for (const sku of ["NC-18CFIN-TB", "NC-18CFIN-GT", "NC-1818", "NC-9001G", "NC-E017-B"]) {
     const p = bySku(sku);
-    assert.equal(p.price, Math.round(p.compareAtPrice! * 0.85), sku);
+    // prices are rounded to the nearest ₦1,000, so the sale price is within ₦1,000 of exactly 15% off
+    assert.ok(Math.abs(p.price - p.compareAtPrice! * 0.85) <= 1_000, sku);
+    assert.equal(p.price % 1_000, 0, sku);
   }
 });
 test("best sellers and new arrivals", () => {
@@ -38,8 +40,8 @@ test("delivery under ₦1M is arranged later; ₦1M+ is free in every state; pic
   const small = computeTotals({ lines: [{ product: soundbar, quantity: 1 }], method: "standard", coupon: null });
   assert.equal(small.shippingFee, 0);
   assert.equal(small.shippingToBeArranged, true);
-  assert.equal(small.total, 96_000);
-  const big = computeTotals({ lines: [{ product: ac3t, quantity: 3 }], method: "standard", coupon: null, state: "Lagos" }); // ₦2,167,500
+  assert.equal(small.total, 110_000);
+  const big = computeTotals({ lines: [{ product: ac3t, quantity: 3 }], method: "standard", coupon: null, state: "Lagos" }); // ₦2,493,000
   assert.equal(big.freeShipping, true);
   assert.equal(big.shippingToBeArranged, false);
   const bigOutside = computeTotals({ lines: [{ product: ac3t, quantity: 3 }], method: "standard", coupon: null, state: "Rivers" });
