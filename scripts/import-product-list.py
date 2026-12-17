@@ -25,10 +25,10 @@ FEATURED_MODELS = {"NC 12SCSINV/BL", "NC 18CFIN/GT", "NC 24CF", "NC 5001[NEW]", 
 # Other products that are announced but not in stock yet
 COMING_SOON_MODELS = {"NC PT4SX"}
 # Price rise of 2026-12-17 (Giovanni), rounded to the nearest ₦1,000 – matches supabase/migrations/0014_raise_prices.sql
-# Gas hobs & range hoods +18%, small appliances & all sound system +20%, everything else +15%
+# Gas hobs & range hoods +18%; small appliances, ovens & all sound system +20%; everything else (ACs, microwaves, solar) +15%
 def price_increase_percent(top, sub):
     if sub in ("gas-hobs", "range-hoods"): return 18
-    if sub == "small-appliances" or top == "sound-system": return 20
+    if sub in ("small-appliances", "ovens") or top == "sound-system": return 20
     return 15
 def raise_price(p, pct): return (p * (100 + pct) + 50_000) // 100_000 * 1000 if p else p  # half rounds up, like Postgres round()
 PRICE_OVERRIDES = {"NC E018[P]": 160000}  # sheet lists "#160,000K/#150,000K" – confirm the correct price

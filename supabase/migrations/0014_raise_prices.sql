@@ -1,7 +1,7 @@
 -- Raise every product price (Giovanni, 2026-12-17): active, archived, draft and coming-soon products alike.
 --  • Gas hobs and range hoods: +18%
---  • Small appliances (blenders, air fryers, charcoal stoves) and the whole Sound System range: +20%
---  • Everything else (air conditioners, microwaves, ovens, solar): +15%
+--  • Small appliances (blenders, air fryers, charcoal stoves), built-in ovens and the whole Sound System range: +20%
+--  • Everything else (air conditioners, microwaves, solar): +15%
 --  • price and compare_at_price (the crossed-out "was" price) both go up, so sale items keep their "Save %" badge.
 --  • New prices are rounded to the nearest ₦1,000 (e.g. ₦310,000 +15% → ₦357,000).
 --  • cost_price, past orders, coupons and the ₦1M free-delivery threshold are NOT changed. Product names are not touched.
@@ -12,7 +12,7 @@
 -- STEP 1 (optional, changes nothing): preview old vs new prices on the live database.
 --   with pct as (
 --     select p.id, case when c.slug in ('gas-hobs','range-hoods') then 18
---                       when c.slug = 'small-appliances' or c.slug = 'sound-system' or pc.slug = 'sound-system' then 20
+--                       when c.slug in ('small-appliances','ovens','sound-system') or pc.slug = 'sound-system' then 20
 --                       else 15 end as pct
 --     from products p join categories c on c.id = p.category_id left join categories pc on pc.id = c.parent_id)
 --   select p.sku, p.name, p.status, c.slug as category, x.pct,
@@ -54,7 +54,7 @@ update public.product_price_history h
        new_compare_at_price = round(h.old_compare_at_price * (100 + x.pct) / 100000) * 1000,
        changed_at           = now()
   from (select p.id, case when c.slug in ('gas-hobs','range-hoods') then 18
-                          when c.slug = 'small-appliances' or c.slug = 'sound-system' or pc.slug = 'sound-system' then 20
+                          when c.slug in ('small-appliances','ovens','sound-system') or pc.slug = 'sound-system' then 20
                           else 15 end as pct
           from public.products p
           join public.categories c on c.id = p.category_id
