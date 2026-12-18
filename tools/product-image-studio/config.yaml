@@ -1,0 +1,55 @@
+# Product Image Studio — Newcastle Electronics
+# Every path is relative to this folder unless it is absolute.
+# On Windows you can point input_dir at any folder, for example:
+#   input_dir: "C:/Users/elvis/Desktop/Old Laptop/Newcastle/From Catalogue"
+
+paths:
+  input_dir: inbox            # drop manufacturer images here (never modified)
+  output_dir: output          # Clean / Newcastle / web / reports go here
+  review_dir: output/review   # images that need a human look
+  pa_outbox: pa-outbox        # notifications for the PA / Chief of Staff agent
+  models_dir: models          # downloaded by `python studio.py setup` (free, local)
+
+# ---------------------------------------------------------------------------
+# OFFICIAL LOGO — approved reference. Do not change unless head office issues a
+# new logo. The checksum makes sure the exact approved file is used every time;
+# if the file is missing or different, branding is stopped and the PA is told.
+# Source: public/logo.png in the website repo (the same mark as the site header
+# and the existing product photos).
+# ---------------------------------------------------------------------------
+logo:
+  file: ../../public/logo.png
+  sha256: 7730ab83d5da93e22203155b4f823229618f3763cad89b8484bf02941345b12d
+  expected_size: [877, 160]     # width, height in pixels (aspect ratio 5.48 : 1)
+  position: bottom-left         # bottom-left | bottom-right | top-left | top-right
+  width_pct: 12                 # logo width as % of image width
+  margin_pct: 3                 # gap from the two nearest edges, % of image width
+  opacity: 1.0                  # 0.0–1.0
+  min_gap_to_product_pct: 1.0   # logo must stay at least this far from the product
+
+output:
+  size: 2048                    # square master, pixels
+  background: "#FFFFFF"
+  product_max_width_pct: 82     # consistent framing across the catalogue
+  product_max_height_pct: 66
+  product_center_y_pct: 47      # a touch above centre leaves room for the shadow
+  webp:
+    - {size: 1200, quality: 86, folder: web}          # product detail pages
+    - {size: 600,  quality: 82, folder: web/thumbs}   # catalogue grids, homepage, mobile
+
+enhance:
+  mode: standard                # standard | conservative (conservative = no AI upscale, lighter edits)
+  super_resolution: edsr        # edsr (faithful, no invented detail) | lanczos
+  local_contrast: 0.45          # CLAHE blend 0–1 (lifts steel and glass)
+  sharpen_amount: 0.55
+  shadow_opacity: 0.20
+
+qc:
+  min_structural_similarity: 0.80   # enhanced vs original, same size, greyscale
+  min_edge_match: 0.70              # share of original edges still present
+  max_colour_shift: 6.0             # mean ΔE (Lab) inside the product
+  max_aspect_change_pct: 1.0
+  min_pure_white_border_pct: 99.5   # outer 4% band of the canvas
+
+supported_extensions: [.png, .jpg, .jpeg, .webp, .bmp, .tif, .tiff]
+urgent_prefix: "URGENT"            # "URGENT NC 860.png" is processed first and flagged to the PA
