@@ -200,7 +200,7 @@ export const productMedia: Record<string, ProductMedia> = {
     ["nc-9001g-2"],
   ),
   "NC-9012G": m("nc-9012g", { highlights: HOB_5_FLIP, specs: { ...HOB_5_FLIP_SPECS, "Product size": "900 × 510mm" } }, ["nc-9012g-2"]),
-  "NC-863": m("nc-863-v2", {
+  "NC-863": m("nc-863-w", {
     highlights: [
       "4 gas burners plus 1 electric hot plate",
       "Black tempered glass panel",
@@ -219,29 +219,54 @@ export const productMedia: Record<string, ProductMedia> = {
     },
   }),
 
-  // Gas hobs restored Dec 2026: photos and size / heat load from the manufacturer's catalogue, matched by the Lagos team
-  "NC-406G": m("nc-406g", {
+  // Gas hobs from the manufacturer's catalogue (Dec 2026), matched by the Lagos team: white background, Newcastle logo
+  // bottom-left; size and heat load from the catalogue spec sheets ("D" files)
+  "NC-202G": m("nc-202g-w", {
+    specs: { Power: "4.5 kW per burner (LPG), 5.0 kW (natural gas)", "Product size": "750 × 430mm", "Cut-out size": "630 × 330mm" },
+  }),
+  "NC-406G": m("nc-406g-w", {
     specs: { Power: "3.8 + 2.8 + 1.8 + 1.8 kW", "Product size": "600 × 520mm", "Cut-out size": "560 × 480mm" },
   }),
-  "NC-5001-NEW": m("nc-5001-new", {
+  "NC-5001-NEW": m("nc-5001-new-w", {
+    specs: {
+      "Gas burners": "4 × 4.5 kW",
+      "Hot plate": "1.2kW electric",
+      "Pan supports": "Large (bigger than NC 5001G)",
+      "Product size": "880 × 520mm",
+      "Cut-out size": "830 × 470mm",
+    },
+  }),
+  // Same design and burners as NC 5001 (New Edition), with smaller pan supports – shares its photo
+  "NC-5001G-PREV": m("nc-5001-new-w", {
+    specs: {
+      "Gas burners": "4 × 4.5 kW",
+      "Hot plate": "1.2kW electric",
+      "Pan supports": "Standard (smaller than NC 5001)",
+      "Product size": "880 × 520mm",
+      "Cut-out size": "830 × 470mm",
+    },
+  }),
+  "NC-5002GS": m("nc-5002gs-w", {
     specs: { Power: "3.8 + 2.8 + 2.8 + 1.8 + 1.8 kW", "Product size": "880 × 520mm", "Cut-out size": "830 × 470mm" },
   }),
-  "NC-5002GS": m("nc-5002gs", {
-    specs: { Power: "3.8 + 2.8 + 2.8 + 1.8 + 1.8 kW", "Product size": "880 × 520mm", "Cut-out size": "830 × 470mm" },
-  }),
-  "NC-7606GE": m("nc-7606ge", {
+  "NC-7606GE": m("nc-7606ge-w", {
     specs: { "Gas burners": "4.5 + 4.5 kW", "Hot plate": "1.2kW electric", "Product size": "780 × 510mm", "Cut-out size": "730 × 470mm" },
   }),
-  "NC-860": m("nc-860", {
-    specs: { Power: "3.3 + 3.0 + 1.75 + 1.75 + 1.0 kW", "Product size": "860 × 510mm", "Cut-out size": "830 × 470mm" },
-  }),
-  "NC-905G": m("nc-905g", {
+  "NC-805G": m("nc-805g-w", {
     specs: { Power: "3.3 + 3.0 + 1.75 + 1.75 + 1.0 kW", "Product size": "880 × 520mm", "Cut-out size": "830 × 470mm" },
   }),
-  "NC-9001GE": m("nc-9001ge", {
+  "NC-860": m("nc-860-w", {
+    specs: { Power: "3.3 + 3.0 + 1.75 + 1.75 + 1.0 kW", "Product size": "860 × 510mm", "Cut-out size": "830 × 470mm" },
+  }),
+  "NC-905G": m(
+    "nc-905g-w",
+    { specs: { Power: "3.3 + 3.0 + 1.75 + 1.75 + 1.0 kW", "Product size": "880 × 520mm", "Cut-out size": "830 × 470mm" } },
+    ["nc-905g-2-w"],
+  ),
+  "NC-9001GE": m("nc-9001ge-w", {
     specs: { "Gas burners": "4 × 3.8 kW", "Hot plate": "1.2kW electric", "Product size": "880 × 520mm", "Cut-out size": "830 × 470mm" },
   }),
-  "NC-9001GED": m("nc-9001ge", {
+  "NC-9001GED": m("nc-9001ge-w", {
     specs: { "Gas burners": "4 × 3.8 kW", "Hot plate": "1.2kW electric", "Product size": "880 × 520mm", "Cut-out size": "830 × 470mm" },
   }),
 
